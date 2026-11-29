@@ -184,9 +184,9 @@ directory:
 
 <!-- END COMPONENT: THAI_PLACES -->
 
-# [P4] PAGE CHECKS AND QC
 <!-- COMPONENT: CHECK -->
 <!-- skill: check | Fast check of a DC-X task the chief sub has already read, or a QC review of another operator's Job Report. Use when the supervisor says check, check only or qc, or gives a slug from the Output view for initialling. -->
+# [P4] PAGE CHECKS AND QC
 
 Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file sets scope and return.
 
@@ -220,9 +220,9 @@ Query: ...
 
 Fact items lead, with both sources. Numbered, exact strings, nothing else. No preamble, alternates, style log, offer of further work or follow-up question.
 <!-- END COMPONENT: CHECK -->
-# [P3] PHOTO TASKS
 <!-- COMPONENT: PHOTO -->
 <!-- skill: photo | Standalone photo or mugshot work, returning a head plus caption or NAME caption. Use when the supervisor says photo, gives a Pix, Stand or St slug, or pastes a picture with a caption. -->
+# [P3] PHOTO TASKS
 
 Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file holds the photo method and return.
 
@@ -244,9 +244,9 @@ Then two alternate heads as plain text, one per line, nothing else on the line; 
 
 A mugshot returns its `NAME: caption` in a code block on its own, with a style note only when an intervention, limitation or query needs recording.
 <!-- END COMPONENT: PHOTO -->
-# [P5] PR COPY
 <!-- COMPONENT: PR -->
 <!-- skill: pr | Minimum-intervention paid-placement, advertorial or PR copy pass. Use when the supervisor says PR or supplies paid-placement copy for house-style correction. -->
+# [P5] PR COPY
 
 Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file sets PR scope and return.
 
@@ -813,4 +813,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 2. Copy is always fenced.
 <!-- END COMPONENT: EDIT -->
 
-Revision: `1G6WPR`
+Revision: `0Bg5EI`
