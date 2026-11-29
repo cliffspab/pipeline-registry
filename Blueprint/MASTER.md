@@ -1026,12 +1026,12 @@ Invoked with pr; the pr module sets paid-placement scope and return.
 <!-- @end -->
 
 <!-- @block id=frame.photo.start part=photo kind=frame -->
-<!-- @route modes.photo -->
-# [P3] PHOTO TASKS
 <!-- COMPONENT: PHOTO -->
 <!-- @end -->
 
 <!-- @block id=photo part=photo -->
+<!-- @route modes.photo -->
+# [P3] PHOTO TASKS
 
 Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file holds the photo method and return.
 
@@ -1060,12 +1060,12 @@ A mugshot returns its `NAME: caption` in a code block on its own, with a style n
 
 <!-- @block id=frame.check.start part=check kind=frame -->
 
-<!-- @route modes.check -->
-# [P4] PAGE CHECKS AND QC
 <!-- COMPONENT: CHECK -->
 <!-- @end -->
 
 <!-- @block id=check part=check -->
+<!-- @route modes.check -->
+# [P4] PAGE CHECKS AND QC
 
 Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file sets scope and return.
 
@@ -1105,12 +1105,12 @@ Fact items lead, with both sources. Numbered, exact strings, nothing else. No pr
 <!-- @end -->
 
 <!-- @block id=frame.pr.start part=pr kind=frame -->
-<!-- @route modes.pr -->
-# [P5] PR COPY
 <!-- COMPONENT: PR -->
 <!-- @end -->
 
 <!-- @block id=pr part=pr -->
+<!-- @route modes.pr -->
+# [P5] PR COPY
 
 Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file sets PR scope and return.
 
