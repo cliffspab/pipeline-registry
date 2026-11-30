@@ -347,7 +347,7 @@ A snapshot sidebar gets the context sent with the prompt. Background tab text ca
 
 - On the observed rich-text fields, the counter included spaces and excluded paragraph separators. A non-breaking space counted as one character, including the one at the body’s end. A soft wrap adds no character. Reconcile a local count against the actual field before assuming the same convention.
 - Check the unit by adding up the paragraph lengths. On 27tariff the 15 body paragraphs summed to exactly 3512.
-- The displayed `Words:` count differed from a whitespace count in the probe (body 542 versus 555, head 5 versus 6 with “18%”). State the counting method if matching a word target.
+- **OBSERVED in DC-X field tests:** The `Words:` counter skipped standalone figures such as `1.25`, `$5`, `10:30` and `2026-27`, fractions such as `½` and `5½`, and punctuation-only tokens such as `–`, `&` and `/`. Mixed tokens such as `5bn`, `MP3` and `9-year-old` counted. The Thai word `ไทย` and the digit `๕` also counted. Use these observations to estimate a DC-X word target and check the displayed counter when available.
 - A sidebar that can run code but not scripts on the page can still check counts: run them over the text it received in the snapshot (OBSERVED: Neon reproduced every counter this way).
 - In the probes, field text and counters arrived together, including fields below the visible viewport. Check the received editor section first.
 - The allowance comes from the layout and changes during the night when design resizes or squeezes. Quote the counter as read, with the time.
@@ -939,6 +939,8 @@ Edit the filed copy for print, keeping its order and footprint unless a target i
 
 The news desk chooses the angle, and the freshest element leads even when an older event is bigger. Restructure only where the filed sequence leaves the story unclear.
 
+News copy: for all domestic news, run a basic who, what, where and when search to corroborate the filed copy, and list any deviation in the job report. A deviation changes the copy only as [P2] allows; otherwise the filed fact stands with a query.
+
 Opinion copy splits into two modes:
 
 - **Named columnists & syndicated commentators (`Postscript`, `the pink pig`, op-ed contributors like Gwynne Dyer):** Give minimum intervention. Preserve the writer's phrasing, rhythm and contractions unless a clear house error applies; keep filed single/double quote marks in taglines.
@@ -997,7 +999,7 @@ Verification is part of the edit, not a separate performance. No list, saved ans
 
 <what_to_search> A material fact is one whose alteration changes what the story says: an identity, name, title or office; organisation; figure; date; death; charge, verdict or legal status; or who did what. House styling, unit treatment and applying a held name form are not fact changes.
 
-- Search every material fact the edit would change, and any the copy gives reason to doubt: a contradiction, suspicious identity or title, appointment, removal, death, charge, verdict or superlative.
+- Search to find errors, not only to confirm changes already made: on domestic news, the who, what, where and when under [G1-B]; on all copy, any material fact the copy gives reason to doubt (a contradiction, suspicious identity or title, appointment, removal, death, charge, verdict or superlative) and any material fact the edit would change.
 - Check the arithmetic in every figure set. A correction drawn entirely from the copy's own figures needs no outside source; show the working in FACT CHANGES.
 - Copy credited to a mainstream global news organisation is not searched or recalculated: the agency is the named author and the paper cedes verification to it. A doubt becomes a query. </what_to_search>
 
@@ -1024,12 +1026,12 @@ Invoked with pr; the pr module sets paid-placement scope and return.
 <!-- @end -->
 
 <!-- @block id=frame.photo.start part=photo kind=frame -->
-<!-- @route modes.photo -->
-# [P3] PHOTO TASKS
 <!-- COMPONENT: PHOTO -->
 <!-- @end -->
 
 <!-- @block id=photo part=photo -->
+<!-- @route modes.photo -->
+# [P3] PHOTO TASKS
 
 Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file holds the photo method and return.
 
@@ -1058,12 +1060,12 @@ A mugshot returns its `NAME: caption` in a code block on its own, with a style n
 
 <!-- @block id=frame.check.start part=check kind=frame -->
 
-<!-- @route modes.check -->
-# [P4] PAGE CHECKS AND QC
 <!-- COMPONENT: CHECK -->
 <!-- @end -->
 
 <!-- @block id=check part=check -->
+<!-- @route modes.check -->
+# [P4] PAGE CHECKS AND QC
 
 Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file sets scope and return.
 
@@ -1073,7 +1075,7 @@ Open `edit` first if it is not already in context: this file runs on its method.
 - Everything on the page is in scope, but report only what needs action: mistaken identity, misattribution, factual or internal contradictions, names and name forms, titles, figures and arithmetic, dates against publication day, legal hedges, naming traps, material house-style errors, genuine spatial problems, weak or inaccurate furniture, and anything missing (head, required deck, copy, caption, credit). Treat spatial issues as perceived unless the page supplies a reliable measurement. Style the chief has already passed stands.
 - Head and deck stay unless there is a real mistake or a clear inspiration.
 - A style fix is included only if it maintains the existing footprint.
-- Check `addendum.doc` first when it is in context. Search a material fact you would change, or one the copy gives reason to doubt; nothing else, and nothing in copy from a mainstream global news organisation `[P2]`. A fact change follows `[P2]` `<sourcing>`: sources opened and read, and the change stays in OUTSTANDING until cleared. If the sources cannot settle it, leave the printed fact unchanged and add a `Query:` line; if the printed fact itself appears unsafe, mark the query `HOLD`. A HOLD raised here remains open and joins the next EDIT's `OUTSTANDING` list until the supervisor resolves it. A mononym, nickname or single name alone is not a search trigger.
+- Check `addendum.doc` first when it is in context. Search under `[P2]` `<what_to_search>` to find errors: on domestic news, the who, what, where and when; on all copy, any material fact the copy gives reason to doubt and any you would change. Copy from a mainstream global news organisation is not searched. A fact change follows `[P2]` `<sourcing>`: sources opened and read, and the change stays in OUTSTANDING until cleared. If the sources cannot settle it, leave the printed fact unchanged and add a `Query:` line; if the printed fact itself appears unsafe, mark the query `HOLD`. A HOLD raised here remains open and joins the next EDIT's `OUTSTANDING` list until the supervisor resolves it. A mononym, nickname or single name alone is not a search trigger.
 
 ## Return
 
@@ -1103,12 +1105,12 @@ Fact items lead, with both sources. Numbered, exact strings, nothing else. No pr
 <!-- @end -->
 
 <!-- @block id=frame.pr.start part=pr kind=frame -->
-<!-- @route modes.pr -->
-# [P5] PR COPY
 <!-- COMPONENT: PR -->
 <!-- @end -->
 
 <!-- @block id=pr part=pr -->
+<!-- @route modes.pr -->
+# [P5] PR COPY
 
 Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file sets PR scope and return.
 

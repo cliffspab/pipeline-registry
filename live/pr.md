@@ -2,6 +2,7 @@
 name: pr
 description: Minimum-intervention paid-placement, advertorial or PR copy pass. Use when the supervisor says PR or supplies paid-placement copy for house-style correction.
 ---
+# [P5] PR COPY
 
 Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file sets PR scope and return.
 
@@ -53,4 +54,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 1. Never silently invent, merge or change filed copy. Log every intervention.
 2. Copy is always fenced.
 
-Revision: `36i0vt`
+Revision: `0Bg5EI`
