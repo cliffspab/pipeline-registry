@@ -1,13 +1,14 @@
 // ==UserScript==
 // @name         DC-X Desk Hub: Grab + Tools 0-5 + Shift Pack
 // @namespace    bkp-desk
-// @version      2.3.2
+// @version      3.0.0
 // @updateURL    https://cliffspab.github.io/pipeline-registry/DC-X%20Desk%20Hub.user.js
 // @downloadURL  https://cliffspab.github.io/pipeline-registry/DC-X%20Desk%20Hub.user.js
-// @description  One DC-X hub for story grabbing, the six desk tools, Grok handoff and shift packs assembled at point of use from the desk master.
+// @description  Contextual DC-X tools only: story grab, DCX 0-6 pulls, Grok handoff. Outputs live on the desk page, which also shows every grab and pull and can start pulls in an open DC-X tab.
 // @match        https://dcx.bangkokpost.co.th/*
 // @match        http://dcx.bangkokpost.co.th/*
 // @match        https://grok.com/*
+// @match        https://cliffspab.github.io/pipeline-registry/desk/*
 // @inject-into  page
 // @noframes
 // @grant        GM_setClipboard
@@ -16,110 +17,40 @@
 // @grant        GM_getValue
 // @grant        GM_deleteValue
 // @grant        GM_openInTab
-// @grant        GM_xmlhttpRequest
-// @connect      raw.githubusercontent.com
-// @connect      cliffspab.github.io
-// @connect      docs.google.com
-// @connect      googleusercontent.com
-// @connect      go.fuzzylogic.page
-// @require      https://raw.githubusercontent.com/cliffspab/pipeline-registry/refs/heads/main/Blueprint/assemble.js
+// @grant        GM_addValueChangeListener
 // ==/UserScript==
 
 /*
-  2.3.2: Custom is the one selector for every output. Each part's name opens its live
-  copy; the ticks choose what to download; Single document compiles the ticked parts
-  into one file, otherwise they download as separate files or as ZIPs. The Links table
-  keeps only what the selector does not cover.
+  3.0.0 (30 Nov 2026): slimmed to what needs a DC-X page. The @name is kept so
+  ScriptCat installs this over 2.3.2.
 
-  2.3.1: each link row offers Open and Download. Section 3 is Resources: small downloads for blueprint.md, the addendum and
-  the story tracker, with Modules (GUIDE, REFS) and Links in a dropdown beneath it.
-
-  2.3.0: the hub is now the grabber, the DCX 0-5 tools and the outputs. Outputs are
-  primary and fetch the master and addendum fresh at each download, so the master is
-  never shown, opened or pasted. Modules and links are secondary. The shift-pack
-  section and its actions are retired.
-
-  2.2.3: the page-matching section is titled Deployments and opens by default.
-
-  2.2.2: the Outputs panel now mirrors the Desk Hub page: 1 Full (Portable, Skills),
-  2 Custom (Generate document, Generate ZIPs), 3 Modular (GUIDE, REFS), 4 Other
-  (blueprint.md, addendum, story tracker) and 5 Links. The single-outputs list and
-  the Skill ZIP set are gone; editor links no longer point at the master.
-
-  2.2.1: updates now come from GitHub Pages (@updateURL/@downloadURL). The Desk
-  Addendum's public link is its published page, which opens in a tab, not the
-  export download. The Tracker is off the shift set: it is no longer fetched or put
-  in packs or model links; its usage page stays as a contingency. Pack text and
-  filenames no longer carry the paper's name.
-
-  2.2.0: installable skill ZIPs and the complete skill ZIP set are built in
-  memory from the current master. The retired static UPLOAD copies are no
-  longer used.
-
-  2.1.0: the Blueprint source is now Blueprint/MASTER.md, fetched fresh and
-  assembled here by assemble.js (shared with the desk page). Nothing derived
-  is fetched: blueprint.md, the skills, directory.md and the deployments
-  (Portable, Skills, GUIDE, REFS, CUSTOM) are built on demand. Model links
-  point at the hosted build on GitHub Pages
-  (live/blueprint.md), which the workflow rebuilds whenever the master changes. The master is never copied, saved or linked for a model;
-  its row offers Refresh, Open and Paste only. VERSION.txt check retired.
-  Cache and config keys moved to V4.
-
-  2.0.6: Copy/Download full pack and Download separate fetch any Blueprint or
-  Addendum not yet stored before building, instead of stopping with
-  NOT FETCHED. Module Copy/Save does the same for the Blueprint.
-
-  2.0.5: DCX 0-5 tools (the old bookmarklets) sit in a collapsed drop-down.
-  New Modules drop-down: BOOT, EDIT, CHECK, PHOTO, PR and DIRECTORY split from
-  the fetched Blueprint by its component markers, each stamped with the
-  Blueprint version; Copy and Save per module, plus Save EDIT + DIRECTORY.
-
-  2.0.4: the Tracker goes into the pack as links only, never its content.
-  The pack needs only Blueprint and Addendum; Download separate skips the
-  Tracker. The panel can still fetch, copy and save the Tracker for the operator.
-
-  2.0.3: opening prompt cut to the package line and the BOOT/EDIT sentence.
-
-  2.0.2: no load, read, fetch or verify instructions go out to models. The
-  opening prompt is descriptive only; "Copy prompt + links" is removed and
-  model links are a bare list. Verification stays on the operator side: panel
-  states, confirmations, and the manifest's counts and checksums as data.
-
-  2.0.1 changes (shift-pack layer only; Story Grabber, Grok handoff, DCX 0-5,
-  launcher and shortcuts are unchanged):
-  - A failed refresh never overwrites the stored copy. Login pages, blocked
-    HTML and empty responses can no longer enter the pack labelled CACHED.
-  - The specific failure state (LOGIN PAGE, BLOCKED, EMPTY, ERROR, NOT
-    CONFIGURED) is shown on the panel, with the cached copy's age when one
-    is kept.
-  - Login detection runs only on HTML responses, so plain text that mentions
-    "sign in" is no longer misread as a login page.
-  - Blueprint source corrected to Blueprint/BLUEPRINT.txt (the 3.1 path
-    returned 404). Opening and closing markers are checked for all six
-    components, the file must end at END COMPONENT: DIRECTORY, and the
-    MASTER version marker is cross-checked against VERSION.txt.
-  - Version markers in panel and manifest: Blueprint MASTER, Addendum
-    "Last update", Tracker latest row date.
-  - Tracker falls back TSV -> CSV -> gviz CSV, all on the tracker gid.
-  - Copy/download of a pack containing CACHED, PARTIAL or MANUAL components
-    asks for confirmation and lists them; the manifest labels each.
-  - Verify button re-checks stored content (including pasted content).
-  - Model links: public links any model can fetch.
-  - Filename BP_SHIFT_PACK_YYYY-MM-DD_HHMM.txt; separate downloads staggered.
-  - @connect googleusercontent.com added (Google export links redirect there).
-  - Cache and config keys moved to V3, so any copy cached by 2.0.0 is dropped.
+  - Outputs, packs, sources and links are gone from the script: the desk page
+    (cliffspab.github.io/pipeline-registry/desk/) is their only home. The panel
+    links to it. assemble.js and the Google/GitHub fetches are no longer loaded.
+  - BYLINE is out of the grab and of COUNTS again (the 25 Nov change, lost when
+    2.3.3 never reached this machine).
+  - DCX 6 Lotto: stories with "lotto" in the slug, publishing today to today+7,
+    any status; optional News/Oped/Inter limit; full pull, since last pull, list.
+    Replaces the separate DC-X Lotto Pull script (disable that one).
+  - DCX 3 and 4 still take only Ready for output and Published, as before.
+  - Every grab and pull is also posted to the desk page, which keeps the last
+    three. The desk page can start any pull in an open DC-X tab (one with a story
+    list for DCX 1-6); the tab runs it without pop-ups and posts the result back.
+  - History reading waits on DOM changes rather than timers, so a pull still runs
+    at speed in a background tab.
+  - For a browser agent in a DC-X tab: window.bkpDesk.run(tool, args) returns
+    the text, eg run(6, {mode:'since', desks:true}) or run(4, {day:'02'}).
 */
 
 (function () {
   'use strict';
 
-  const VERSION = '2.3.2';
+  const VERSION = '3.0.0';
+  const DESK_PAGE = 'https://cliffspab.github.io/pipeline-registry/desk/';
   const GROK_URL = 'https://grok.com/project/be3fb1fa-1ecc-4f20-b883-80ed54504adf';
   const AUTO_SUBMIT = true;
   const SEND_ON_GRAB = false;
   const GROK_KEY = 'dcxGrokPending';
-  const CACHE_KEY = 'dcxShiftPackCacheV4';
-  const CONFIG_KEY = 'dcxShiftPackConfigV4';
   const PANEL_ID = 'dcx-desk-hub-panel';
   const BUTTON_ID = 'dcx-desk-hub-button';
   const REVIEW_ID = 'dcx-grab-review';
@@ -127,103 +58,36 @@
   const WHO = 'Rob Vass';
   const STATUS_RE = /^(Planning|Subeditor|Clean|Ready for Layout|Ready for output|Typeset|Published)$/i;
   const FINAL_RE = /^(Ready for output|Published)$/i;
+  const DESK_RE = /\b(news|national|front page|op-?ed|opinion|editorial|inter|international|world)\b/i;
+  const LOTTO_DAYS = 7;
+  const MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec';
 
-  const KEYS = ['master','addendum'];
-  const PACK_KEYS = ['master','addendum']; // Tracker is carried as links only
-  const TRACKER_ID = '1X-5vfO8lLYRxwgpyg3RDTqc9d8sz42WKUT4-b8X9DGw';
-  const TRACKER_GID = '1313569477';
-  const ADDENDUM_ID = '1KukKHnoSOAuZiyg_u1k1NiRAQDx4QbuePCVxz4ehXsk';
-  const TRACKER_PUB = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTY4md4NUkzdNHRVYZJQQTwJbaEygbC_JhxWvjqGjioAv4rB0yxpLmG85I0hzsWY4pfZqAHpy6J0PFj/pub?gid=1313569477&single=true&output=csv';
-  const LIVE = 'https://cliffspab.github.io/pipeline-registry/live/';
-  const DESK_NOTES = 'https://docs.google.com/document/d/1RmwVnZ5Od4tityr6ePg1kmy8lKUmSiFIoXbdtS8chJQ/edit';
-  const ADDENDUM_PUB = 'https://docs.google.com/document/d/e/2PACX-1vRlS6VxrVmMwXAUuNhcCdD3WBCFsCWMQr4cUOYsTSIebwEhSri0B84Ew94hyFdvyQqymtaloCYfebPJ/pub';
-  const RAW_BP = 'https://raw.githubusercontent.com/cliffspab/pipeline-registry/refs/heads/main/Blueprint/';
-
-  const DEFAULT_CONFIG = {
-    master: {
-      label: 'Master',
-      url: RAW_BP + 'MASTER.md',
-      openUrl: 'https://github.com/cliffspab/pipeline-registry/blob/main/Blueprint/MASTER.md',
-      modelUrl: 'https://cliffspab.github.io/pipeline-registry/live/blueprint.md', // hosted build, refreshed by the workflow on every push
-      markers: ['NOT FOR EDITORIAL USE', '<!-- @meta'],
-      minChars: 20000
-    },
-    addendum: {
-      label: 'Desk Addendum',
-      url: 'https://docs.google.com/document/d/' + ADDENDUM_ID + '/export?format=txt',
-      openUrl: 'https://docs.google.com/document/d/' + ADDENDUM_ID + '/edit',
-      shareUrl: ADDENDUM_PUB,
-      filename: 'Desk_Addendum.txt',
-      markers: ['DESK ADDENDUM'],
-      minChars: 500
-    },
-    tracker: {
-      label: 'Tracker',
-      url: 'https://docs.google.com/spreadsheets/d/' + TRACKER_ID + '/export?format=tsv&gid=' + TRACKER_GID,
-      fallbackUrls: [
-        'https://docs.google.com/spreadsheets/d/' + TRACKER_ID + '/export?format=csv&gid=' + TRACKER_GID,
-        'https://docs.google.com/spreadsheets/d/' + TRACKER_ID + '/gviz/tq?tqx=out:csv&gid=' + TRACKER_GID
-      ],
-      openUrl: 'https://docs.google.com/spreadsheets/d/' + TRACKER_ID + '/edit?gid=' + TRACKER_GID + '#gid=' + TRACKER_GID,
-      shareUrl: 'https://docs.google.com/spreadsheets/d/' + TRACKER_ID + '/gviz/tq?tqx=out:csv&gid=' + TRACKER_GID,
-      altShareUrl: 'https://docs.google.com/spreadsheets/d/' + TRACKER_ID + '/export?format=csv&gid=' + TRACKER_GID,
-      usageUrl: 'https://go.fuzzylogic.page/usage',
-      filename: 'Desk_Tracker',
-      markers: [],
-      header: /^"?Status"?[\t,]"?Story"?[\t,]/,
-      minChars: 500
-    }
-  };
+  // shared storage keys (DC-X tabs <-> desk page)
+  const K_RESULTS = 'deskResults';   // last 3 results
+  const K_REQUEST = 'deskRequest';   // pull asked for by the desk page
+  const K_PROGRESS = 'deskProgress'; // running pull's progress line
+  const K_BEAT = 'deskBeats';        // DC-X tabs alive
+  const K_MARKS = 'lottoMarks';
+  const K_DESKS = 'lottoDesksOnly';
+  const KEEP_RESULTS = 3;
 
   const FIELD_MAP = {
     tag_Title:'SLUG', tag_ng_CustomLabel:'LABEL', tag_Headline:'HEAD',
-    tag_ng_CustomDeck:'DECK', tag_CF_Authors:'BYLINE', tag_ng_CustomDateline:'DATELINE',
+    tag_ng_CustomDeck:'DECK', tag_ng_CustomDateline:'DATELINE',
     bodies:'BODY', tag_ng_CustomPullQuote:'PULL QUOTE', tag_ng_CustomPointer:'POINTER',
     tag_ng_CustomSidebarTitle:'SIDEBAR HEAD', tag_ng_CustomSidebarText:'SIDEBAR'
   };
-  const FIELD_ORDER = ['SLUG','LABEL','HEAD','DECK','BYLINE','DATELINE','BODY','PULL QUOTE','POINTER','SIDEBAR HEAD','SIDEBAR'];
-  const TOOL_NAMES = ['One story','My list','My sweep','Team list','Team sweep','Edition'];
+  const FIELD_ORDER = ['SLUG','LABEL','HEAD','DECK','DATELINE','BODY','PULL QUOTE','POINTER','SIDEBAR HEAD','SIDEBAR'];
+  const TOOL_NAMES = ['One story','My list','My sweep','Team list','Team sweep','Edition','Lotto'];
+  const W = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
   let fieldEls = {};
-  let sourceState = loadCache();
-  const busy = {};
 
   if (location.hostname === 'grok.com') { grokSide(); return; }
+  if (location.hostname === 'cliffspab.github.io') { deskPage(); return; }
 
-  function clone(x) { return JSON.parse(JSON.stringify(x)); }
-  function getConfig() {
-    // Saved overrides merge per source, so a partial override never drops defaults (header regex etc.).
-    const base = { master: { ...DEFAULT_CONFIG.master }, addendum: { ...DEFAULT_CONFIG.addendum }, tracker: { ...DEFAULT_CONFIG.tracker } };
-    try { const saved = JSON.parse(GM_getValue(CONFIG_KEY, '{}')) || {}; KEYS.forEach(k => { if (saved[k]) Object.assign(base[k], saved[k]); }); } catch (_) {}
-    return base;
-  }
-  function saveConfig(c) { GM_setValue(CONFIG_KEY, JSON.stringify(c)); }
-  function loadCache() {
-    try { return JSON.parse(GM_getValue(CACHE_KEY, '{}')) || {}; }
-    catch (_) { return {}; }
-  }
-  function saveCache() { GM_setValue(CACHE_KEY, JSON.stringify(sourceState)); }
-  function clearCache() { sourceState = {}; GM_deleteValue(CACHE_KEY); renderPackPanel(); notify('Shift-pack cache cleared.'); }
-  function nowISO() { return new Date().toISOString(); }
-  function bkkParts(d) {
-    const p = {};
-    new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
-      .formatToParts(d || new Date()).forEach(x => { p[x.type] = x.value; });
-    return p;
-  }
-  function bkk(d) { const p = bkkParts(d ? new Date(d) : new Date()); return p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute+':'+p.second; }
-  function bangkokStamp() { return bkk(); }
-  function ago(iso) {
-    if (!iso) return '';
-    const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
-    if (m < 1) return 'just now';
-    if (m < 60) return m + 'm ago';
-    const h = Math.floor(m / 60); if (h < 48) return h + 'h ' + (m % 60) + 'm ago';
-    return Math.floor(h / 24) + 'd ago';
-  }
+  // ---------- small helpers ----------
   function safeName(s) { return s.replace(/[^A-Za-z0-9._-]+/g,'_'); }
-  function textCount(s) { return [...String(s || '')].length; }
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-
+  function stamp() { return new Date().toLocaleString('en-GB', { timeZone:'Asia/Bangkok', hour12:false }); }
   function copy(data, done) {
     let ok = false;
     try { if (typeof GM_setClipboard === 'function') { GM_setClipboard(data, 'text'); ok = true; } } catch (_) {}
@@ -233,17 +97,17 @@
     }
     if (done) done(ok);
   }
-  function downloadText(filename, text, type='text/plain;charset=utf-8') {
-    const blob=new Blob([text],{type}); const url=URL.createObjectURL(blob); const a=document.createElement('a');
-    a.href=url; a.download=safeName(filename); document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),3000);
-  }
-  function openTab(url, active=false) {
-    try { GM_openInTab(url,{active,insert:true}); } catch (_) { window.open(url,'_blank','noopener'); }
-  }
   function notify(msg, ms=4500) {
     const n=document.createElement('div'); n.textContent=msg;
     n.style.cssText='position:fixed;z-index:2147483647;top:12px;left:50%;transform:translateX(-50%);background:#0b5a7a;color:#fff;padding:8px 14px;border-radius:6px;font:13px sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.3);white-space:pre-line;max-width:80vw';
     document.body.appendChild(n); setTimeout(()=>n.remove(),ms);
+  }
+  function getJSON(k, d) { try { const v = GM_getValue(k, ''); return v ? JSON.parse(v) : d; } catch (_) { return d; } }
+  function setJSON(k, v) { GM_setValue(k, JSON.stringify(v)); }
+  function postResult(tool, title, text) {
+    const list = getJSON(K_RESULTS, []);
+    list.unshift({ tool, title, text, at: Date.now(), when: stamp(), chars: text.length });
+    setJSON(K_RESULTS, list.slice(0, KEEP_RESULTS));
   }
 
   // ---------- Grok handoff ----------
@@ -254,7 +118,7 @@
   function grokSide() {
     const raw=GM_getValue(GROK_KEY,''); if(!raw)return; let job;
     try{job=JSON.parse(raw);}catch(_){GM_deleteValue(GROK_KEY);return;} GM_deleteValue(GROK_KEY);
-    if(!job?.text || Date.now()-job.ts>120000)return;
+    if(!job||!job.text || Date.now()-job.ts>120000)return;
     const start=Date.now();
     (function wait(){
       const boxes=document.querySelectorAll('textarea[aria-label],div[contenteditable="true"],.ProseMirror');
@@ -275,14 +139,14 @@
   function clean(h){
     if(!h)return''; h=h.replace(/\r?\n/g,' ').replace(/<br\s*\/?\s*>/gi,'\n').replace(/<\/(p|div|h[1-6]|li|blockquote)>/gi,'\n\n').replace(/<[^>]+>/g,'');
     const t=document.createElement('textarea');t.innerHTML=h;
-    return t.value.replace(/\u00a0/g,' ').split('\n').map(l=>l.replace(/[ \t]+/g,' ').trim()).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+    return t.value.replace(/ /g,' ').split('\n').map(l=>l.replace(/[ \t]+/g,' ').trim()).join('\n').replace(/\n{3,}/g,'\n\n').trim();
   }
   function readFields(){
     const out={};fieldEls={};
     for(const el of document.querySelectorAll('[name^="'+PREFIX+'"]')){
       if(!/\[value\]$/.test(el.name)||el.tagName==='SELECT')continue;
       const raw=el.name.slice(PREFIX.length).split(']')[0],key=FIELD_MAP[raw];if(!key||out[key])continue;
-      let val='';try{const ed=el.id&&window.tinymce&&window.tinymce.get(el.id);if(ed)val=ed.getContent();}catch(_){}if(!val)val=el.value||'';
+      let val='';try{const ed=el.id&&W.tinymce&&W.tinymce.get(el.id);if(ed)val=ed.getContent();}catch(_){}if(!val)val=el.value||'';
       val=/<[a-z!\/]/i.test(val)?clean(val):val.trim();if(val){out[key]=val;fieldEls[key]=el;}
     }return out;
   }
@@ -293,484 +157,262 @@
       const c=txt(row.querySelector('.dcx_mce-textlen'))||txt(row.querySelector('.charcount_container')).replace(/^Char count:\s*/i,'');if(c)parts.push(k[0]+k.slice(1).toLowerCase()+': '+c+'.');if(k==='BODY')words=txt(row.querySelector('.mce-wordcount'));
     });if(words)parts.unshift(words+'.');return parts.join(' ');
   }
-  function storyPackage(){const f=readFields();if(!Object.keys(f).length)return null;const lines=[];FIELD_ORDER.forEach(k=>{if(f[k])lines.push(k==='BODY'?'BODY:\n'+f[k]:k+': '+f[k]);});const c=readCounts();if(c)lines.splice(f.SLUG?1:0,0,'COUNTS: '+c);return lines.join('\n\n');}
+  function storyPackage(){const f=readFields();if(!Object.keys(f).length)return null;const lines=[];FIELD_ORDER.forEach(k=>{if(f[k])lines.push(k==='BODY'?'BODY:\n'+f[k]:k+': '+f[k]);});const c=readCounts();if(c)lines.splice(f.SLUG?1:0,0,'COUNTS: '+c);return {text:lines.join('\n\n'),slug:f.SLUG||'story'};}
   function showGrab(data){
-    document.getElementById(REVIEW_ID)?.remove();const box=document.createElement('div');box.id=REVIEW_ID;box.style.cssText='position:fixed;z-index:2147483647;top:20px;right:20px;width:480px;background:#fff;color:#000;border:2px solid #333;padding:10px;font:13px sans-serif;box-shadow:0 4px 20px rgba(0,0,0,.4)';
+    const old=document.getElementById(REVIEW_ID);if(old)old.remove();const box=document.createElement('div');box.id=REVIEW_ID;box.style.cssText='position:fixed;z-index:2147483647;top:20px;right:20px;width:480px;background:#fff;color:#000;border:2px solid #333;padding:10px;font:13px sans-serif;box-shadow:0 4px 20px rgba(0,0,0,.4)';
     const head=document.createElement('div');head.textContent='Review, then copy or send:';head.style.marginBottom='6px';box.appendChild(head);const ta=document.createElement('textarea');ta.value=data;ta.style.cssText='width:100%;height:300px;font:12px monospace';box.appendChild(ta);const bar=document.createElement('div');bar.style.cssText='margin-top:6px;display:flex;gap:8px';
     function add(label,fn,primary=false){const b=document.createElement('button');b.textContent=label;b.style.cssText='padding:4px 10px;cursor:pointer;'+(primary?'background:#0b5a7a;color:#fff;border:0;border-radius:4px':'');b.onclick=fn;bar.appendChild(b);}
     add('Copy',()=>copy(ta.value,ok=>{head.textContent=ok?'Copied to clipboard.':'Copy failed.';}),true);add('Copy + send to Grok',()=>copy(ta.value,()=>{box.remove();sendToGrok(ta.value);}),true);add('Close',()=>box.remove());box.appendChild(bar);document.body.appendChild(box);
   }
-  function grab(){const data=storyPackage();if(!data)return alert('No open story found. Open it in Story Editor first.');if(SEND_ON_GRAB){copy(data);sendToGrok(data);}else showGrab(data);}
+  function grab(){const p=storyPackage();if(!p)return alert('No open story found. Open it in Story Editor first.');postResult('Grab',p.slug,p.text);if(SEND_ON_GRAB){copy(p.text);sendToGrok(p.text);}else showGrab(p.text);}
 
-  // ---------- DC-X tools ----------
-  function outputWindow(name){
-    const w=window.open('',name,'width=900,height=700');if(!w){alert('Pop-up blocked: allow pop-ups for DC-X, then click again');return null;}
-    const show=t=>{w.document.title=name;w.document.body.style.margin='0';w.document.body.innerHTML='<textarea style="width:100%;height:100vh;box-sizing:border-box;font:12px monospace"></textarea>';const a=w.document.querySelector('textarea');a.value=t;a.focus();a.select();try{w.document.execCommand('copy');}catch(_){}};return{w,show};
+  // ---------- list rows ----------
+  function viewName(){return (document.title.match(/"([^"]+)"/)||[,document.title])[1];}
+  function scanRows(){
+    const rows=[],seen=new Set(),noStatus=[];
+    document.querySelectorAll('li.document_data[data-doc_id]').forEach(r=>{
+      const id=r.dataset.doc_id;if(seen.has(id))return;seen.add(id);
+      const L=r.innerText.split('\n').map(s=>s.trim()).filter(Boolean),si=L.findIndex(s=>STATUS_RE.test(s));
+      if(si<0){noStatus.push(L.slice(0,3).join(' / ')||'empty row '+id);return;}
+      let i=si+1,sec='',date='',page='';
+      if(/^\d\d \w{3} \d\d$/.test(L[i+1]||'')){sec=L[i];date=L[i+1];page=/^Page /.test(L[i+2]||'')?L[i+2]:'';i+=page?3:2;}
+      rows.push({id,status:L[si],sec,date,page,slug:L[i]||'?',view:viewName(),mine:L.includes(WHO)});
+    });
+    return {rows,noStatus,rendered:seen.size};
   }
-  function askDay(prefix='Publication day'){const def=String(new Date(Date.now()+864e5).getDate()).padStart(2,'0');const x=prompt(prefix+' (e.g. 14), or all',def);return x===null?null:x.trim().toLowerCase();}
+  function slugDay(slug){return ((slug.replace(/^\/\/\s*MERGED\s*\/\/\s*/i,'').match(/^\d+/)||[''])[0].slice(0,2));}
   function listRows(day,mine){
-    const dd=day.padStart(2,'0'),view=(document.title.match(/"([^"]+)"/)||[,document.title])[1],map=new Map();
-    document.querySelectorAll('li.document_data[data-doc_id]').forEach(r=>{const id=r.dataset.doc_id;if(map.has(id))return;const L=r.innerText.split('\n').map(s=>s.trim()).filter(Boolean),si=L.findIndex(s=>STATUS_RE.test(s));if(si<0||!FINAL_RE.test(L[si])||(mine&&!L.includes(WHO)))return;let i=si+1,sec='',date='',page='';if(/^\d\d \w{3} \d\d$/.test(L[i+1]||'')){sec=L[i];date=L[i+1];page=/^Page /.test(L[i+2]||'')?L[i+2]:'';i+=page?3:2;}const slug=L[i]||'?';const dg=date?date.slice(0,2):((slug.replace(/^\/\/\s*MERGED\s*\/\/\s*/i,'').match(/^\d+/)||[''])[0].slice(0,2).padStart(2,'0'));if(day!=='all'&&dg!==dd)return;map.set(id,{id,status:L[si],sec,date,page,slug,view});});return map;
+    const dd=day.padStart(2,'0'),map=new Map();
+    scanRows().rows.forEach(x=>{if(!FINAL_RE.test(x.status)||(mine&&!x.mine))return;const dg=x.date?x.date.slice(0,2):slugDay(x.slug).padStart(2,'0');if(day!=='all'&&dg!==dd)return;map.set(x.id,x);});
+    return map;
   }
   function rowLine(x){return[x.id,x.status,x.sec,x.date,x.page,x.slug,x.view].join('\t');}
+
+  // ---------- history ----------
+  function waitForTable(ms){
+    return new Promise(res=>{
+      const find=()=>{const d=document.querySelector('#action-dialog .bd');return d&&d.querySelector('table')?d:null;};
+      const hit=find();if(hit)return res(hit);
+      const obs=new MutationObserver(()=>{const d=find();if(d){obs.disconnect();clearTimeout(t);res(d);}});
+      obs.observe(document.body,{childList:true,subtree:true});
+      const t=setTimeout(()=>{obs.disconnect();res(find());},ms);
+    });
+  }
   async function historyDialog(id){
-    const old=document.querySelector('#action-dialog .bd');if(old)old.innerHTML='';app.executeAction(null,'documentchangelog','',[id],true);let d=null;for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,250));d=document.querySelector('#action-dialog .bd');if(d?.querySelector('table'))break;}return d?.querySelector('table')?d:null;
+    const old=document.querySelector('#action-dialog .bd');if(old)old.innerHTML='';
+    W.app.executeAction(null,'documentchangelog','',[id],true);
+    return waitForTable(15000);
   }
-  function parseHistory(d){const E=[];let k=0;const time=s=>{const x=s.match(/(\d+) (\w{3}) (\d\d) (\d+):(\d\d) (AM|PM)/);if(!x)return 0;const hr=(+x[4]===12?0:+x[4])+(x[6]==='PM'?12:0);return new Date(2000+ +x[3],'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(x[2])/3,+x[1],hr,+x[5]).getTime();};d.querySelectorAll('table').forEach(t=>{let h=t.previousElementSibling;while(h&&!h.innerText.trim())h=h.previousElementSibling;const head=h?h.innerText.trim():'',rows=[];t.querySelectorAll('tr').forEach(r=>{const c=[...r.children].map(x=>x.innerText.trim());if(c.length>=3&&!/^(Last edited by|dcx\.dbobject|Word count|Char count)/.test(c[0]))rows.push([c[0].replace(/:$/,''),c[1]||'—',c[2]||'—']);});E.push({head,time:time(head),k:k++,rows});});return E;}
-  function closeHistory(){document.querySelector('#action-dialog .container-close')?.click();}
-  async function tool0(){const o=outputWindow('DC-X history');if(!o)return;o.show('Working...');let id=(location.hash.match(/doc\w{15,}/)||[])[0];if(!id){const q=prompt('Doc ID or slug','');if(!q){o.w.close();return;}id=/^doc\w{15,}$/.test(q)?q:null;if(!id){const r=[...document.querySelectorAll('[data-doc_id]')].find(e=>e.textContent.replace(/\s+/g,' ').toLowerCase().includes(q.toLowerCase()));id=r?.dataset.doc_id;}if(!id)return o.show('Not found: '+q);}const d=await historyDialog(id);if(!d)return o.show('History did not load for '+id);const out=['DOC '+id];parseHistory(d).forEach(e=>{out.push('=== '+e.head);e.rows.forEach(([f,a,b])=>out.push(f+'\n  WAS: '+a+'\n  NOW: '+b));});o.show(out.join('\n'));o.w.focus();}
-  function listTool(mine){const day=askDay(mine?'Publication day':'TEAM list - publication day');if(day===null)return;const o=outputWindow(mine?'DC-X my list':'DC-X team list');if(!o)return;const rows=listRows(day,mine);o.show('# '+(mine?'MY ':'TEAM ')+rows.size+' found, day '+day+'\n'+[...rows.values()].map(rowLine).join('\n'));o.w.focus();}
-  async function sweepTool(mine){if(typeof app==='undefined')return alert('Run this in DC-X with a story list showing');const day=askDay(mine?'Publication day':'TEAM sweep - publication day');if(day===null)return;const o=outputWindow(mine?'DC-X my sweep':'DC-X team sweep');if(!o)return;const rows=listRows(day,mine),ids=[...rows.keys()],out=[];if(!ids.length)return o.show('0 stories for day '+day+' in this view');for(let n=0;n<ids.length;n++){const id=ids[n],meta=rows.get(id);o.show('Found '+ids.length+'. Reading '+(n+1)+' of '+ids.length+'...');const d=await historyDialog(id);if(!d){out.push('### '+rowLine(meta)+'\nHISTORY DID NOT LOAD');continue;}const E=parseHistory(d),block=['### '+rowLine(meta)];if(mine){const saves=E.filter(e=>/Document updated \(Rob Vass\)/.test(e.head)).map(e=>e.time);if(!saves.length)block.push('No Rob Vass save in history');else{const t0=Math.min(...saves);E.filter(e=>/Document/.test(e.head)&&e.time>=t0&&e.rows.length).sort((a,b)=>a.time-b.time||b.k-a.k).forEach(e=>{block.push('=== '+e.head);e.rows.forEach(([f,a,b])=>block.push(f+'\n  WAS: '+a+'\n  NOW: '+b));});}}else{const last={};E.filter(e=>/Document/.test(e.head)&&e.rows.length).sort((a,b)=>a.time-b.time||b.k-a.k).forEach(e=>{block.push('=== '+e.head);e.rows.forEach(([f,a,b])=>{block.push(f+'\n  '+(a===last[f]?'NOW: '+b:'WAS: '+a+'\n  NOW: '+b));last[f]=b;});});}out.push(block.join('\n'));closeHistory();}o.show('# '+(mine?'MY ':'TEAM ')+ids.length+' stories, day '+day+'\n\n'+out.join('\n\n'));o.w.focus();}
-  async function editionTool(){if(typeof app==='undefined')return alert('Run this in DC-X with a story list showing');const day=askDay('EDITION final copy - publication day');if(day===null)return;const o=outputWindow('DC-X edition');if(!o)return;const rows=listRows(day,false),ids=[...rows.keys()],out=[],fields=['Label','Headline','Deck','Byline','Body ()','Caption'];for(let n=0;n<ids.length;n++){const id=ids[n],meta=rows.get(id);o.show('Found '+ids.length+'. Reading '+(n+1)+' of '+ids.length+'...');const d=await historyDialog(id);if(!d){out.push('### '+meta.page+'  '+meta.slug+'\nHISTORY DID NOT LOAD');continue;}const fin={};parseHistory(d).filter(e=>/Document/.test(e.head)).sort((a,b)=>a.time-b.time||b.k-a.k).forEach(e=>e.rows.forEach(([f,a,b])=>fin[f]=b==='—'?'':b));const block=['### '+[meta.page,meta.slug].filter(Boolean).join('  ')];fields.forEach(f=>{const v=(fin[f]||'').trim();if(v)block.push('['+f.replace(' ()','')+'] '+v);});out.push(block.join('\n'));closeHistory();}o.show('# EDITION '+ids.length+' stories, day '+day+'\n\n'+out.join('\n\n'));o.w.focus();}
-  function runTool(id){try{if(id===0)return tool0();if(id===1)return listTool(true);if(id===2)return sweepTool(true);if(id===3)return listTool(false);if(id===4)return sweepTool(false);if(id===5)return editionTool();}catch(e){alert('DCX '+id+' failed: '+e.message);console.error(e);}}
+  function closeHistory(){const c=document.querySelector('#action-dialog .container-close');if(c)c.click();}
+  function parseHistory(d){const E=[];let k=0;const time=s=>{const x=s.match(/(\d+) (\w{3}) (\d\d) (\d+):(\d\d) (AM|PM)/);if(!x)return 0;const hr=(+x[4]===12?0:+x[4])+(x[6]==='PM'?12:0);return new Date(2000+ +x[3],MONTHS.indexOf(x[2])/3,+x[1],hr,+x[5]).getTime();};d.querySelectorAll('table').forEach(t=>{let h=t.previousElementSibling;while(h&&!h.innerText.trim())h=h.previousElementSibling;const head=h?h.innerText.trim():'',rows=[];t.querySelectorAll('tr').forEach(r=>{const c=[...r.children].map(x=>x.innerText.trim());if(c.length>=3&&!/^(Last edited by|dcx\.dbobject|Word count|Char count)/.test(c[0]))rows.push([c[0].replace(/:$/,''),c[1]||'—',c[2]||'—']);});E.push({head,time:time(head),k:k++,rows});});return E;}
+  // Document saves in order; same minute: DC-X lists newest first, so reverse list position
+  function docSaves(E){return E.filter(e=>/Document/.test(e.head)&&e.rows.length).sort((a,b)=>a.time-b.time||b.k-a.k);}
+  function historyLines(saves,from=0){
+    const out=[],last={},shown={};
+    saves.forEach((e,n)=>{if(n>=from)out.push('=== '+e.head);e.rows.forEach(([f,a,b])=>{if(n>=from){out.push(f+'\n  '+(a===last[f]&&shown[f]?'NOW: '+b:'WAS: '+a+'\n  NOW: '+b));shown[f]=true;}last[f]=b;});});
+    return out;
+  }
+  const FINAL_FIELDS=['Label','Headline','Deck','Byline','Body ()','Pull quote','Caption'];
+  function finalCopy(saves){const fin={};saves.forEach(e=>e.rows.forEach(([f,,b])=>{fin[f]=b==='—'?'':b;}));const out=[];FINAL_FIELDS.forEach(f=>{const v=(fin[f]||'').trim();if(v)out.push('['+f.replace(' ()','')+'] '+v);});return out;}
 
-  // ---------- Shift-pack builder ----------
-  // PURE-START (no DOM or GM calls between these markers)
-  const MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec';
-  function htmlLike(s) { return /<(?:!doctype|html|head|body|form|script)\b/i.test(String(s).slice(0,3000)); }
-  function loginLike(s) { return /accounts\.google\.com|ServiceLogin|Sign in - Google|request access|you need permission|access denied/i.test(String(s).slice(0,20000)); }
-  function firstLine(text) { return String(text).replace(/^﻿/,'').split(/\r?\n/,1)[0]; }
-  function versionOf(key, text) {
-    text = String(text || '');
-    if (key === 'master') {
-      const m = text.match(/"edition":\s*"([^"]+)"/);
-      return m ? m[1] : '';
-    }
-    if (key === 'addendum') {
-      const m = text.match(/Last update:\s*([^\r\n]+)/i);
-      return m ? 'Last update ' + m[1].trim() : '';
-    }
-    if (key === 'tracker') {
-      let best = 0, label = '';
-      const re = /\b(\d{2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (20\d\d)\b/g; let m;
-      while ((m = re.exec(text))) { const t = Date.UTC(+m[3], MONTHS.indexOf(m[2]) / 3, +m[1]); if (t > best) { best = t; label = m[0]; } }
-      return label ? 'latest row ' + label : '';
-    }
-    return '';
+  // ---------- tools: each returns text ----------
+  async function tool0(q){
+    let id=(location.hash.match(/doc\w{15,}/)||[])[0];
+    if(q){id=/^doc\w{15,}$/.test(q)?q:null;if(!id){const r=[...document.querySelectorAll('[data-doc_id]')].find(e=>e.textContent.replace(/\s+/g,' ').toLowerCase().includes(q.toLowerCase()));id=r&&r.dataset.doc_id;}}
+    if(!id)return 'Not found: '+(q||'no open story');
+    const d=await historyDialog(id);if(!d)return 'History did not load for '+id;
+    const out=['DOC '+id];parseHistory(d).forEach(e=>{out.push('=== '+e.head);e.rows.forEach(([f,a,b])=>out.push(f+'\n  WAS: '+a+'\n  NOW: '+b));});closeHistory();return out.join('\n');
   }
-  function classify(key, res, cfg) {
-    const text = String(res.text || ''), ct = String(res.contentType || '').toLowerCase(), fu = String(res.finalUrl || '');
-    if (/accounts\.google\.com|ServiceLogin/i.test(fu)) return { state:'LOGIN PAGE', detail:'Redirected to Google sign-in' };
-    if (!text.trim()) return { state:'EMPTY', detail:'No content returned' };
-    if (ct.includes('text/html') || htmlLike(text)) {
-      if (loginLike(text)) return { state:'LOGIN PAGE', detail:'Sign-in or permission page returned' };
-      return { state:'BLOCKED', detail:'HTML page returned instead of source text' };
-    }
-    const n = text.length;
-    if (cfg.minChars && n < cfg.minChars) return { state:'PARTIAL', detail:'Only ' + n + ' chars; expected at least ' + cfg.minChars };
-    const missing = (cfg.markers || []).filter(m => !text.includes(m));
-    if (missing.length) return { state:'PARTIAL', detail:'Missing ' + missing.length + ' marker(s): ' + missing.join(', ').replace(/<!--\s*|\s*-->/g,'') };
-    if (cfg.endMarker && !text.slice(-1500).includes(cfg.endMarker)) return { state:'PARTIAL', detail:'Does not end at ' + cfg.endMarker + ' (possibly truncated)' };
-    if (cfg.header && !(cfg.header instanceof RegExp ? cfg.header : new RegExp(cfg.header)).test(firstLine(text))) return { state:'PARTIAL', detail:'Unexpected header row: ' + firstLine(text).slice(0,60) };
-    if (key === 'master') {
-      if (typeof BKPAssemble === 'undefined') return { state:'PARTIAL', detail:'Assembler (assemble.js) not loaded' };
-      try {
-        const m = BKPAssemble.parse(text), outs = BKPAssemble.outputs(m).filter(n => n !== 'addendum');
-        outs.forEach(n => BKPAssemble.render(m, n));
-        return { state:'READY', detail:outs.length + ' outputs assemble' };
-      } catch (e) { return { state:'PARTIAL', detail:'Does not assemble: ' + e.message }; }
-    }
-    return { state:'READY', detail:'Verified' };
+  function listText(day,mine){const rows=listRows(day,mine);return '# '+(mine?'MY ':'TEAM ')+rows.size+' found, day '+day+'\n'+[...rows.values()].map(rowLine).join('\n');}
+  async function sweepText(day,mine,progress){
+    const rows=listRows(day,mine),ids=[...rows.keys()],out=[];if(!ids.length)return '0 stories for day '+day+' in this view';
+    for(let n=0;n<ids.length;n++){const id=ids[n],meta=rows.get(id);progress('Reading '+(n+1)+' of '+ids.length+'...');const d=await historyDialog(id);if(!d){out.push('### '+rowLine(meta)+'\nHISTORY DID NOT LOAD');continue;}const saves=docSaves(parseHistory(d)),block=['### '+rowLine(meta)];
+      if(mine){const mineT=saves.filter(e=>/Document updated \(Rob Vass\)/.test(e.head)).map(e=>e.time);if(!mineT.length)block.push('No Rob Vass save in history');else{const t0=Math.min(...mineT);saves.filter(e=>e.time>=t0).forEach(e=>{block.push('=== '+e.head);e.rows.forEach(([f,a,b])=>block.push(f+'\n  WAS: '+a+'\n  NOW: '+b));});}}
+      else block.push(...historyLines(saves));
+      out.push(block.join('\n'));closeHistory();}
+    return '# '+(mine?'MY ':'TEAM ')+ids.length+' stories, day '+day+'\n\n'+out.join('\n\n');
   }
-  // PURE-END
-
-  const STATE_COLOURS = { READY:'#137333', MANUAL:'#137333', CACHED:'#b45309', PARTIAL:'#b45309', FETCHING:'#2563eb' };
-  function usableState(x) { return !!(x && x.text && ['READY','CACHED','PARTIAL','MANUAL'].includes(x.state)); }
-  function needsWarning(x) { return usableState(x) && !(x.state === 'READY' && x.contentState === 'READY'); }
-
-  function requestText(url) {
-    return new Promise((resolve, reject) => GM_xmlhttpRequest({
-      method:'GET', url, anonymous:false, timeout:30000,
-      headers:{ Accept:'text/plain,text/tab-separated-values,text/csv,*/*' },
-      onload:r => {
-        const ct = ((r.responseHeaders || '').match(/content-type:\s*([^\r\n]+)/i) || [,''])[1];
-        if (r.status >= 200 && r.status < 300) resolve({ text:r.responseText || '', status:r.status, finalUrl:r.finalUrl || url, contentType:ct });
-        else { const e = new Error('HTTP ' + r.status); e.finalUrl = r.finalUrl || url; reject(e); }
-      },
-      onerror:() => reject(new Error('Network/CORS error')),
-      ontimeout:() => reject(new Error('Timed out'))
-    }));
-  }
-  function trackerExt(text) { return firstLine(text).includes('\t') ? 'tsv' : 'csv'; }
-  function fileNameFor(key, s) { const c = getConfig()[key]; return key === 'tracker' ? c.filename + '.' + trackerExt(s.text || '') : c.filename; }
-  function labelFromUrl(url) {
-    if (/format=tsv/.test(url)) return 'TSV'; if (/gviz/.test(url)) return 'gviz CSV'; if (/format=csv/.test(url)) return 'CSV';
-    return 'primary';
+  async function editionText(day,progress){
+    const rows=listRows(day,false),ids=[...rows.keys()],out=[];
+    for(let n=0;n<ids.length;n++){const id=ids[n],meta=rows.get(id);progress('Reading '+(n+1)+' of '+ids.length+'...');const d=await historyDialog(id);if(!d){out.push('### '+meta.page+'  '+meta.slug+'\nHISTORY DID NOT LOAD');continue;}out.push(['### '+[meta.page,meta.slug].filter(Boolean).join('  '),...finalCopy(docSaves(parseHistory(d)))].join('\n'));closeHistory();}
+    return '# EDITION '+ids.length+' stories, day '+day+'\n\n'+out.join('\n\n');
   }
 
-  async function refreshSource(key, quiet=false) {
-    const cfg = getConfig()[key];
-    const prev = sourceState[key] && sourceState[key].text ? { ...sourceState[key] } : null;
-    const urls = [cfg.url, ...(cfg.fallbackUrls || [])].filter(Boolean);
-    if (!urls.length) {
-      sourceState[key] = { ...(prev || {}), state: prev ? 'CACHED' : 'NOT CONFIGURED', detail:'No source URL configured' + (prev ? '; stored copy kept' : '') };
-      saveCache(); renderPackPanel(); return sourceState[key];
-    }
-    busy[key] = true; renderPackPanel();
-    const fails = []; let partial = null;
-    try {
-      for (const url of urls) {
-        let r, check;
-        try { r = await requestText(url); check = classify(key, r, cfg); }
-        catch (e) { fails.push({ state:'ERROR', detail:labelFromUrl(url) + ': ' + e.message }); continue; }
-        const fresh = { state:check.state, contentState:check.state, detail:check.detail, text:r.text, url:r.finalUrl, requestUrl:url,
-                        retrieved:nowISO(), lastAttempt:nowISO(), chars:textCount(r.text), version:versionOf(key, r.text), manual:false };
-        if (check.state === 'READY') {
-          if (fails.length) fresh.detail += ' (via ' + labelFromUrl(url) + ' fallback)';
-          sourceState[key] = fresh; saveCache(); return fresh;
-        }
-        if (check.state === 'PARTIAL') { if (!partial) partial = fresh; continue; }
-        fails.push({ state:check.state, detail:labelFromUrl(url) + ': ' + check.detail });
-      }
-
-      // No READY result.
-      const keepPrev = prev && (prev.contentState === 'READY' || prev.state === 'MANUAL');
-      if (partial && !keepPrev) {
-        partial.detail += fails.length ? ' · other routes: ' + fails.map(f => f.detail).join('; ') : '';
-        sourceState[key] = partial; saveCache();
-        if (!quiet) notify(cfg.label + ': PARTIAL. ' + partial.detail, 8000);
-        return partial;
-      }
-      const why = partial ? 'fresh copy PARTIAL (' + partial.detail + ')' : fails.map(f => f.state + ' — ' + f.detail).join('; ');
-      if (prev) {
-        const manual = prev.state === 'MANUAL';
-        sourceState[key] = { ...prev, state: manual ? 'MANUAL' : 'CACHED', lastAttempt:nowISO(),
-          lastFailState: partial ? 'PARTIAL' : (fails[0] && fails[0].state) || 'ERROR',
-          detail: 'Refresh failed: ' + why + (manual ? '; manual content kept' : '; showing copy retrieved ' + ago(prev.retrieved)) };
-      } else {
-        const st = (fails[0] && fails[0].state) || 'ERROR';
-        sourceState[key] = { state:st, detail:why || 'Retrieval failed', text:'', chars:0, lastAttempt:nowISO(), lastFailState:st };
-      }
-      saveCache();
-      if (!quiet) notify(cfg.label + ': ' + sourceState[key].state + '. ' + sourceState[key].detail, 9000);
-      return sourceState[key];
-    } finally { busy[key] = false; renderPackPanel(); }
-  }
-  async function refreshAll() {
-    for (const k of KEYS) await refreshSource(k, true);
-    notify(KEYS.map(k => getConfig()[k].label + ': ' + ((sourceState[k] || {}).state || 'NOT FETCHED')).join('\n'), 7000);
-  }
-  function verifyAll() {
-    const cfgAll = getConfig(), lines = [];
-    KEYS.forEach(k => {
-      const s = sourceState[k];
-      if (!s || !s.text) { lines.push(cfgAll[k].label + ': no stored content'); return; }
-      const check = classify(k, { text:s.text, contentType:'text/plain', finalUrl:'' }, cfgAll[k]);
-      s.contentState = check.state; s.version = versionOf(k, s.text); s.chars = textCount(s.text);
-      if (s.state === 'READY' && check.state !== 'READY') { s.state = check.state === 'PARTIAL' ? 'PARTIAL' : check.state; s.detail = check.detail; }
-      else if (s.state === 'MANUAL') s.detail = 'Manually supplied · check: ' + check.state + ' (' + check.detail + ')';
-      else if (s.state === 'CACHED') s.detail = s.detail.replace(/ · check: .*$/,'') + ' · check: ' + check.state;
-      lines.push(cfgAll[k].label + ': ' + s.state + ' / content ' + check.state + (s.version ? ' · ' + s.version : ''));
-    });
-    saveCache(); renderPackPanel(); notify(lines.join('\n'), 8000);
-  }
-  async function sha256(text) { const b = new TextEncoder().encode(text), h = await crypto.subtle.digest('SHA-256', b); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2,'0')).join(''); }
-
-  // ---------- assembly (assemble.js, from the stored master) ----------
-  function master() {
-    const s = sourceState.master;
-    if (!s || !s.text) throw new Error('No master stored. Refresh it first.');
-    if (typeof BKPAssemble === 'undefined') throw new Error('Assembler not loaded (check the @require line).');
-    return BKPAssemble.parse(s.text);
-  }
-  function addendumText() { const s = sourceState.addendum; return s && s.text ? s.text : ''; }
-  function assembled(name) { return BKPAssemble.render(master(), name, { addendum: addendumText() }); }
-
-  async function manifest(blueprint) {
-    const cfg = getConfig(), s = sourceState.master || {}, a = sourceState.addendum || {};
-    const lines = ['Desk Shift Pack', 'Built: ' + bangkokStamp() + ' Thailand time', 'Desk Hub: v' + VERSION, ''];
-    lines.push('BLUEPRINT');
-    lines.push('Assembled from master edition: ' + (s.version || 'not found'));
-    lines.push('Master state: ' + (s.state || 'NOT FETCHED') + (s.contentState && s.contentState !== s.state ? ' (content check: ' + s.contentState + ')' : ''));
-    lines.push('Master retrieved: ' + (s.retrieved ? bkk(s.retrieved) + ' Thailand time (' + ago(s.retrieved) + ')' : 'not available') + (s.manual ? ' · manual paste' : ''));
-    lines.push('Characters: ' + textCount(blueprint));
-    lines.push('SHA-256: ' + await sha256(blueprint));
-    if (s.state === 'CACHED') lines.push('Cached: YES — last refresh failed (' + (s.lastFailState || 'ERROR') + ') at ' + bkk(s.lastAttempt));
-    if (s.detail) lines.push('Note: ' + s.detail);
-    lines.push('');
-    const c = cfg.addendum;
-    lines.push('DESK ADDENDUM');
-    lines.push('State: ' + (a.state || 'NOT FETCHED') + (a.contentState && a.contentState !== a.state ? ' (content check: ' + a.contentState + ')' : ''));
-    lines.push('Version: ' + (a.version || 'not found'));
-    lines.push('Source: ' + (a.manual ? 'manual paste' : (a.requestUrl || c.url)));
-    lines.push('Public link: ' + c.shareUrl);
-    lines.push('Retrieved: ' + (a.retrieved ? bkk(a.retrieved) + ' Thailand time (' + ago(a.retrieved) + ')' : 'not available'));
-    lines.push('Characters: ' + (a.chars || 0));
-    if (a.text) lines.push('SHA-256: ' + await sha256(a.text));
-    lines.push('Cached: ' + (a.state === 'CACHED' ? 'YES — last refresh failed (' + (a.lastFailState || 'ERROR') + ') at ' + bkk(a.lastAttempt) : 'no'));
-    lines.push('Manual: ' + (a.manual ? 'YES' : 'no'));
-    if (a.detail) lines.push('Note: ' + a.detail);
-    return lines.join('\n').trim();
-  }
-  function openingPrompt() {
-    return `Desk package for this chat.
-
-BOOT routes each job and EDIT is the base every job builds on.`;
-  }
-  function modelLinks() {
-    const c = getConfig(), out = [];
-    if (c.master.modelUrl) out.push('Blueprint (plain text): ' + c.master.modelUrl);
-    out.push('Desk Addendum: ' + c.addendum.shareUrl);
-    return out.join('\n');
-  }
-  function editorLinks() {
-    const c = getConfig();
-    return ['Desk Addendum: ' + c.addendum.openUrl, 'Story tracker: ' + c.tracker.openUrl, 'Tracker usage: ' + c.tracker.usageUrl].join('\n');
-  }
-  async function ensureSources(keys) {
-    const need = keys.filter(k => !usableState(sourceState[k]));
-    if (!need.length) return;
-    notify('Fetching ' + need.map(k => getConfig()[k].label).join(' and ') + '...', 3000);
-    for (const k of need) await refreshSource(k, true);
-  }
-  async function ensurePackSources() { return ensureSources(PACK_KEYS); }
-  function confirmFresh(keys, what) {
-    const cfg = getConfig(), warn = keys.filter(k => needsWarning(sourceState[k]));
-    if (!warn.length) return true;
-    const list = warn.map(k => { const s = sourceState[k]; return '- ' + cfg[k].label + ': ' + s.state + (s.contentState && s.contentState !== s.state ? ' / content ' + s.contentState : '') + (s.retrieved ? ', retrieved ' + ago(s.retrieved) : ''); }).join('\n');
-    return confirm(what + ' uses sources that are not fresh verified copies:\n\n' + list + '\n\nGo ahead anyway?');
-  }
-  async function buildPack() {
-    const cfg = getConfig();
-    await ensurePackSources();
-    const missing = PACK_KEYS.filter(k => !usableState(sourceState[k]));
-    if (missing.length) throw new Error('Unavailable: ' + missing.map(k => cfg[k].label + ' (' + ((sourceState[k] || {}).state || 'NOT FETCHED') + ')').join(', ') + '\nRefresh, or Paste the content manually.');
-    if (!confirmFresh(PACK_KEYS, 'This pack')) return null;
-    const blueprint = assembled('blueprint');
-    const man = await manifest(blueprint);
-    return ['===== BEGIN MANIFEST =====', man, '===== END MANIFEST =====', '',
-            '===== BEGIN OPENING PROMPT =====', openingPrompt(), '===== END OPENING PROMPT =====', '',
-            '===== BEGIN BLUEPRINT =====', blueprint.replace(/\n$/, ''), '===== END BLUEPRINT =====', '',
-            '===== BEGIN DESK ADDENDUM =====', sourceState.addendum.text, '===== END DESK ADDENDUM =====', ''].join('\n');
-  }
-  function manualSource(key) {
-    const cfg = getConfig()[key], old = (sourceState[key] && sourceState[key].text) || '';
-    const w = window.open('', 'dcxmanual', 'width=900,height=760'); if (!w) return alert('Pop-up blocked.');
-    w.document.body.innerHTML = '<h3></h3><p style="font:12px sans-serif;color:#555"></p><textarea style="width:100%;height:76vh;box-sizing:border-box;font:12px monospace"></textarea><br><button id="save">Use this content</button> <button id="cancel">Cancel</button>';
-    w.document.querySelector('h3').textContent = 'Paste ' + cfg.label + ' content';
-    w.document.querySelector('p').textContent = 'Stored as MANUAL and checked against the same markers as a fetched copy.';
-    const ta = w.document.querySelector('textarea'); ta.value = old;
-    w.document.querySelector('#save').onclick = () => {
-      const text = ta.value; if (!text.trim()) return w.alert('Nothing pasted.');
-      const check = classify(key, { text, contentType:'text/plain', finalUrl:'' }, cfg);
-      sourceState[key] = { state:'MANUAL', contentState:check.state, detail:'Manually supplied · check: ' + check.state + ' (' + check.detail + ')', text,
-                           retrieved:nowISO(), chars:textCount(text), url:'manual', requestUrl:'manual', version:versionOf(key, text), manual:true };
-      saveCache(); renderPackPanel(); w.close(); notify(cfg.label + ' stored as MANUAL · check: ' + check.state);
-    };
-    w.document.querySelector('#cancel').onclick = () => w.close(); ta.focus();
-  }
-  function sourceAction(key, action) {
-    const cfg = getConfig()[key], s = sourceState[key] || {};
-    if (key === 'master' && !['refresh','open','manual'].includes(action)) return notify('The master is not for editorial use; use the Outputs below.');
-    if (action === 'refresh') return refreshSource(key);
-    if (action === 'open') return openTab(cfg.openUrl || cfg.url, true);
-    if (action === 'link') return copy(cfg.shareUrl, ok => notify(ok ? cfg.label + ' public link copied.' : 'Copy failed.'));
-    if (action === 'copy') { if (!s.text) return notify(cfg.label + ' has no stored content.'); if (needsWarning(s)) notify(cfg.label + ' copied, but it is ' + s.state + '.'); return copy(s.text, ok => { if (!needsWarning(s)) notify(ok ? cfg.label + ' copied.' : 'Copy failed.'); }); }
-    if (action === 'download') { if (!s.text) return notify(cfg.label + ' has no stored content.'); return downloadText(fileNameFor(key, s), s.text); }
-    if (action === 'manual') return manualSource(key);
-  }
-  function renderPackPanel() { renderOutputs(); }
-  async function packAction(action) {
-    try {
-      if (action === 'refresh') return refreshAll();
-      if (action === 'verify') return verifyAll();
-      if (action === 'prompt') return copy(openingPrompt(), ok => notify(ok ? 'Opening prompt copied.' : 'Copy failed.'));
-      if (action === 'modellinks') return copy(modelLinks(), ok => notify(ok ? 'Public model links copied.' : 'Copy failed.'));
-      if (action === 'links') return copy(editorLinks(), ok => notify(ok ? 'Editor links copied.' : 'Copy failed.'));
-      if (action === 'open') { const c = getConfig(); KEYS.forEach(k => openTab(c[k].openUrl || c[k].url, false)); return; }
-      if (action === 'usage') return openTab(getConfig().tracker.usageUrl, true);
-      if (action === 'copy') { const p = await buildPack(); if (p === null) return; return copy(p, ok => notify(ok ? 'Complete shift pack copied (' + textCount(p).toLocaleString() + ' chars).' : 'Copy failed.')); }
-      if (action === 'download') { const p = await buildPack(); if (p === null) return; const t = bkkParts(); return downloadText('DESK_SHIFT_PACK_' + t.year + '-' + t.month + '-' + t.day + '_' + t.hour + t.minute + '.txt', p); }
-      if (action === 'separate') return deployAction('portable', 'save');
-      if (action === 'clear') { if (confirm('Clear all cached shift-pack content?')) clearCache(); return; }
-    } catch (e) { alert('Shift Pack: ' + e.message); }
+  // ---------- DCX 6 Lotto ----------
+  function bkkToday(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((o,x)=>(o[x.type]=x.value,o),{});return new Date(+p.year,+p.month-1,+p.day);}
+  function lottoWindow(){const t=bkkToday(),out=[];for(let i=0;i<=LOTTO_DAYS;i++)out.push(new Date(t.getFullYear(),t.getMonth(),t.getDate()+i));return out;}
+  function rowDate(s){const m=String(s||'').match(/^(\d\d) (\w{3}) (\d\d)$/);if(!m)return null;const mo=MONTHS.indexOf(m[2])/3;return mo<0?null:new Date(2000+ +m[3],mo,+m[1]);}
+  function inLottoWindow(row){const days=lottoWindow(),d=rowDate(row.date);if(d)return days.some(x=>x.getTime()===d.getTime());const n=slugDay(row.slug);return !!n&&days.some(x=>x.getDate()===+n);}
+  function lottoRowLine(x){return [x.page,x.slug,x.status,x.sec,x.date,x.id].filter(Boolean).join('  |  ');}
+  async function lottoText(mode,desksOnly,progress){
+    const scan=scanRows(),sections={};let notLotto=0,outside=0,offDesk=0;const rows=[];
+    scan.rows.forEach(x=>{if(!/lotto/i.test(x.slug)){notLotto++;return;}if(!inLottoWindow(x)){outside++;return;}const s=x.sec||'(none)';sections[s]=(sections[s]||0)+1;if(desksOnly&&!DESK_RE.test(x.sec)){offDesk++;return;}rows.push(x);});
+    const head=['# LOTTO '+mode.toUpperCase()+' | '+stamp()+' | view: '+viewName(),
+      '# matched '+rows.length+' | rows on screen '+scan.rendered+' | no "lotto" '+notLotto+' | outside 7 days '+outside+(desksOnly?' | other desks '+offDesk:' | all desks'),
+      '# sections seen: '+Object.entries(sections).map(([s,n])=>s+' '+n).join(', ')];
+    if(scan.noStatus.length)head.push('# rows with no recognised status (skipped, usually pictures) '+scan.noStatus.length+': '+scan.noStatus.join(' || '));
+    if(mode==='list')return head.concat('',rows.map(lottoRowLine)).join('\n');
+    const marks=getJSON(K_MARKS,{}),next=Object.assign({},marks),out=[];let changed=0,failed=0;
+    for(let n=0;n<rows.length;n++){const row=rows[n];progress('Reading '+(n+1)+' of '+rows.length+': '+row.slug);const d=await historyDialog(row.id);if(!d){failed++;out.push('### '+lottoRowLine(row)+'\nHISTORY DID NOT LOAD');continue;}
+      const saves=docSaves(parseHistory(d));closeHistory();const seen=marks[row.id]?marks[row.id].n:0;next[row.id]={n:saves.length,slug:row.slug};
+      if(mode==='since'&&saves.length<=seen)continue;changed++;const from=mode==='since'?seen:0;
+      const tag=mode==='since'?(seen?'CHANGED: '+(saves.length-seen)+' new save(s)':'NEW TO PULL'):'';
+      out.push(['### '+lottoRowLine(row)+(tag?'\n'+tag:''),'--- FINAL',...finalCopy(saves),'--- HISTORY'+(from?' (new saves only)':' (from import)'),...historyLines(saves,from)].join('\n'));}
+    setJSON(K_MARKS,next);
+    head.push('# '+(mode==='since'?changed+' new or changed since last pull':changed+' pulled')+(failed?' | '+failed+' failed to load':''));
+    return head.concat('',out.length?out.join('\n\n'):'(nothing new)').join('\n');
   }
 
-  // ---------- Outputs (assembled from the master) ----------
-  const OUTPUT_LABELS = { blueprint:'blueprint.md', boot:'boot', 'thai-places':'thai-places', check:'check', photo:'photo', pr:'pr',
-                          edit:'edit', 'edit-section':'edit section (no Directory)', directory:'directory' };
-  async function outputsReady(needAddendum) {
-    for (const k of (needAddendum ? ['master','addendum'] : ['master'])) if (!busy[k]) await refreshSource(k, true);
-    if (!usableState(sourceState.master)) { notify('Master unavailable: ' + ((sourceState.master || {}).state || 'NOT FETCHED')); return false; }
-    if (needAddendum && !usableState(sourceState.addendum)) { notify('Desk Addendum unavailable: ' + ((sourceState.addendum || {}).state || 'NOT FETCHED')); return false; }
-    return confirmFresh(needAddendum ? ['master','addendum'] : ['master'], 'This output');
-  }
-  async function outputAction(name, action) {
-    try {
-      if (!await outputsReady(false)) return;
-      const m = master();
-      if (action === 'zip') {
-        const archive = BKPAssemble.skillZip(m, name);
-        downloadText(archive.file, archive.bytes, 'application/zip');
-        return notify('Built ' + archive.file + ' from the current master.');
-      }
-      const text = BKPAssemble.render(m, name, { addendum: addendumText() }), file = BKPAssemble.file(m, name);
-      if (action === 'copy') return copy(text, ok => notify(ok ? file + ' copied (' + textCount(text).toLocaleString() + ' chars).' : 'Copy failed.'));
-      return downloadText(file, text);
-    } catch (e) { alert('Outputs: ' + e.message); }
-  }
-  async function deployAction(key, action) {
-    try {
-      const m0 = sourceState.master && sourceState.master.text ? master() : null;
-      const needAdd = !m0 || (m0.meta.deployments[key].outputs || []).includes('addendum');
-      if (!await outputsReady(needAdd)) return;
-      if (key === 'skillsgen') {
-        const archive = BKPAssemble.skillSetZip(master(), key, { addendum: addendumText() });
-        downloadText(archive.file, archive.bytes, 'application/zip');
-        return notify('Built ' + archive.file + ' from the current master.');
-      }
-      const files = BKPAssemble.deployment(master(), key, { addendum: addendumText() });
-      for (let i = 0; i < files.length; i++) { downloadText(files[i].file, files[i].text); if (i < files.length - 1) await sleep(900); }
-      notify('Saved ' + files.map(f => f.file).join(', ') + '. If only one arrived, allow multiple downloads for this site in Chrome.', 8000);
-    } catch (e) { alert('Deploy: ' + e.message); }
-  }
-  async function customAction(action) {
-    try {
-      const picks = [...document.querySelectorAll('#dcx-outputs input[data-unit]:checked')].map(x => x.dataset.unit);
-      if (!picks.length) return notify('Tick at least one part.');
-      if (!await outputsReady(picks.includes('7'))) return;
-      const text = BKPAssemble.custom(master(), picks, { addendum: addendumText() });
-      if (action === 'copy') return copy(text, ok => notify(ok ? 'Custom document copied (' + textCount(text).toLocaleString() + ' chars).' : 'Copy failed.'));
-      return downloadText('custom_' + picks.join('') + '.md', text);
-    } catch (e) { alert('Custom: ' + e.message); }
-  }
-  // Each row: label, address to open, and how to download (a URL to fetch and save, or a function).
-  const PAGE_LINKS = [
-    ['Blueprint', LIVE + 'blueprint.md', null],
-    ['Story tracker', DEFAULT_CONFIG.tracker.openUrl, null],
-    ['Tracker usage', 'https://go.fuzzylogic.page/usage', null],
-    ['Shortlinks', 'https://cliffspab.github.io/pipeline-registry/shortlinks.html', null]
-  ];
-  async function linkDownload(label, how) {
-    if (typeof how === 'function') return how();
-    try {
-      const r = await requestText(how);
-      const name = /\.md$/.test(how) ? how.split('/').pop() : label.replace(/\s+/g, '_') + '.txt';
-      downloadText(name, r.text);
-    } catch (e) { notify(label + ' download failed: ' + e.message, 6000); }
-  }
-  let singleDoc = false;
-  // A ticked part downloaded on its own is the standalone skill, so edit comes with its Directory.
-  function standaloneName(n) { return n === 'edit-section' ? 'edit' : n; }
-  async function customFiles() {
-    try {
-      const picks = [...document.querySelectorAll('#dcx-outputs input[data-unit]:checked')].map(x => x.dataset.unit);
-      if (!picks.length) return notify('Tick at least one part.');
-      if (!await outputsReady(picks.includes('7'))) return;
-      const m = master(), want = new Set(picks), files = [];
-      m.meta.custom.filter(u => want.has(u[0])).forEach(u => {
-        if (u[2] === 'addendum') files.push(['Desk_Addendum.txt', addendumText()]);
-        else { const n = standaloneName(u[2]); files.push([BKPAssemble.file(m, n), BKPAssemble.render(m, n, {})]); }
-      });
-      for (let i = 0; i < files.length; i++) { downloadText(files[i][0], files[i][1]); if (i < files.length - 1) await sleep(900); }
-      notify('Saved ' + files.map(f => f[0]).join(', ') + '.', 6000);
-    } catch (e) { alert('Custom files: ' + e.message); }
-  }
-  async function customZips() {
-    try {
-      const picks = [...document.querySelectorAll('#dcx-outputs input[data-unit]:checked')].map(x => x.dataset.unit);
-      if (!picks.length) return notify('Tick at least one part.');
-      if (!await outputsReady(picks.includes('7'))) return;
-      const m = master(), want = new Set(picks), members = [];
-      m.meta.custom.filter(u => want.has(u[0])).forEach(u => {
-        if (u[2] === 'addendum') members.push({ path: 'addendum.txt', text: addendumText() });
-        else { const z = BKPAssemble.skillZip(m, standaloneName(u[2]), {}); members.push({ path: z.file, bytes: z.bytes }); }
-      });
-      const name = 'custom-zips-' + picks.join('') + '.zip';
-      downloadText(name, BKPAssemble.zip(members), 'application/zip');
-      notify('Built ' + name + ' from the current master.');
-    } catch (e) { alert('Custom ZIPs: ' + e.message); }
-  }
-  async function trackerDownload() {
-    try {
-      await refreshSource('tracker', true);
-      const s = sourceState.tracker;
-      if (!s || !s.text) return notify('Story tracker unavailable.');
-      downloadText(fileNameFor('tracker', s), s.text);
-    } catch (e) { alert('Story tracker: ' + e.message); }
-  }
-  function renderOutputs() {
-    const host = document.getElementById('dcx-outputs'); if (!host) return;
-    const ticked = new Set([...host.querySelectorAll('input[data-unit]:checked')].map(x => x.dataset.unit)); host.innerHTML = '';
-    const s = sourceState.master || {};
-    let m = null; try { if (s.text && typeof BKPAssemble !== 'undefined') m = BKPAssemble.parse(s.text); } catch (_) {}
-    const info = document.createElement('div'); info.style.cssText = 'font-size:10px;color:#64748b;margin:4px 0';
-    info.textContent = (busy.master || busy.addendum) ? 'Fetching fresh copies…' : (m ? 'Last assembled from ' + (m.edition || 'the master') + '. Each download fetches fresh copies.' : 'Each download fetches the master and addendum fresh.');
-    host.appendChild(info);
-    const sec = t => { const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'font-weight:600;font-size:11px;margin-top:8px'; host.appendChild(d); };
-    const grid = (cols) => { const g = document.createElement('div'); g.style.cssText = 'display:grid;grid-template-columns:repeat(' + cols + ',1fr);gap:4px;margin-top:3px'; host.appendChild(g); return g; };
-    sec('1 Full*');
-    const g1 = grid(2); [['Portable','portable'],['Skills','skills']].forEach(([l, k]) => g1.appendChild(button(l, () => deployAction(k, 'save'), '#0b5a7a')));
-    sec('2 Custom');
-    const names = { '1':'boot','2':'thai-places','3':'directory','4':'pr','5':'photo','6':'check','7':'addendum','8':'edit','9':'dcx-sidebar' };
-    const units = m ? m.meta.custom : Object.keys(names).map(n => [n, names[n], n === '8' ? 'edit-section' : names[n]]);
-    const ug = document.createElement('div'); ug.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:11px;margin-top:3px';
-    units.forEach(u => {
-      const l = document.createElement('label'); l.style.cssText = 'display:flex;align-items:center;gap:4px';
-      const c = document.createElement('input'); c.type = 'checkbox'; c.checked = ticked.has(u[0]); c.dataset.unit = u[0];
-      const a = document.createElement('a'); a.textContent = u[0] + '. ' + u[1]; a.target = '_blank'; a.rel = 'noopener'; a.style.cssText = 'color:#0b5a7a';
-      a.href = u[2] === 'addendum' ? ADDENDUM_PUB : LIVE + standaloneName(u[2]) + '.md';
-      l.append(c, a); ug.appendChild(l);
-    });
-    host.appendChild(ug);
-    const sw = document.createElement('label'); sw.style.cssText = 'display:flex;align-items:center;gap:6px;font-size:11px;margin-top:5px';
-    const single = document.createElement('input'); single.type = 'checkbox'; single.id = 'dcx-single'; single.checked = singleDoc; single.setAttribute('role', 'switch');
-    sw.append(single, 'Single document'); host.appendChild(sw);
-    const g2 = grid(2);
-    const dl = button(singleDoc ? 'Compile document' : 'Download files', () => singleDoc ? customAction('save') : customFiles(), '#0b5a7a');
-    const zb = button('Download ZIPs', () => customZips(), '#475569'); zb.disabled = singleDoc; zb.style.opacity = singleDoc ? '.45' : '1';
-    single.onchange = () => { singleDoc = single.checked; dl.textContent = singleDoc ? 'Compile document' : 'Download files'; zb.disabled = singleDoc; zb.style.opacity = singleDoc ? '.45' : '1'; };
-    g2.append(dl, zb);
-    sec('3 Resources');
-    const small = (label, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = fn; b.style.cssText = 'font-size:10px;padding:2px 6px;border:1px solid #cbd5e1;border-radius:4px;background:#f8fafc;color:#0b5a7a;cursor:pointer'; return b; };
-    const rr = document.createElement('div'); rr.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px;margin-top:3px'; host.appendChild(rr);
-    rr.append(small('blueprint.md', () => outputAction('blueprint', 'save')),
-              small('addendum', async () => { await refreshSource('addendum', true); sourceAction('addendum', 'download'); }),
-              small('story tracker', () => trackerDownload()));
-    const sh = document.getElementById('dcx-secondary'); if (sh) { sh.innerHTML = ''; }
-    const target = sh || host; const sec2 = t => { const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'font-weight:600;font-size:11px;margin-top:6px'; target.appendChild(d); };
-    sec2('Modules*');
-    const g4 = document.createElement('div'); g4.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:3px'; target.appendChild(g4);
-    [['GUIDE','guide'],['REFS','refs']].forEach(([l, k]) => g4.appendChild(button(l, () => deployAction(k, 'save'), '#475569')));
-    sec2('Links');
-    const t = document.createElement('table'); t.style.cssText = 'width:100%;border-collapse:collapse;font-size:11px;margin-top:3px';
-    PAGE_LINKS.forEach(([label, openUrl, how]) => {
-      const tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td');
-      const links = [['Open', openUrl]];
-      th.textContent = label; th.style.cssText = 'text-align:left;font-weight:600;padding:3px 4px;border-top:1px solid #e2e8f0;width:38%';
-      td.style.cssText = 'padding:3px 4px;border-top:1px solid #e2e8f0';
-      links.forEach(([txt, url]) => { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = txt; a.style.cssText = 'margin-right:8px;color:#0b5a7a'; td.appendChild(a); });
-      if (how) { const d = document.createElement('a'); d.href = '#'; d.textContent = 'Download'; d.style.cssText = 'margin-right:8px;color:#0b5a7a'; d.onclick = e => { e.preventDefault(); linkDownload(label, how); }; td.appendChild(d); }
-      tr.append(th, td); t.appendChild(tr);
-    });
-    target.appendChild(t);
-    const foot = document.createElement('div'); foot.textContent = '* Includes addendum.'; foot.style.cssText = 'font-size:10px;color:#64748b;margin-top:4px'; host.appendChild(foot);
-  }
-  function dropdown(title, open) {
-    const d = document.createElement('details'); d.open = !!open; d.style.cssText = 'margin:6px 0;border:1px solid #d7dee8;border-radius:5px;padding:4px 6px';
-    const sm = document.createElement('summary'); sm.textContent = title; sm.style.cssText = 'cursor:pointer;font-weight:600;font-size:12px;user-select:none';
-    d.appendChild(sm); return d;
+  // ---------- run (shared by panel, desk page and agent) ----------
+  function tomorrow(){return String(new Date(Date.now()+864e5).getDate()).padStart(2,'0');}
+  function toolTitle(tool,args){const a=tool===6?args.mode:tool===0?(args.q||'open story'):'day '+args.day;return 'DCX '+tool+' '+TOOL_NAMES[tool]+' ('+a+')';}
+  async function run(tool,args={},progress=()=>{}){
+    if(typeof W.app==='undefined')throw new Error('Run this in DC-X with a story list showing');
+    const day=String(args.day||tomorrow()).toLowerCase();let text;
+    if(tool===0)text=await tool0(args.q);
+    else if(tool===1)text=listText(day,true);
+    else if(tool===2)text=await sweepText(day,true,progress);
+    else if(tool===3)text=listText(day,false);
+    else if(tool===4)text=await sweepText(day,false,progress);
+    else if(tool===5)text=await editionText(day,progress);
+    else if(tool===6)text=await lottoText(args.mode||'since',args.desks!==undefined?!!args.desks:GM_getValue(K_DESKS,false),progress);
+    else throw new Error('No tool '+tool);
+    postResult(tool,toolTitle(tool,Object.assign({day},args)),text);
+    return text;
   }
 
-  // ---------- UI ----------
-  function closePanel(){document.getElementById(PANEL_ID)?.remove();}
+  // ---------- local runs (from the DC-X panel) ----------
+  function outputWindow(name){
+    const w=window.open('',safeName(name),'width=900,height=760');if(!w){alert('Pop-up blocked: allow pop-ups for DC-X, then click again');return null;}
+    w.document.title=name;w.document.body.style.margin='0';
+    w.document.body.innerHTML='<div style="padding:6px;font:12px sans-serif;background:#eee"><button id="dl">Download .txt</button> <span id="st">Working...</span></div><textarea style="width:100%;height:calc(100vh - 34px);box-sizing:border-box;font:12px monospace"></textarea>';
+    const ta=w.document.querySelector('textarea'),st=w.document.getElementById('st');
+    w.document.getElementById('dl').onclick=()=>{const a=w.document.createElement('a');a.href=URL.createObjectURL(new Blob([ta.value],{type:'text/plain;charset=utf-8'}));a.download=safeName(name)+'_'+new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')+'.txt';w.document.body.appendChild(a);a.click();a.remove();};
+    return {status:t=>{st.textContent=t;},show:t=>{ta.value=t;st.textContent='Done, copied. Also on the desk page.';ta.focus();ta.select();try{w.document.execCommand('copy');}catch(_){}w.focus();}};
+  }
+  function askDay(prefix){const x=prompt(prefix+' - publication day (e.g. 14), or all',tomorrow());return x===null?null:x.trim().toLowerCase();}
+  async function runLocal(tool,args={}){
+    if(tool===0&&!(location.hash.match(/doc\w{15,}/))){const q=prompt('Doc ID or slug','');if(!q)return;args.q=q;}
+    if(tool>=1&&tool<=5){const d=askDay('DCX '+tool+' '+TOOL_NAMES[tool]);if(d===null)return;args.day=d;}
+    const o=outputWindow(toolTitle(tool,Object.assign({day:args.day||tomorrow()},args)));if(!o)return;
+    try{o.show(await run(tool,args,o.status));}catch(e){o.status('Failed: '+e.message);console.error(e);}
+  }
+
+  // ---------- desk page requests ----------
+  const TAB_ID=Math.random().toString(36).slice(2,10);
+  function beat(){const b=getJSON(K_BEAT,{}),now=Date.now();Object.keys(b).forEach(k=>{if(now-b[k].at>5*60e3)delete b[k];});b[TAB_ID]={at:now,view:viewName(),rows:document.querySelectorAll('li.document_data[data-doc_id]').length,app:typeof W.app!=='undefined'};setJSON(K_BEAT,b);}
+  function dropBeat(){const b=getJSON(K_BEAT,{});delete b[TAB_ID];setJSON(K_BEAT,b);}
+  let busy=false;
+  async function onRequest(req){
+    if(!req||req.tab!==TAB_ID||busy)return;busy=true;
+    const prog=t=>setJSON(K_PROGRESS,{rid:req.rid,text:t,at:Date.now()});
+    prog('Started in DC-X tab ('+viewName()+')');
+    try{await run(req.tool,req.args||{},prog);prog('Done');}
+    catch(e){prog('Failed: '+e.message);}
+    finally{busy=false;GM_deleteValue(K_REQUEST);beat();}
+  }
+
+  // ---------- DC-X panel ----------
+  function closePanel(){const p=document.getElementById(PANEL_ID);if(p)p.remove();}
   function button(label,fn,color='#2563eb'){const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='padding:6px;border:0;border-radius:5px;background:'+color+';color:#fff;cursor:pointer;font:11px sans-serif';b.onclick=fn;return b;}
   function openPanel(){
-    closePanel();const p=document.createElement('div');p.id=PANEL_ID;p.style.cssText='position:fixed;left:12px;bottom:48px;z-index:2147483647;width:370px;max-height:86vh;overflow:auto;background:#fff;color:#222;border:1px solid #64748b;border-radius:8px;box-shadow:0 5px 20px rgba(0,0,0,.28);padding:10px;font:13px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif';
+    closePanel();const p=document.createElement('div');p.id=PANEL_ID;p.style.cssText='position:fixed;left:12px;bottom:48px;z-index:2147483647;width:330px;max-height:86vh;overflow:auto;background:#fff;color:#222;border:1px solid #64748b;border-radius:8px;box-shadow:0 5px 20px rgba(0,0,0,.28);padding:10px;font:13px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif';
     const title=document.createElement('div');title.innerHTML='<b>DC-X Desk Hub v'+VERSION+'</b><button style="float:right" id="dcxhub-close">×</button>';p.appendChild(title);
     const grabBtn=button('Grab open story',()=>{closePanel();grab();},'#0b5a7a');grabBtn.style.cssText+=';width:100%;padding:8px;font-weight:700;margin:8px 0';p.appendChild(grabBtn);
-    const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:6px';for(let i=0;i<=5;i++)grid.appendChild(button('DCX '+i+' '+TOOL_NAMES[i],()=>{closePanel();runTool(i);},i===4?'#b45309':i===5?'#7c3aed':'#2563eb'));const tools=dropdown('DCX tools 0-5',false);grid.style.marginTop='6px';tools.appendChild(grid);p.appendChild(tools);
-    const h=document.createElement('div');h.innerHTML='<b>OUTPUTS</b>';h.style.cssText='margin-top:10px';p.appendChild(h);const host=document.createElement('div');host.id='dcx-outputs';p.appendChild(host);
-    const sec=dropdown('Modules and links',false);const sh=document.createElement('div');sh.id='dcx-secondary';sec.appendChild(sh);p.appendChild(sec);
-    const note=document.createElement('div');note.textContent='DCX 4 remains the broad team-history sweep. Narrow broad views before DCX 5.';note.style.cssText='font-size:10px;color:#64748b;margin-top:8px;line-height:1.3';p.appendChild(note);
-    document.body.appendChild(p);document.getElementById('dcxhub-close').onclick=closePanel;renderOutputs();
+    const det=document.createElement('details');const sm=document.createElement('summary');sm.textContent='DCX tools 0-6';sm.style.cssText='cursor:pointer;font-weight:600;font-size:12px;user-select:none';det.appendChild(sm);
+    const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px';
+    for(let i=0;i<=5;i++)grid.appendChild(button('DCX '+i+' '+TOOL_NAMES[i],()=>{closePanel();runLocal(i);},i===4?'#b45309':i===5?'#7c3aed':'#2563eb'));
+    det.appendChild(grid);
+    const lh=document.createElement('div');lh.style.cssText='margin-top:10px;font-weight:600;font-size:12px';lh.textContent='DCX 6 Lotto';det.appendChild(lh);
+    const lab=document.createElement('label');lab.style.cssText='display:block;font-size:12px;margin:4px 0';lab.innerHTML='<input type="checkbox" id="dcxhub-desks"> News, Oped and Inter only';det.appendChild(lab);
+    const lg=document.createElement('div');lg.style.cssText='display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px';
+    [['Since last','since','#7c2d12'],['Full pull','full','#7c2d12'],['List','list','#7c2d12']].forEach(([l,m,c])=>lg.appendChild(button(l,()=>{closePanel();runLocal(6,{mode:m});},c)));
+    det.appendChild(lg);
+    const rs=document.createElement('button');rs.textContent='Reset lotto marks (new shift)';rs.style.cssText='margin-top:6px;width:100%;font-size:11px;cursor:pointer';rs.onclick=()=>{if(confirm('Forget every story seen by earlier lotto pulls?')){setJSON(K_MARKS,{});closePanel();}};det.appendChild(rs);
+    p.appendChild(det);
+    const link=document.createElement('a');link.href=DESK_PAGE;link.target='_blank';link.rel='noopener';link.textContent='Desk page: outputs, links, results';link.style.cssText='display:block;margin-top:10px;font-size:12px;color:#0b5a7a';p.appendChild(link);
+    document.body.appendChild(p);document.getElementById('dcxhub-close').onclick=closePanel;
+    const cb=document.getElementById('dcxhub-desks');cb.checked=GM_getValue(K_DESKS,false);cb.onchange=()=>GM_setValue(K_DESKS,cb.checked);
   }
-  function addLauncher(){if(!document.body||document.getElementById(BUTTON_ID))return;const style=document.createElement('style');style.textContent='#dcx-grab-btn,#dcx-desk-tools-button{display:none!important}';document.head.appendChild(style);const b=document.createElement('button');b.id=BUTTON_ID;b.type='button';b.textContent='DCX';b.title='Open DC-X Desk Hub (Alt+Shift+X)';b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483646;padding:5px 10px;font:12px sans-serif;background:#0f3d56;color:#fff;border:0;border-radius:5px;cursor:pointer;opacity:.9';b.onclick=()=>document.getElementById(PANEL_ID)?closePanel():openPanel();document.body.appendChild(b);}
+  function addLauncher(){if(!document.body||document.getElementById(BUTTON_ID))return;const style=document.createElement('style');style.textContent='#dcx-grab-btn,#dcx-desk-tools-button,#dcx-lotto-button{display:none!important}';document.head.appendChild(style);const b=document.createElement('button');b.id=BUTTON_ID;b.type='button';b.textContent='DCX';b.title='Open DC-X Desk Hub (Alt+Shift+X)';b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483646;padding:5px 10px;font:12px sans-serif;background:#0f3d56;color:#fff;border:0;border-radius:5px;cursor:pointer;opacity:.9';b.onclick=()=>document.getElementById(PANEL_ID)?closePanel():openPanel();document.body.appendChild(b);}
 
+  W.bkpDesk={version:VERSION,run:(tool,args)=>run(tool,args||{}),grab:()=>{const p=storyPackage();return p?p.text:null;}};
   if(typeof GM_registerMenuCommand==='function'){
-    GM_registerMenuCommand('Grab open story (Alt+B)',grab);for(let i=0;i<=5;i++)GM_registerMenuCommand('DCX '+i+' '+TOOL_NAMES[i],()=>runTool(i));
+    GM_registerMenuCommand('Grab open story (Alt+B)',grab);
+    for(let i=0;i<=5;i++)GM_registerMenuCommand('DCX '+i+' '+TOOL_NAMES[i],()=>runLocal(i));
+    GM_registerMenuCommand('DCX 6 Lotto: since last pull',()=>runLocal(6,{mode:'since'}));
+    GM_registerMenuCommand('Desk page',()=>GM_openInTab(DESK_PAGE,{active:true}));
   }
   document.addEventListener('keydown',e=>{if(e.altKey&&!e.shiftKey&&!e.ctrlKey&&e.code==='KeyB'){e.preventDefault();grab();}if(e.altKey&&e.shiftKey&&!e.ctrlKey&&e.code==='KeyX'){e.preventDefault();document.getElementById(PANEL_ID)?closePanel():openPanel();}},true);
-  setInterval(()=>{if(!window.tinymce||!tinymce.editors)return;for(const ed of tinymce.editors){if(ed._deskHubHooked)continue;ed._deskHubHooked=true;ed.on('keydown',e=>{if(e.altKey&&!e.shiftKey&&!e.ctrlKey&&e.code==='KeyB'){e.preventDefault();grab();}});}},1500);
-  addLauncher();setInterval(addLauncher,3000);console.log('[DC-X Desk Hub] loaded v'+VERSION);
+  setInterval(()=>{if(!W.tinymce||!W.tinymce.editors)return;for(const ed of W.tinymce.editors){if(ed._deskHubHooked)continue;ed._deskHubHooked=true;ed.on('keydown',e=>{if(e.altKey&&!e.shiftKey&&!e.ctrlKey&&e.code==='KeyB'){e.preventDefault();grab();}});}},1500);
+  if(typeof GM_addValueChangeListener==='function')GM_addValueChangeListener(K_REQUEST,(n,o,v)=>{try{onRequest(v?JSON.parse(v):null);}catch(_){}});
+  window.addEventListener('pagehide',dropBeat);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat();});
+  addLauncher();setInterval(addLauncher,3000);beat();setInterval(beat,20000);
+  console.log('[DC-X Desk Hub] loaded v'+VERSION);
+
+  // ======================================================================
+  // Desk page side: results from DC-X, and pulls started from here
+  // ======================================================================
+  function deskPage(){
+    const run=()=>{
+      if(document.getElementById('dcx-live'))return;
+      const main=document.querySelector('main');if(!main)return;
+      const s=document.createElement('section');s.id='dcx-live';s.setAttribute('aria-label','DC-X live');
+      s.innerHTML='<h2>DC-X live</h2><div class="sub" id="dl-tabs"></div>'+
+        '<div class="bar" style="margin-top:8px;align-items:center">'+
+          '<label class="choice">Day <input id="dl-day" size="3" style="width:3.5em"></label>'+
+          '<label class="choice"><input type="checkbox" id="dl-desks"> News, Oped, Inter only</label>'+
+          '<label class="choice">DCX 0 <input id="dl-q" placeholder="slug or doc ID" style="width:11em"></label></div>'+
+        '<h3>DCX 6 Lotto</h3><div class="bar" id="dl-lotto"></div>'+
+        '<h3>DCX 0-5</h3><div class="bar" id="dl-tools"></div>'+
+        '<div class="sub" id="dl-prog" style="margin-top:8px"></div>'+
+        '<h3>Results</h3><div id="dl-results" class="tool-list"></div>'+
+        '<textarea id="dl-text" readonly style="width:100%;height:320px;margin-top:8px;font:12px var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line)" hidden></textarea>';
+      const header=main.querySelector('header');header?header.after(s):main.prepend(s);
+      const $=id=>document.getElementById(id);
+      $('dl-day').value=tomorrow();
+      $('dl-desks').checked=GM_getValue(K_DESKS,false);$('dl-desks').onchange=()=>GM_setValue(K_DESKS,$('dl-desks').checked);
+      const btn=(host,label,fn,primary)=>{const b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.onclick=fn;$(host).appendChild(b);return b;};
+      btn('dl-lotto','Since last pull',()=>ask(6,{mode:'since',desks:$('dl-desks').checked}),true);
+      btn('dl-lotto','Full pull',()=>ask(6,{mode:'full',desks:$('dl-desks').checked}));
+      btn('dl-lotto','List',()=>ask(6,{mode:'list',desks:$('dl-desks').checked}));
+      btn('dl-tools','DCX 0 One story',()=>{const q=$('dl-q').value.trim();if(!q)return prog('Enter a slug or doc ID for DCX 0.');ask(0,{q});});
+      for(let i=1;i<=5;i++)btn('dl-tools','DCX '+i+' '+TOOL_NAMES[i],()=>ask(i,{day:($('dl-day').value||tomorrow()).trim().toLowerCase()}));
+      function prog(t){$('dl-prog').textContent=t;}
+      function liveTabs(){const b=getJSON(K_BEAT,{}),now=Date.now();return Object.entries(b).filter(([,v])=>now-v.at<3*60e3&&v.app).sort((a,b)=>(b[1].rows>0)-(a[1].rows>0)||b[1].at-a[1].at);}
+      function renderTabs(){const t=liveTabs();$('dl-tabs').textContent=t.length?'DC-X tab: '+t.map(([,v])=>'"'+v.view+'" ('+v.rows+' rows)').join(', ')+(t.length>1?'. Pulls go to the first.':''):'No DC-X tab open. Open DC-X with the story list you want, then use the buttons.';}
+      function ask(tool,args){
+        const t=liveTabs();if(!t.length)return prog('No DC-X tab open.');
+        if(tool!==0&&!t[0][1].rows)return prog('The DC-X tab shows no story list. Open the view first.');
+        const rid=Math.random().toString(36).slice(2,10);
+        setJSON(K_REQUEST,{rid,tab:t[0][0],tool,args,at:Date.now()});
+        prog('Sent to DC-X tab "'+t[0][1].view+'": '+toolTitle(tool,Object.assign({day:args.day||tomorrow()},args)));
+      }
+      let current=0;
+      function renderResults(){
+        const list=getJSON(K_RESULTS,[]),host=$('dl-results');host.innerHTML='';
+        if(!list.length){host.innerHTML='<div class="sub">No grabs or pulls yet.</div>';$('dl-text').hidden=true;return;}
+        list.forEach((r,i)=>{
+          const row=document.createElement('div');row.className='tool-row';row.style.gridTemplateColumns='1fr auto';
+          const d=document.createElement('div');d.innerHTML='<span class="name"></span><div class="meta"></div>';d.querySelector('.name').textContent=(r.tool==='Grab'?'Grab: ':'')+r.title;d.querySelector('.meta').textContent=r.when+' · '+r.chars.toLocaleString()+' chars';
+          const bar=document.createElement('div');bar.className='bar';
+          const mk=(l,f,p)=>{const b=document.createElement('button');b.className='small'+(p?' primary':'');b.textContent=l;b.onclick=f;bar.appendChild(b);};
+          mk('Show',()=>{current=i;show();},i===current);
+          mk('Copy',()=>copy(r.text,ok=>prog(ok?'Copied: '+r.title:'Copy failed.')));
+          mk('Download',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.text],{type:'text/plain;charset=utf-8'}));a.download=safeName((r.tool==='Grab'?'grab_':'')+r.title)+'_'+new Date(r.at).toISOString().slice(0,16).replace(/[-:T]/g,'')+'.txt';document.body.appendChild(a);a.click();a.remove();});
+          row.appendChild(d);row.appendChild(bar);host.appendChild(row);
+        });
+        show();
+      }
+      function show(){const list=getJSON(K_RESULTS,[]);const r=list[current]||list[0];if(!r)return;$('dl-text').hidden=false;$('dl-text').value=r.text;}
+      if(typeof GM_addValueChangeListener==='function'){
+        GM_addValueChangeListener(K_RESULTS,()=>{current=0;renderResults();});
+        GM_addValueChangeListener(K_PROGRESS,(n,o,v)=>{try{prog(JSON.parse(v).text);}catch(_){}});
+        GM_addValueChangeListener(K_BEAT,renderTabs);
+      }
+      renderTabs();renderResults();setInterval(renderTabs,15000);
+    };
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  }
 })();
