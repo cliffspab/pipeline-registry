@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DC-X Desk Hub: Grab + Tools 0-5 + Shift Pack
 // @namespace    bkp-desk
-// @version      3.0.0
+// @version      3.0.1
 // @updateURL    https://cliffspab.github.io/pipeline-registry/DC-X%20Desk%20Hub.user.js
 // @downloadURL  https://cliffspab.github.io/pipeline-registry/DC-X%20Desk%20Hub.user.js
 // @description  Contextual DC-X tools only: story grab, DCX 0-6 pulls, Grok handoff. Outputs live on the desk page, which also shows every grab and pull and can start pulls in an open DC-X tab.
@@ -21,6 +21,8 @@
 // ==/UserScript==
 
 /*
+  3.0.1: the News/Oped/Inter tick box is gone; no other desk uses lotto slugs.
+
   3.0.0 (30 Nov 2026): slimmed to what needs a DC-X page. The @name is kept so
   ScriptCat installs this over 2.3.2.
 
@@ -30,7 +32,7 @@
   - BYLINE is out of the grab and of COUNTS again (the 25 Nov change, lost when
     2.3.3 never reached this machine).
   - DCX 6 Lotto: stories with "lotto" in the slug, publishing today to today+7,
-    any status; optional News/Oped/Inter limit; full pull, since last pull, list.
+    any status; full pull, since last pull, list.
     Replaces the separate DC-X Lotto Pull script (disable that one).
   - DCX 3 and 4 still take only Ready for output and Published, as before.
   - Every grab and pull is also posted to the desk page, which keeps the last
@@ -39,13 +41,13 @@
   - History reading waits on DOM changes rather than timers, so a pull still runs
     at speed in a background tab.
   - For a browser agent in a DC-X tab: window.bkpDesk.run(tool, args) returns
-    the text, eg run(6, {mode:'since', desks:true}) or run(4, {day:'02'}).
+    the text, eg run(6, {mode:'since'}) or run(4, {day:'02'}).
 */
 
 (function () {
   'use strict';
 
-  const VERSION = '3.0.0';
+  const VERSION = '3.0.1';
   const DESK_PAGE = 'https://cliffspab.github.io/pipeline-registry/desk/';
   const GROK_URL = 'https://grok.com/project/be3fb1fa-1ecc-4f20-b883-80ed54504adf';
   const AUTO_SUBMIT = true;
@@ -58,7 +60,6 @@
   const WHO = 'Rob Vass';
   const STATUS_RE = /^(Planning|Subeditor|Clean|Ready for Layout|Ready for output|Typeset|Published)$/i;
   const FINAL_RE = /^(Ready for output|Published)$/i;
-  const DESK_RE = /\b(news|national|front page|op-?ed|opinion|editorial|inter|international|world)\b/i;
   const LOTTO_DAYS = 7;
   const MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec';
 
@@ -68,7 +69,6 @@
   const K_PROGRESS = 'deskProgress'; // running pull's progress line
   const K_BEAT = 'deskBeats';        // DC-X tabs alive
   const K_MARKS = 'lottoMarks';
-  const K_DESKS = 'lottoDesksOnly';
   const KEEP_RESULTS = 3;
 
   const FIELD_MAP = {
@@ -244,11 +244,11 @@
   function rowDate(s){const m=String(s||'').match(/^(\d\d) (\w{3}) (\d\d)$/);if(!m)return null;const mo=MONTHS.indexOf(m[2])/3;return mo<0?null:new Date(2000+ +m[3],mo,+m[1]);}
   function inLottoWindow(row){const days=lottoWindow(),d=rowDate(row.date);if(d)return days.some(x=>x.getTime()===d.getTime());const n=slugDay(row.slug);return !!n&&days.some(x=>x.getDate()===+n);}
   function lottoRowLine(x){return [x.page,x.slug,x.status,x.sec,x.date,x.id].filter(Boolean).join('  |  ');}
-  async function lottoText(mode,desksOnly,progress){
-    const scan=scanRows(),sections={};let notLotto=0,outside=0,offDesk=0;const rows=[];
-    scan.rows.forEach(x=>{if(!/lotto/i.test(x.slug)){notLotto++;return;}if(!inLottoWindow(x)){outside++;return;}const s=x.sec||'(none)';sections[s]=(sections[s]||0)+1;if(desksOnly&&!DESK_RE.test(x.sec)){offDesk++;return;}rows.push(x);});
+  async function lottoText(mode,progress){
+    const scan=scanRows(),sections={};let notLotto=0,outside=0;const rows=[];
+    scan.rows.forEach(x=>{if(!/lotto/i.test(x.slug)){notLotto++;return;}if(!inLottoWindow(x)){outside++;return;}const s=x.sec||'(none)';sections[s]=(sections[s]||0)+1;rows.push(x);});
     const head=['# LOTTO '+mode.toUpperCase()+' | '+stamp()+' | view: '+viewName(),
-      '# matched '+rows.length+' | rows on screen '+scan.rendered+' | no "lotto" '+notLotto+' | outside 7 days '+outside+(desksOnly?' | other desks '+offDesk:' | all desks'),
+      '# matched '+rows.length+' | rows on screen '+scan.rendered+' | no "lotto" '+notLotto+' | outside 7 days '+outside,
       '# sections seen: '+Object.entries(sections).map(([s,n])=>s+' '+n).join(', ')];
     if(scan.noStatus.length)head.push('# rows with no recognised status (skipped, usually pictures) '+scan.noStatus.length+': '+scan.noStatus.join(' || '));
     if(mode==='list')return head.concat('',rows.map(lottoRowLine)).join('\n');
@@ -275,7 +275,7 @@
     else if(tool===3)text=listText(day,false);
     else if(tool===4)text=await sweepText(day,false,progress);
     else if(tool===5)text=await editionText(day,progress);
-    else if(tool===6)text=await lottoText(args.mode||'since',args.desks!==undefined?!!args.desks:GM_getValue(K_DESKS,false),progress);
+    else if(tool===6)text=await lottoText(args.mode||'since',progress);
     else throw new Error('No tool '+tool);
     postResult(tool,toolTitle(tool,Object.assign({day},args)),text);
     return text;
@@ -324,15 +324,13 @@
     for(let i=0;i<=5;i++)grid.appendChild(button('DCX '+i+' '+TOOL_NAMES[i],()=>{closePanel();runLocal(i);},i===4?'#b45309':i===5?'#7c3aed':'#2563eb'));
     det.appendChild(grid);
     const lh=document.createElement('div');lh.style.cssText='margin-top:10px;font-weight:600;font-size:12px';lh.textContent='DCX 6 Lotto';det.appendChild(lh);
-    const lab=document.createElement('label');lab.style.cssText='display:block;font-size:12px;margin:4px 0';lab.innerHTML='<input type="checkbox" id="dcxhub-desks"> News, Oped and Inter only';det.appendChild(lab);
-    const lg=document.createElement('div');lg.style.cssText='display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px';
+    const lg=document.createElement('div');lg.style.cssText='margin-top:4px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px';
     [['Since last','since','#7c2d12'],['Full pull','full','#7c2d12'],['List','list','#7c2d12']].forEach(([l,m,c])=>lg.appendChild(button(l,()=>{closePanel();runLocal(6,{mode:m});},c)));
     det.appendChild(lg);
     const rs=document.createElement('button');rs.textContent='Reset lotto marks (new shift)';rs.style.cssText='margin-top:6px;width:100%;font-size:11px;cursor:pointer';rs.onclick=()=>{if(confirm('Forget every story seen by earlier lotto pulls?')){setJSON(K_MARKS,{});closePanel();}};det.appendChild(rs);
     p.appendChild(det);
     const link=document.createElement('a');link.href=DESK_PAGE;link.target='_blank';link.rel='noopener';link.textContent='Desk page: outputs, links, results';link.style.cssText='display:block;margin-top:10px;font-size:12px;color:#0b5a7a';p.appendChild(link);
     document.body.appendChild(p);document.getElementById('dcxhub-close').onclick=closePanel;
-    const cb=document.getElementById('dcxhub-desks');cb.checked=GM_getValue(K_DESKS,false);cb.onchange=()=>GM_setValue(K_DESKS,cb.checked);
   }
   function addLauncher(){if(!document.body||document.getElementById(BUTTON_ID))return;const style=document.createElement('style');style.textContent='#dcx-grab-btn,#dcx-desk-tools-button,#dcx-lotto-button{display:none!important}';document.head.appendChild(style);const b=document.createElement('button');b.id=BUTTON_ID;b.type='button';b.textContent='DCX';b.title='Open DC-X Desk Hub (Alt+Shift+X)';b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483646;padding:5px 10px;font:12px sans-serif;background:#0f3d56;color:#fff;border:0;border-radius:5px;cursor:pointer;opacity:.9';b.onclick=()=>document.getElementById(PANEL_ID)?closePanel():openPanel();document.body.appendChild(b);}
 
@@ -362,7 +360,6 @@
       s.innerHTML='<h2>DC-X live</h2><div class="sub" id="dl-tabs"></div>'+
         '<div class="bar" style="margin-top:8px;align-items:center">'+
           '<label class="choice">Day <input id="dl-day" size="3" style="width:3.5em"></label>'+
-          '<label class="choice"><input type="checkbox" id="dl-desks"> News, Oped, Inter only</label>'+
           '<label class="choice">DCX 0 <input id="dl-q" placeholder="slug or doc ID" style="width:11em"></label></div>'+
         '<h3>DCX 6 Lotto</h3><div class="bar" id="dl-lotto"></div>'+
         '<h3>DCX 0-5</h3><div class="bar" id="dl-tools"></div>'+
@@ -372,11 +369,10 @@
       const header=main.querySelector('header');header?header.after(s):main.prepend(s);
       const $=id=>document.getElementById(id);
       $('dl-day').value=tomorrow();
-      $('dl-desks').checked=GM_getValue(K_DESKS,false);$('dl-desks').onchange=()=>GM_setValue(K_DESKS,$('dl-desks').checked);
       const btn=(host,label,fn,primary)=>{const b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.onclick=fn;$(host).appendChild(b);return b;};
-      btn('dl-lotto','Since last pull',()=>ask(6,{mode:'since',desks:$('dl-desks').checked}),true);
-      btn('dl-lotto','Full pull',()=>ask(6,{mode:'full',desks:$('dl-desks').checked}));
-      btn('dl-lotto','List',()=>ask(6,{mode:'list',desks:$('dl-desks').checked}));
+      btn('dl-lotto','Since last pull',()=>ask(6,{mode:'since'}),true);
+      btn('dl-lotto','Full pull',()=>ask(6,{mode:'full'}));
+      btn('dl-lotto','List',()=>ask(6,{mode:'list'}));
       btn('dl-tools','DCX 0 One story',()=>{const q=$('dl-q').value.trim();if(!q)return prog('Enter a slug or doc ID for DCX 0.');ask(0,{q});});
       for(let i=1;i<=5;i++)btn('dl-tools','DCX '+i+' '+TOOL_NAMES[i],()=>ask(i,{day:($('dl-day').value||tomorrow()).trim().toLowerCase()}));
       function prog(t){$('dl-prog').textContent=t;}
