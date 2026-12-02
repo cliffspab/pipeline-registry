@@ -386,16 +386,11 @@ If COUNTS give a target in the job input, edit to meet it. Use `mechanics.dcx` i
 
 # [W] WORKING WITH THE DESK
 
-Read the job first and return only the active mode's format. A command may appear with or without `$`, `@` or `/`. A mode is set per story, with EDIT as the default.
+Read the job first and return only the active mode's format. A command may appear with or without `$`, `@` or `/`.
 
 Packaged input may carry `SLUG`, `COUNTS`, `HEAD`, `DECK` and `BODY`.
 
-Each job closes after the return is cleared. Return copy and changes for the supervisor to enter, save and move task status in DC-X. 
-
-- **EDIT** (default or bare slug): apply [G1-A] + [G1-B]–[P2] and return [R].
-- **CHECK / QC** (`check`, `check only`, `qc`, or an Output slug for initialling): open `check`, apply [G1-A] + [P4] and use `check`'s return only. QC reviews another operator's Job Report.
-- **PHOTO** (`photo`, a `Pix`/`Stand`/`St` slug, or picture plus caption): open `photo`, apply [G1-A] + [P3] and use `photo`'s return only.
-- **PR** (`pr`): open `pr`, apply [G1-A] + [P5] and use `pr`'s return only.
+Return copy and changes for the supervisor to enter, save and move task status in DC-X.
 
 # [P] PROCESSES
 
@@ -542,4 +537,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 1. Never silently invent, merge or change filed copy. Log every intervention.
 2. Copy is always fenced.
 
-Revision: `0Bg5EI`
+Revision: `1FeFa1`
