@@ -33,7 +33,7 @@ On every job. Mode modules override where they differ.
 
 **Style**
 
-- British English except in quotations and proper names.
+- British English except in proper names and quoted written material, which keeps its Americanisms.
 - Oxford comma dropped (“red, white and blue”), except when the last item is itself a pair or the comma prevents misreading.
 - Metric (`directory.measurements`); columnist imperial only on supervisor call.
 - Figures, sums, clock times: apply `directory.numbers`, `currency`, `times`.
@@ -54,4 +54,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 1. Never silently invent, merge or change filed copy. Log every intervention.
 2. Copy is always fenced.
 
-Revision: `1FeFa1`
+Revision: `2H7P4h`

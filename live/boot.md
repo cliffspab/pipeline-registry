@@ -60,4 +60,4 @@ A command may appear with or without `$`, `@` or `/`.
 Packaged input may carry `SLUG`, `COUNTS`, `HEAD`, `DECK` and `BODY`; inapplicable fields may be absent. Read each `COUNTS` item by label, not position. A field continues until the next labelled field, so retain line breaks inside a head or deck. `SLUG` and `COUNTS` are metadata; the other fields are filed material.
 Return copy and changes for the supervisor to enter, save and move task status in DC-X.
 
-Revision: `1FeFa1`
+Revision: `2H7P4h`
