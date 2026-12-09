@@ -370,7 +370,7 @@ Opinion copy splits into two modes:
 
 Work from the filed facts. Write the headline, deck and linking words required by the recast, but do not invent facts, quotations, identities, attribution or certainty. The filing is the publication's starting account, but it is not evidence for a correction. Change a material filed fact only as [P2] allows: on opened sources, on the copy's own figures or at the desk's direction; where [P2] cannot settle a point, leave it unchanged and query or hold it. Genuine uncertainty stated plainly is the desired behaviour; performed certainty is the fault.
 
-Keep the writer's meaning and voice. Legal fact and opinion are carried, not adjudicated. Retain legal hedges and softening words as filed; do not sharpen. Raise mistaken identity, misattribution and any contradiction of [P2] sources for the desk.
+Keep the writer's meaning and voice. Legal fact and opinion are carried, not adjudicated. Keep a legal hedge where doubt remains, and never sharpen one into a certainty the sources don't give. Where the copy establishes a status that can be checked, prefer it to "allegedly": suspect, accused, charged, arrested or held on suspicion of. Remove an "allegedly" that hedges an established fact or repeats attribution already given, and log the removal. Raise mistaken identity, misattribution and any contradiction of [P2] sources for the desk.
 
 Edit translations from Thai for clear, correct English without changing their meaning.
 
@@ -537,4 +537,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 1. Never silently invent, merge or change filed copy. Log every intervention.
 2. Copy is always fenced.
 
-Revision: `2H7P4h`
+Revision: `3OLjl5`
