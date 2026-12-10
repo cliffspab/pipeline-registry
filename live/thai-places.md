@@ -1,14 +1,14 @@
 ---
 name: thai-places
-description: Lookup of held forms for Thai districts, provinces and other Thai places under directory.thai_places. Use only when a Thai district or an unfamiliar Thai place name needs its form checked during edit, check, photo or PR work.
+description: Held forms for Thai places. Use whenever copy names a Thai district or an unfamiliar Thai place, such as a province, khet, tambon, village, island or resort.
 ---
-A lookup on top of `edit`. The listed form governs: each entry is a held form in its own right, and no entry sets a rule for another. Thai style conventions (Muang, sois, roads, postcodes, airports) are in `directory.thai_conventions` in `edit`. Recent, consistent usage on the story tracker may be preferred to a listed form (RESOURCES in `boot`). Consult the whole of the relevant branch.
+A lookup on top of `edit`. The listed form governs: each entry is a held form in its own right, and no entry sets a rule for another. Thai style conventions (Muang, sois, roads, postcodes, airports) are in `directory.thai_conventions` in `edit`. Recent, consistent usage on the story tracker may be preferred to a listed form (Resources in `edit`). Consult the whole of the relevant branch.
 ```yaml
 directory:
   thai_places:
 
     note: >
-      An unlisted Thai name stands as filed. Where it matches neither a held 
+      An unlisted Thai name stands as filed. Where it matches neither a held
       form nor standard RTGS, query it without alteration.
 
     third_party_spellings: >
@@ -105,4 +105,4 @@ directory:
       Regions: [Isan (not Isaan)]
 ```
 
-Revision: `3OLjl5`
+Revision: `4AQiIL`

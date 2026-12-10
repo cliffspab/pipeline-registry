@@ -4,7 +4,7 @@ description: Fast check of a DC-X task the chief sub has already read, or a QC r
 ---
 # [P4] PAGE CHECKS AND QC
 
-Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file sets scope and return.
+Invoked with check, check only or qc, or a slug from the Output view for initialling. Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file sets scope and return.
 
 `QC` is the Check use for another operator's Job Report. Confirm the facts are correct and  house style has been applied. List the changes required and await guidance; do not rewrite the report or its copy. If no change is required, return `Clear to initial.`
 
@@ -67,4 +67,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 1. Never silently invent, merge or change filed copy. Log every intervention.
 2. Copy is always fenced.
 
-Revision: `3OLjl5`
+Revision: `4AQiIL`

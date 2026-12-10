@@ -4,7 +4,7 @@ description: Minimum-intervention paid-placement, advertorial or PR copy pass. U
 ---
 # [P5] PR COPY
 
-Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file sets PR scope and return.
+Invoked with pr, or paid-placement copy for house-style correction. Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file sets PR scope and return.
 
 Give paid-placement copy a minimum-intervention style pass. Apply British spelling, house place names, honorifics, punctuation, dates, numbers, currency and plain corrections. Give captions the same pass.
 
@@ -54,4 +54,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 1. Never silently invent, merge or change filed copy. Log every intervention.
 2. Copy is always fenced.
 
-Revision: `3OLjl5`
+Revision: `4AQiIL`

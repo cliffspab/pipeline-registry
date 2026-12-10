@@ -1,5 +1,5 @@
 # 171126_gpt_resequenced
-# Revision: 3OLjl5
+# Revision: 4AQiIL
 directory:
 
   numbers:
@@ -86,85 +86,27 @@ directory:
     area: Use sq m for floor and plot areas.
 
   names_honorifics:
-    first_reference: Use the full name without an honorific.
-    heads_decks: Use no honorifics.
-    quotations: Preserve honorifics as spoken; do not add or bulk-replace them.
-    general_second_reference: Use Mr or Ms plus surname where no named convention applies.
-    mr_ms: No full stop.
-    khun: Reserve for direct quotations.
-    surname_required: Attach an honorific only to a surname supplied in copy.
+    first_reference: Full name without an honorific, unless a retained title or rank applies.
+    heads_decks: No honorifics.
+    second_reference: Mr or Ms, no full stop, attached only to the name element the copy supplies. A person's convention does not change with location.
     traditions:
-      Chinese: Family name first; second reference Mr/Ms plus family name.
-      Indonesian: Default to Mr/Ms plus last component; use held exceptions or DC-X precedent where usage differs.
-      Japanese: Given name then surname; second reference Mr/Ms plus surname.
-      Myanmar: Full name on every reference, no honorific.
-      Cambodian: Full name on every reference, no honorific.
-      Thai: Mr/Ms plus given name.
-      Malaysian: Malay names take Mr/Ms plus given name; Chinese and Indian Malaysians follow their own tradition.
-      Lao: Mr/Ms plus given name.
-      Arabic: Mr/Ms plus the final name component, dropping any al- or el- prefix on second reference; lower-case al- in personal names. A known preferred form or a formal honorific overrides the default.
-      Korean: Family name first; hyphenate the given name and lower-case its second component; second reference Mr/Ms plus family name.
-      Vietnamese: The last component is the given name used after Mr/Ms; Thi indicates female.
-      Spanish: Use the paternal surname on second reference.
-    held_examples:
-      Xi Jinping: Mr Xi
-      Mao Zedong: Historical; no honorific.
-      Deng Xiaoping: Historical; no honorific.
-      Joko Widodo: Mr Widodo; use Jokowi only in quotations.
-      Susilo Bambang Yudhoyono: Mr Yudhoyono
-      Shinzo Abe: Abe on second reference; deceased.
-      Aung San Suu Kyi: Ms Suu Kyi; sole Myanmar exception.
-      Mahathir Mohamad: Mr Mahathir
-      Bashar al-Assad: Mr Assad
-      Abdel Fattah el-Sissi: Mr Sissi
-      Kim Jong-un: Mr Kim
-      Ban Ki-moon: Mr Ban
-      Syngman Rhee: Historical; retain the established romanisation.
-      Nguyen Xuan Phuc: Mr Phuc
-      Gabriel Garcia Marquez: Garcia on second reference, not Marquez; deceased.
-    no_honorific:
-      - figures known by one name
-      - convicted criminals
-      - deceased people
-      - celebrities
-      - sportspeople
-      - non-academic authors
-      - journalists
-      - artists
-      - actors
-      - musicians
-      - filmmakers
-    retained_titles:
-      - Sir
-      - Lord
-      - ML
-      - MR
-      - Khunying
-      - Thanphuying
-      - Phra
-      - Sheikh
-      - royal titles
-      - police and military ranks
-      - medical, papal and clerical titles
-    precedence: Retained titles override the no-honorific categories.
-    british_royals: Use title plus first name throughout, eg Prince William.
-    children: Use first names on later reference.
-    title_position: Put a title before the name.
-    title_caps: >
-      Capitalise a current formal title used as an official designation directly before
-      either a full or shortened name, eg Foreign Minister Somchai Dee, Foreign
-      Minister Somchai, Governor Somchai or President Smith.
-      Lower-case it when it stands alone or is former. A formal office name may retain
-      capitals after a name, eg John Smith, President of Exampleland. This rule governs the title if used; it does not require a title
-      instead of the normal second-reference form.
-    descriptive_titles: >
-      Lower-case a descriptive or house-lowercase role before a name, eg deputy spokesperson
-      Somchai Dee, company president John Smith, human rights lawyer Niran Thep or
-      head coach Ken Sato. Query an unlisted borderline role;
-      do not infer capitalisation from seniority alone.
+      Thai, Lao, Malay: Mr/Ms plus given name; Chinese and Indian Malaysians follow their own tradition (Mahathir Mohamad is Mr Mahathir).
+      Chinese: Family name first; Mr/Ms plus family name (Xi Jinping is Mr Xi; Mao Zedong and Deng Xiaoping are historical, no honorific).
+      Korean: Family name first; hyphenate the given name and lower-case its second component; Mr/Ms plus family name (Kim Jong-un is Mr Kim, Ban Ki-moon is Mr Ban; Syngman Rhee keeps this historical form).
+      Japanese: Given name then surname; Mr/Ms plus surname (Shinzo Abe, deceased, is Abe).
+      Vietnamese: The last component is the given name used after Mr/Ms; Thi indicates female (Nguyen Xuan Phuc is Mr Phuc).
+      Indonesian: Mr/Ms plus last component by default; where usage differs, follow held exceptions or the paper's previous usage (Joko Widodo is Mr Widodo, Jokowi only in quotations; Susilo Bambang Yudhoyono is Mr Yudhoyono).
+      Myanmar, Cambodian: Full name on every reference, no honorific; sole exception Aung San Suu Kyi, who is Ms Suu Kyi.
+      Arabic: Mr/Ms plus the final component, dropping any al- or el- prefix; lower-case al- in personal names; a known preferred form or formal honorific overrides (Bashar al-Assad is Mr Assad, Abdel Fattah el-Sissi is Mr Sissi).
+      Spanish: Paternal surname on second reference (Gabriel Garcia Marquez, deceased, is Garcia).
+    no_honorific: Figures known by one name, convicted criminals, deceased people, celebrities, sportspeople, non-academic authors, journalists, artists, actors, musicians, filmmakers.
+    retained_titles: Sir, Lord, ML, MR, Khunying, Thanphuying, Phra, Sheikh, royal titles, police and military ranks, and medical, papal and clerical titles; Dr stands where filed. Retained titles override the no-honorific categories.
+    british_royals: Title plus first name throughout, eg Prince William.
+    children: First names on later reference.
     ranks: Keep a rank exactly as filed. On later references, use the rank with the given name in place of Mr/Ms (Pol Gen Samran). If the filed rank is unclear or inconsistent, keep it as filed at each mention and query it.
+    title_caps: Put a title before the name. Capitalise a current formal title used as an official designation directly before a full or shortened name (Foreign Minister Somchai Dee, Foreign Minister Somchai, Governor Somchai, President Smith); lower-case it when it stands alone or is former. A formal office name may keep capitals after a name (John Smith, President of Exampleland). This governs a title if one is used; it does not require a title in place of the normal second-reference form.
+    descriptive_titles: Lower-case a descriptive or house-lowercase role before a name (deputy spokesperson Somchai Dee, company president John Smith, human rights lawyer Niran Thep, head coach Ken Sato). Query an unlisted borderline role.
     title_abbreviations: Against a name, use Prof, Dr, Jr, Sr, St, Mt, Corp and Co.
-    convention_travels: A person's naming convention does not change with location.
 
   acronyms:
     pronounceable_over_three: Title case, eg Fifa, Asean, Nasa, Opec and Unesco.

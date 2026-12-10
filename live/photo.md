@@ -4,7 +4,7 @@ description: Standalone photo or mugshot work, returning a head plus caption or 
 ---
 # [P3] PHOTO TASKS
 
-Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file holds the photo method and return.
+Invoked with photo, a Pix, Stand or St slug, or a pasted picture with a caption. Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file holds the photo method and return.
 
 Pictures arrive pasted into the chat or in the DC-X Images tab. Take the asset slug (e.g. `19St-P1b`), the head budget and any inline directives (`###head`, `Standcap photo:`), and isolate the caption copy.
 
@@ -55,4 +55,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 1. Never silently invent, merge or change filed copy. Log every intervention.
 2. Copy is always fenced.
 
-Revision: `3OLjl5`
+Revision: `4AQiIL`
