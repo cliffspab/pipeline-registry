@@ -22,8 +22,6 @@
     "@fm:thai-places",
     "thai-places",
     "frame.thai-places.end",
-    "frame.edit.start",
-    "@fm:edit",
     "directory.open",
     "@fm:directory",
     "directory",
@@ -40,6 +38,8 @@
     "@fm:pr",
     "pr",
     "frame.pr.end",
+    "frame.edit.start",
+    "@fm:edit",
     "edit.method",
     "edit.return",
     "house.essentials",
@@ -93,7 +93,6 @@
    "blocks": [
     "@fm:edit",
     "dispatch",
-    "frame.edit.start",
     "directory.open",
     "directory",
     "directory.close",
@@ -106,6 +105,7 @@
     "frame.pr.start",
     "pr",
     "frame.pr.end",
+    "frame.edit.start",
     "edit.method",
     "edit.return",
     "house.essentials",
@@ -382,12 +382,6 @@ directory:
 
 <!-- @block id=thai-places.stub part=thai-places -->
 Open edit and run directory.thai_conventions.lookup for the place in question.
-<!-- @end -->
-
-<!-- @block id=frame.edit.start part=edit kind=frame -->
-
-# EDITING
-<!-- COMPONENT: EDIT -->
 <!-- @end -->
 
 <!-- @block id=directory.open part=edit kind=frame -->
@@ -789,6 +783,12 @@ PR copy comes with case-specific return guidance because its format, deployment 
 
 <!-- @block id=frame.pr.end part=pr kind=frame -->
 <!-- END COMPONENT: PR -->
+<!-- @end -->
+
+<!-- @block id=frame.edit.start part=edit kind=frame -->
+
+# EDITING
+<!-- COMPONENT: EDIT -->
 <!-- @end -->
 
 <!-- @block id=edit.method part=edit -->
