@@ -117,6 +117,40 @@
     return ['<!-- skill: ' + name + ' | ' + fm[2].slice('description: '.length).replace(/--/g, '-') + ' -->'];
   }
 
+  // Index generated from the document's own headings, in its own order: each top-level
+  // coded heading (or the first coded heading after an uncoded top-level one) opens a line,
+  // coded sub-headings and HARD INVARIANTS follow it, the Directory lists its branches, and
+  // parts named in meta.index.elsewhere that the document leaves out get one closing line.
+  function indexLines(master, name, lines) {
+    const entries = [];
+    let cur = null, fence = false, dirOpen = false;
+    for (const ln of lines) {
+      if (/^```/.test(ln)) {
+        if (fence) { fence = false; dirOpen = false; continue; }
+        fence = true; continue;
+      }
+      if (fence) {
+        if (ln === 'directory:' && cur && cur.dir) dirOpen = true;
+        const k = dirOpen && ln.match(/^  ([A-Za-z_]+):/);
+        if (k) cur.items.push(k[1]);
+        continue;
+      }
+      const h = ln.match(/^(#{1,3})\s+(.+?)\s*$/);
+      if (!h) continue;
+      const level = h[1].length, title = h[2], coded = /^\[[^\]]+\]/.test(title);
+      if (title === 'DIRECTORY' && level === 1) { cur = { head: 'DIRECTORY', items: [], dir: true }; entries.push(cur); continue; }
+      if (title === 'THAI PLACES' && level === 1) { cur = { head: 'THAI PLACES', items: [] }; entries.push(cur); cur = null; continue; }
+      if (coded && (level === 1 || !cur || cur.dir)) { cur = { head: title, items: [] }; entries.push(cur); continue; }
+      if (coded || (title === 'HARD INVARIANTS' && cur)) { if (cur) cur.items.push(title); continue; }
+      if (level === 1) cur = null;
+    }
+    const out = entries.map(e => '- ' + e.head + (e.items.length ? (e.dir ? ': ' + e.items.join(', ') : ': ' + e.items.join('; ')) : ''));
+    const blocks = master.meta.outputs[name].blocks, away = (master.meta.index && master.meta.index.elsewhere) || {};
+    const missing = Object.keys(away).filter(id => !blocks.includes(id)).map(id => away[id]);
+    if (missing.length) out.push('- Elsewhere: ' + missing.join('; '));
+    return out;
+  }
+
   function render(master, name, opts, skip, embedded) {
     const o = master.meta.outputs && master.meta.outputs[name];
     if (!o) throw new Error('Unknown output: ' + name);
@@ -130,6 +164,8 @@
         out.push(...String(a).replace(/\r\n/g, '\n').replace(/\s+$/, '').split('\n'));
       } else out.push(...blockLines(master, sel));
     });
+    const at = out.indexOf('<!-- @index -->');
+    if (at >= 0) out.splice(at, 1, ...indexLines(master, name, out));
     const body = out.join('\n').replace(/\s+$/, '') + '\n';
     if (embedded || o.blocks.every(sel => sel === '@addendum')) return body;
     return withRevision(master, body);
@@ -272,5 +308,5 @@
     return { file: 'desk-skills.zip', bytes: zip(d.zips.map(name => { const z = skillZip(master, name, opts); return { path: z.file, bytes: z.bytes }; })) };
   }
 
-  return { parse, render, deployment, custom, outputs, deployments, file, routeEntries, directoryText, skillZip, skillSetZip, zip, version: '1.3.2' };
+  return { parse, render, deployment, custom, outputs, deployments, file, routeEntries, directoryText, skillZip, skillSetZip, zip, version: '1.4.0' };
 });

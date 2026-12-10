@@ -94,7 +94,7 @@ h3 { font-size: 12px; margin: 10px 0 6px; text-transform: uppercase; letter-spac
     <div class="sub" id="menuinfo"></div>
     <div class="tool-list" style="margin-top:8px">
       <div class="tool-row"><button class="primary" id="portable">Portable</button><span class="tool-desc">blueprint.md + addendum</span></div>
-      <div class="tool-row"><button class="primary" id="skills">Skills</button><span class="tool-desc">boot.md + thai-places.md + directory.md + pr.md + photo.md + check.md + edit.md + addendum</span></div>
+      <div class="tool-row"><button class="primary" id="skills">Skills</button><span class="tool-desc">edit.md + thai-places.md + addendum</span></div>
     </div>
 
     <h2>2 Custom</h2>
@@ -112,7 +112,7 @@ h3 { font-size: 12px; margin: 10px 0 6px; text-transform: uppercase; letter-spac
       <summary>Modules and links</summary>
       <h3>Modules*</h3>
       <div class="tool-list">
-        <div class="tool-row"><button id="guide">GUIDE</button><span class="tool-desc">boot.md + edit.md + check.md + photo.md + pr.md</span></div>
+        <div class="tool-row"><button id="guide">GUIDE</button><span class="tool-desc">edit.md</span></div>
         <div class="tool-row"><button id="refs">REFS</button><span class="tool-desc">addendum + directory.md + thai-places.md</span></div>
       </div>
       <h3>Links</h3>
@@ -140,7 +140,7 @@ h3 { font-size: 12px; margin: 10px 0 6px; text-transform: uppercase; letter-spac
 <script src="../Blueprint/assemble.js"></script>
 <script>
 'use strict';
-const VERSION = '1.7.0';
+const VERSION = '1.8.0';
 const STORE_KEY = 'bkpDeskHubV2';
 const RAW_BP = 'https://raw.githubusercontent.com/cliffspab/pipeline-registry/refs/heads/main/Blueprint/';
 const TRACKER_ID = '1X-5vfO8lLYRxwgpyg3RDTqc9d8sz42WKUT4-b8X9DGw';
@@ -331,8 +331,8 @@ async function buildDocs() {
 }
 
 // ---------- outputs (assembled from the master) ----------
-const OUTPUT_LABELS = { blueprint: 'blueprint.md', boot: 'boot', 'thai-places': 'thai-places', check: 'check', photo: 'photo', pr: 'pr',
-  edit: 'edit', 'edit-section': 'edit section (no Directory)', directory: 'directory' };
+const OUTPUT_LABELS = { blueprint: 'blueprint.md', 'thai-places': 'thai-places', check: 'check', photo: 'photo', pr: 'pr',
+  edit: 'edit', directory: 'directory' };
 function master() {
   if (typeof BKPAssemble === 'undefined') throw new Error('Assembler not loaded');
   if (!state.master || !state.master.text) throw new Error('No master stored');
@@ -385,8 +385,8 @@ async function customAct(act) {
     download('custom_' + picks.join('') + '.md', text);
   } catch (e) { toast('Custom failed: ' + e.message, 8000); }
 }
-// A ticked part downloaded on its own is the standalone skill, so edit comes with its Directory.
-function standaloneName(n) { return n === 'edit-section' ? 'edit' : n; }
+// Every custom unit is a standalone output in its own right.
+function standaloneName(n) { return n; }
 async function customFiles() {
   const picks = [...document.querySelectorAll('#units input:checked')].map(x => x.dataset.unit);
   if (!picks.length) return toast('Tick at least one part.');
@@ -482,8 +482,8 @@ function render() {
   const m = masterOrNull();
   $('#menuinfo').textContent = m ? 'Current master: ' + (m.edition || '') : 'The current master will be fetched when a download is selected.';
   const uh = $('#units'), ticked = new Set([...uh.querySelectorAll('input:checked')].map(x => x.dataset.unit)); uh.textContent = '';
-  const names = { '1': 'boot', '2': 'thai-places', '3': 'directory', '4': 'pr', '5': 'photo', '6': 'check', '7': 'addendum', '8': 'edit', '9': 'dcx-sidebar' };
-  (m ? m.meta.custom : Object.keys(names).map(n => [n, names[n], n === '8' ? 'edit-section' : names[n]]))
+  const names = { '2': 'thai-places', '3': 'directory', '4': 'pr', '5': 'photo', '6': 'check', '7': 'addendum', '8': 'edit' };
+  (m ? m.meta.custom : Object.keys(names).map(n => [n, names[n], names[n]]))
     .forEach(u => {
       const c = el('input', { type: 'checkbox', checked: ticked.has(u[0]) }); c.dataset.unit = u[0];
       const href = u[2] === 'addendum' ? ADDENDUM_PUB : LIVE + standaloneName(u[2]) + '.md';
