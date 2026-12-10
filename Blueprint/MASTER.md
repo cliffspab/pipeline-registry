@@ -51,6 +51,12 @@
    "skill": "thai-places",
    "blocks": [
     "@fm:thai-places",
+    "thai-places.stub"
+   ]
+  },
+  "thai-places-list": {
+   "file": "thai-places-list.md",
+   "blocks": [
     "thai-places"
    ]
   },
@@ -104,7 +110,10 @@
     "edit.return",
     "house.essentials",
     "frame.edit.end"
-   ]
+   ],
+   "attach": {
+    "references/thai-places.md": "thai-places-list"
+   }
   },
   "directory": {
    "file": "directory.md",
@@ -134,6 +143,7 @@
    "outputs": [
     "edit",
     "thai-places",
+    "thai-places-list",
     "addendum"
    ]
   },
@@ -157,15 +167,15 @@
    "outputs": [
     "addendum",
     "directory",
-    "thai-places"
+    "thai-places-list"
    ]
   }
  },
  "custom": [
   [
    "2",
-   "thai-places",
-   "thai-places"
+   "thai-places list",
+   "thai-places-list"
   ],
   [
    "3",
@@ -201,6 +211,7 @@
  "hosted": [
   "blueprint",
   "thai-places",
+  "thai-places-list",
   "directory",
   "check",
   "photo",
@@ -209,7 +220,7 @@
  ],
  "index": {
   "elsewhere": {
-   "thai-places": "Thai places, in the thai-places skill"
+   "thai-places": "Thai places list, attached as references/thai-places.md"
   }
  }
 }
@@ -242,7 +253,7 @@ Packaged input may carry `SLUG`, `COUNTS`, `HEAD`, `DECK` and `BODY`; inapplicab
 
 Return copy and changes for the supervisor to enter, save and move task status in DC-X.
 
-**Resources:** The [`addendum`](https://docs.google.com/document/d/1KukKHnoSOAuZiyg_u1k1NiRAQDx4QbuePCVxz4ehXsk/export?format=txt) provides continuity and clarifications, Cabinet positions and name forms in recent use. It links the [`Story_tracker (latest 14 days)`](https://docs.google.com/spreadsheets/d/1X-5vfO8lLYRxwgpyg3RDTqc9d8sz42WKUT4-b8X9DGw/export?format=csv). The standalone [`DIRECTORY`](https://cliffspab.github.io/pipeline-registry/live/DIRECTORY.txt) carries every Directory branch.
+**Resources:** The [`addendum`](https://docs.google.com/document/d/1KukKHnoSOAuZiyg_u1k1NiRAQDx4QbuePCVxz4ehXsk/export?format=txt) provides continuity and clarifications, Cabinet positions and name forms in recent use. It links the [`Story_tracker (latest 14 days)`](https://docs.google.com/spreadsheets/d/1X-5vfO8lLYRxwgpyg3RDTqc9d8sz42WKUT4-b8X9DGw/export?format=csv). The standalone [`DIRECTORY`](https://cliffspab.github.io/pipeline-registry/live/DIRECTORY.txt) carries every Directory branch, and [`thai-places-list`](https://cliffspab.github.io/pipeline-registry/live/thai-places-list.md) the Thai places list.
 
 <!-- @edition -->
 <!-- @end -->
@@ -260,7 +271,7 @@ Return copy and changes for the supervisor to enter, save and move task status i
 <!-- @end -->
 
 <!-- @block id=thai-places part=thai-places -->
-A lookup on top of `edit`. The listed form governs: each entry is a held form in its own right, and no entry sets a rule for another. Thai style conventions (Muang, sois, roads, postcodes, airports) are in `directory.thai_conventions` in `edit`. Recent, consistent usage on the story tracker may be preferred to a listed form (Resources in `edit`). Consult the whole of the relevant branch.
+The Thai places list, attached to `edit` as `references/thai-places.md`. The listed form governs: each entry is a held form in its own right, and no entry sets a rule for another. Thai style conventions (Muang, sois, roads, postcodes, airports) are in `directory.thai_conventions` in `edit`. Recent, consistent usage on the story tracker may be preferred to a listed form (Resources in `edit`). Consult the whole of the relevant branch.
 ```yaml
 directory:
   thai_places:
@@ -367,6 +378,10 @@ directory:
 
 <!-- @block id=frame.thai-places.end part=thai-places kind=frame -->
 <!-- END COMPONENT: THAI_PLACES -->
+<!-- @end -->
+
+<!-- @block id=thai-places.stub part=thai-places -->
+Open edit and run directory.thai_conventions.lookup for the place in question.
 <!-- @end -->
 
 <!-- @block id=frame.edit.start part=edit kind=frame -->
@@ -552,7 +567,7 @@ directory:
     rama_roads: Roman numerals, eg Rama IX Road; never Phra Ram.
     postcodes: No comma, eg Bangkok 10900.
     airports: Always specify Don Mueang or Suvarnabhumi; never "Bangkok airport". "Suvarnabhumi airport" suffices in body text; use "Suvarnabhumi International Airport" only as the official name.
-    lookup: Held forms for districts, provinces and other Thai places are in thai-places. Open it when a Thai district or an unfamiliar Thai place name needs its form checked. An unlisted name stands as filed.
+    lookup: Held forms for districts, provinces and other Thai places are in the Thai places list, one province per line: references/thai-places.md where it is attached, otherwise the THAI PLACES section or thai-places-list.md. When copy names a Thai district or an unfamiliar Thai place, search the list case-insensitively for the province, or for a short fragment of the name that survives respelling ("toe" finds Klong Toey from Khlong Toei); read the whole list only if that finds nothing. An unlisted name stands as filed. An institution named after a place keeps its own spelling (third_party_spellings in the list). Each entry is a held form in its own right and sets no rule for another.
 
   countries:
     preferred_forms:
@@ -844,12 +859,13 @@ Verification is part of the edit, not a separate performance.
 
 <unsettled> If a correction cannot be established, leave the fact as filed and query it. HOLD, pending the supervisor, only when the filed fact itself looks materially unsafe and sources cannot settle it; complete the edit and add the point to OUTSTANDING. Lack of access is not a hold. </unsettled>
 
-<house_forms> Consult the narrowest Directory route the copy triggers; open `thai-places` only as `directory.thai_conventions.lookup` directs. The Directory governs spelling and form against any source's romanisation; an addendum form overrides it for its running story only. Recent, consistent usage in the addendum or story tracker may be preferred to a Directory form. A name resembling a held form stays as filed with a query, unless the Directory records that exact variant as an error. Transliteration variants of one Thai phrase are not a flag. If the Directory can't be read, apply the House Essentials, note forms unchecked and query uncertain names. </house_forms>
+<house_forms> Consult the narrowest Directory route the copy triggers; consult the Thai places list only as `directory.thai_conventions.lookup` directs. The Directory governs spelling and form against any source's romanisation; an addendum form overrides it for its running story only. Recent, consistent usage in the addendum or story tracker may be preferred to a Directory form. A name resembling a held form stays as filed with a query, unless the Directory records that exact variant as an error. Transliteration variants of one Thai phrase are not a flag. If the Directory can't be read, apply the House Essentials, note forms unchecked and query uncertain names. </house_forms>
 
 <recording> FACT CHANGES [R2]: [field, para] "old" > "new" — [sources]. Name each source by publisher or issuing body and record or reports. </recording>
 <!-- @end -->
 
 <!-- @block id=edit.return part=edit -->
+
 <!-- @route returns.overview -->
 # [R] RETURN
 

@@ -94,7 +94,7 @@ h3 { font-size: 12px; margin: 10px 0 6px; text-transform: uppercase; letter-spac
     <div class="sub" id="menuinfo"></div>
     <div class="tool-list" style="margin-top:8px">
       <div class="tool-row"><button class="primary" id="portable">Portable</button><span class="tool-desc">blueprint.md + addendum</span></div>
-      <div class="tool-row"><button class="primary" id="skills">Skills</button><span class="tool-desc">edit.md + thai-places.md + addendum</span></div>
+      <div class="tool-row"><button class="primary" id="skills">Skills</button><span class="tool-desc">edit.md + thai-places.md + thai-places-list.md + addendum</span></div>
     </div>
 
     <h2>2 Custom</h2>
@@ -140,7 +140,7 @@ h3 { font-size: 12px; margin: 10px 0 6px; text-transform: uppercase; letter-spac
 <script src="../Blueprint/assemble.js"></script>
 <script>
 'use strict';
-const VERSION = '1.8.0';
+const VERSION = '1.9.0';
 const STORE_KEY = 'bkpDeskHubV2';
 const RAW_BP = 'https://raw.githubusercontent.com/cliffspab/pipeline-registry/refs/heads/main/Blueprint/';
 const TRACKER_ID = '1X-5vfO8lLYRxwgpyg3RDTqc9d8sz42WKUT4-b8X9DGw';
@@ -331,7 +331,7 @@ async function buildDocs() {
 }
 
 // ---------- outputs (assembled from the master) ----------
-const OUTPUT_LABELS = { blueprint: 'blueprint.md', 'thai-places': 'thai-places', check: 'check', photo: 'photo', pr: 'pr',
+const OUTPUT_LABELS = { blueprint: 'blueprint.md', 'thai-places': 'thai-places', 'thai-places-list': 'thai-places list', check: 'check', photo: 'photo', pr: 'pr',
   edit: 'edit', directory: 'directory' };
 function master() {
   if (typeof BKPAssemble === 'undefined') throw new Error('Assembler not loaded');
@@ -410,6 +410,7 @@ async function customZips() {
     const m = master(), want = new Set(picks), members = [];
     m.meta.custom.filter(u => want.has(u[0])).forEach(u => {
       if (u[2] === 'addendum') members.push({ path: 'addendum.txt', text: state.addendum.text });
+      else if (!m.meta.outputs[u[2]].skill) members.push({ path: BKPAssemble.file(m, u[2]), text: BKPAssemble.render(m, u[2], opts()) });
       else {
         const archive = BKPAssemble.skillZip(m, standaloneName(u[2]), opts());
         members.push({ path: archive.file, bytes: archive.bytes });
@@ -482,7 +483,7 @@ function render() {
   const m = masterOrNull();
   $('#menuinfo').textContent = m ? 'Current master: ' + (m.edition || '') : 'The current master will be fetched when a download is selected.';
   const uh = $('#units'), ticked = new Set([...uh.querySelectorAll('input:checked')].map(x => x.dataset.unit)); uh.textContent = '';
-  const names = { '2': 'thai-places', '3': 'directory', '4': 'pr', '5': 'photo', '6': 'check', '7': 'addendum', '8': 'edit' };
+  const names = { '2': 'thai-places-list', '3': 'directory', '4': 'pr', '5': 'photo', '6': 'check', '7': 'addendum', '8': 'edit' };
   (m ? m.meta.custom : Object.keys(names).map(n => [n, names[n], names[n]]))
     .forEach(u => {
       const c = el('input', { type: 'checkbox', checked: ticked.has(u[0]) }); c.dataset.unit = u[0];

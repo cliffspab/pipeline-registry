@@ -289,15 +289,19 @@
     return out;
   }
 
-  function skillFile(master, name, opts) {
+  // An installable skill's files: SKILL.md plus any attachments the output declares in
+  // "attach" ({ "references/x.md": "<output>" }), each rendered from its own output.
+  function skillFiles(master, name, opts) {
     const o = master.meta.outputs && master.meta.outputs[name];
     if (!o || !o.skill) throw new Error('Output is not an installable skill: ' + name);
-    return { path: o.skill + '/SKILL.md', text: render(master, name, opts) };
+    const files = [{ path: o.skill + '/SKILL.md', text: render(master, name, opts) }];
+    Object.entries(o.attach || {}).forEach(([path, out]) => files.push({ path: o.skill + '/' + path, text: render(master, out, opts) }));
+    return files;
   }
 
   function skillZip(master, name, opts) {
-    const f = skillFile(master, name, opts);
-    return { file: f.path.split('/')[0] + '.zip', bytes: zip([f]) };
+    const files = skillFiles(master, name, opts);
+    return { file: files[0].path.split('/')[0] + '.zip', bytes: zip(files) };
   }
 
   // The set is a bundle of individual skill ZIPs: unpack it and upload each ZIP on its own,
@@ -308,5 +312,5 @@
     return { file: 'desk-skills.zip', bytes: zip(d.zips.map(name => { const z = skillZip(master, name, opts); return { path: z.file, bytes: z.bytes }; })) };
   }
 
-  return { parse, render, deployment, custom, outputs, deployments, file, routeEntries, directoryText, skillZip, skillSetZip, zip, version: '1.4.0' };
+  return { parse, render, deployment, custom, outputs, deployments, file, routeEntries, directoryText, skillZip, skillSetZip, zip, skillFiles, version: '1.5.0' };
 });
