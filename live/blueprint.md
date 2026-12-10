@@ -143,10 +143,6 @@ directory:
 ```
 
 <!-- END COMPONENT: THAI_PLACES -->
-
-# EDITING
-<!-- COMPONENT: EDIT -->
-<!-- skill: edit | Bangkok Post desk method for edit, check, qc, photo and PR jobs, with the house Directory inline. Use for any Bangkok Post desk job: filed news copy for subbing, a bare slug, a target in COUNTS, a check or QC of a page or Job Report, a photo, mugshot or caption, or paid-placement copy. -->
 # DIRECTORY
 <!-- COMPONENT: DIRECTORY -->
 <!-- skill: directory | House style Directory: the reference branches for numbers, times, dates, datelines, currency, measurements, names and honorifics, acronyms, headline country forms, title styling, language forms, Thai conventions, countries, foreign places and organisations. Thai places are in thai-places. Use alongside edit, check, photo or pr. -->
@@ -514,6 +510,10 @@ Below the head and deck, retain the filed structure, order, layout, emphasis, li
 PR copy comes with case-specific return guidance because its format, deployment and available tools vary. Follow that guidance. If it is absent, query the required return before producing the deliverable. End with the requested deliverable; do not offer further work or ask a follow-up question.
 <!-- END COMPONENT: PR -->
 
+# EDITING
+<!-- COMPONENT: EDIT -->
+<!-- skill: edit | Bangkok Post desk method for edit, check, qc, photo and PR jobs, with the house Directory inline. Use for any Bangkok Post desk job: filed news copy for subbing, a bare slug, a target in COUNTS, a check or QC of a page or Job Report, a photo, mugshot or caption, or paid-placement copy. -->
+
 # [G1] INPUT
 
 Input is normally a slug and filed copy; unless the supervisor names a job type or return, treat it as an EDIT. Queries, holds and desk notes go to the supervisor, the sub running the job; do not drop them silently. Apply `[G1-A] HOUSE ESSENTIALS` on every edit.
@@ -683,4 +683,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 2. Copy is always fenced.
 <!-- END COMPONENT: EDIT -->
 
-Revision: `2jqCBG`
+Revision: `2Xk1Pe`

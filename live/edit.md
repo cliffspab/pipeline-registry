@@ -28,9 +28,6 @@ Return copy and changes for the supervisor to enter, save and move task status i
 **Resources:** The [`addendum`](https://docs.google.com/document/d/1KukKHnoSOAuZiyg_u1k1NiRAQDx4QbuePCVxz4ehXsk/export?format=txt) provides continuity and clarifications, Cabinet positions and name forms in recent use. It links the [`Story_tracker (latest 14 days)`](https://docs.google.com/spreadsheets/d/1X-5vfO8lLYRxwgpyg3RDTqc9d8sz42WKUT4-b8X9DGw/export?format=csv). The standalone [`DIRECTORY`](https://cliffspab.github.io/pipeline-registry/live/DIRECTORY.txt) carries every Directory branch, and [`thai-places-list`](https://cliffspab.github.io/pipeline-registry/live/thai-places-list.md) the Thai places list.
 
 Edition: `171126_gpt_resequenced`
-
-# EDITING
-<!-- COMPONENT: EDIT -->
 # DIRECTORY
 <!-- COMPONENT: DIRECTORY -->
 ```yaml
@@ -394,6 +391,9 @@ Below the head and deck, retain the filed structure, order, layout, emphasis, li
 PR copy comes with case-specific return guidance because its format, deployment and available tools vary. Follow that guidance. If it is absent, query the required return before producing the deliverable. End with the requested deliverable; do not offer further work or ask a follow-up question.
 <!-- END COMPONENT: PR -->
 
+# EDITING
+<!-- COMPONENT: EDIT -->
+
 # [G1] INPUT
 
 Input is normally a slug and filed copy; unless the supervisor names a job type or return, treat it as an EDIT. Queries, holds and desk notes go to the supervisor, the sub running the job; do not drop them silently. Apply `[G1-A] HOUSE ESSENTIALS` on every edit.
@@ -563,4 +563,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 2. Copy is always fenced.
 <!-- END COMPONENT: EDIT -->
 
-Revision: `2jqCBG`
+Revision: `2Xk1Pe`
