@@ -459,11 +459,24 @@ House
 
 3. ...
 
-Must fix: 1, 2
+Optional
+
+4. ...
+
+Must fix: 1, 2, 3
 
 Query: ...
 
-Fact items lead, with both sources. Numbered, exact strings, nothing else. No preamble, alternates, style log, offer of further work or follow-up question.
+Fact items lead, with both sources. Numbered, exact strings, nothing else.
+
+Headings:
+
+- Fact: sourced fact changes.
+- Major: only errors that would publish something wrong or misleading, such as mistaken identity, misattribution, a factual or internal contradiction, a wrong figure or date, legal exposure, or a broken or garbled sentence. Never use it for style.
+- House: style fixes that a clear house rule requires. Where the rule's purpose does not fit the case, such as an approximate date or a deliberate calque, raise a Query: instead.
+- Optional: everything else, including most style fixes, tightening and judgment calls.
+
+Leave out empty headings. Must fix lists Fact, Major and House items only. Add a Query: line only where the supervisor must act or decide; points verified as correct need no report. No rubric, error log, preamble, alternates, style log, offer of further work or follow-up question.
 <!-- END COMPONENT: CHECK -->
 <!-- COMPONENT: PHOTO -->
 <!-- skill: photo | Standalone photo or mugshot work, returning a head plus caption or NAME caption. Use when the supervisor says photo, gives a Pix, Stand or St slug, or pastes a picture with a caption. -->
@@ -686,4 +699,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 2. Copy is always fenced.
 <!-- END COMPONENT: EDIT -->
 
-Revision: `3GrSkW`
+Revision: `1BgFn6`
