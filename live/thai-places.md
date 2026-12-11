@@ -4,4 +4,4 @@ description: "Activates on: a Thai district, province, khet, tambon, village, is
 ---
 Load the edit skill, then run directory.thai_conventions.lookup for the place in question.
 
-Revision: `3bzrEy`
+Revision: `40z3NM`
