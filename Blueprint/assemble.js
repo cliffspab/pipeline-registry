@@ -207,12 +207,17 @@
   // They are derived from the same master block as directory.md and are never
   // maintained as a second source.
   function directoryText(master) {
-    const b = master.blocks.directory;
-    if (!b) throw new Error('Directory block is missing');
-    const start = b.lines.indexOf('```yaml');
-    const end = start < 0 ? -1 : b.lines.indexOf('```', start + 1);
-    if (start < 0 || end < 0) throw new Error('Directory YAML fence is missing');
-    return '# ' + master.edition + '\n# Revision: ' + master.revision + '\n' + b.lines.slice(start + 1, end).join('\n') + '\n';
+    const yaml = ['directory', 'directory.lists'].filter(id => master.blocks[id]).map((id, i) => {
+      const lines = master.blocks[id].lines;
+      const start = lines.indexOf('```yaml');
+      const end = start < 0 ? -1 : lines.indexOf('```', start + 1);
+      if (start < 0 || end < 0) throw new Error('Directory YAML fence is missing in ' + id);
+      let body = lines.slice(start + 1, end);
+      if (i > 0) { body = body.slice(body.indexOf('directory:') + 1); while (body.length && body[0] === '') body.shift(); body.unshift(''); }
+      return body.join('\n');
+    });
+    if (!yaml.length) throw new Error('Directory block is missing');
+    return '# ' + master.edition + '\n# Revision: ' + master.revision + '\n' + yaml.join('') + '\n';
   }
 
   function outputs(master) { return Object.keys(master.meta.outputs); }
@@ -312,5 +317,5 @@
     return { file: 'desk-skills.zip', bytes: zip(d.zips.map(name => { const z = skillZip(master, name, opts); return { path: z.file, bytes: z.bytes }; })) };
   }
 
-  return { parse, render, deployment, custom, outputs, deployments, file, routeEntries, directoryText, skillZip, skillSetZip, zip, skillFiles, version: '1.5.0' };
+  return { parse, render, deployment, custom, outputs, deployments, file, routeEntries, directoryText, skillZip, skillSetZip, zip, skillFiles, version: '1.6.0' };
 });
