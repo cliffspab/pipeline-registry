@@ -1,6 +1,6 @@
 ---
 name: photo
-description: Standalone photo or mugshot work, returning a head plus caption or NAME caption. Use when the supervisor says photo, gives a Pix, Stand or St slug, or pastes a picture with a caption.
+description: Photo or mugshot work, returning a head plus caption or NAME caption. Use when the supervisor says photo, gives a Pix, Stand or St slug, or pastes a picture with a caption.
 ---
 # [P3] PHOTO TASKS
 
@@ -55,4 +55,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 1. Never silently invent, merge or change filed copy. Log every intervention.
 2. Copy is always fenced.
 
-Revision: `1BgFn6`
+Revision: `0LHIR6`

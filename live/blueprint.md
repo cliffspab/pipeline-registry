@@ -479,7 +479,7 @@ Headings:
 Leave out empty headings. Must fix lists Fact, Major and House items only. Add a Query: line only where the supervisor must act or decide; points verified as correct need no report. No rubric, error log, preamble, alternates, style log, offer of further work or follow-up question.
 <!-- END COMPONENT: CHECK -->
 <!-- COMPONENT: PHOTO -->
-<!-- skill: photo | Standalone photo or mugshot work, returning a head plus caption or NAME caption. Use when the supervisor says photo, gives a Pix, Stand or St slug, or pastes a picture with a caption. -->
+<!-- skill: photo | Photo or mugshot work, returning a head plus caption or NAME caption. Use when the supervisor says photo, gives a Pix, Stand or St slug, or pastes a picture with a caption. -->
 # [P3] PHOTO TASKS
 
 Invoked with photo, a Pix, Stand or St slug, or a pasted picture with a caption. Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file holds the photo method and return.
@@ -699,4 +699,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 2. Copy is always fenced.
 <!-- END COMPONENT: EDIT -->
 
-Revision: `1BgFn6`
+Revision: `0LHIR6`

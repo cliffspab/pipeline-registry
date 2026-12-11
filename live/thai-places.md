@@ -4,4 +4,4 @@ description: Held forms for Thai places. Use whenever copy names a Thai district
 ---
 Open edit and run directory.thai_conventions.lookup for the place in question.
 
-Revision: `1BgFn6`
+Revision: `0LHIR6`
