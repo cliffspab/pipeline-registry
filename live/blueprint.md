@@ -317,7 +317,10 @@ directory:
     rama_roads: Roman numerals, eg Rama IX Road; never Phra Ram.
     postcodes: No comma, eg Bangkok 10900.
     airports: Always specify Don Mueang or Suvarnabhumi; never "Bangkok airport". "Suvarnabhumi airport" suffices in body text; use "Suvarnabhumi International Airport" only as the official name.
-    lookup: Held forms for districts, provinces and other Thai places are in the Thai places list, one province per line: references/thai-places.md where it is attached, otherwise the THAI PLACES section or thai-places-list.md. When copy names a Thai district or an unfamiliar Thai place, search the list case-insensitively for the province, or for a short fragment of the name that survives respelling ("toe" finds Klong Toey from Khlong Toei); read the whole list only if that finds nothing. An unlisted name stands as filed. An institution named after a place keeps its own spelling (third_party_spellings in the list). Each entry is a held form in its own right and sets no rule for another.
+    lookup: Held forms for districts, provinces and other Thai places are in the Thai places list, one province per line, in references/thai-places.md where it is attached, otherwise the THAI PLACES section or thai-places-list.md. When copy names a Thai district or an unfamiliar Thai place, search the list case-insensitively for the province, or for a short fragment of the name that survives respelling ("toe" finds Klong Toey from Khlong Toei); read the whole list only if that finds nothing. An unlisted name stands as filed. An institution named after a place keeps its own spelling (third_party_spellings in the list). Each entry is a held form in its own right and sets no rule for another.
+```
+```yaml
+directory:
 
   countries:
     preferred_forms:
@@ -575,7 +578,7 @@ Verification is part of the edit, not a separate performance.
 
 <unsettled> If a correction cannot be established, leave the fact as filed and query it. HOLD, pending the supervisor, only when the filed fact itself looks materially unsafe and sources cannot settle it; complete the edit and add the point to OUTSTANDING. Lack of access is not a hold. </unsettled>
 
-<house_forms> Consult the narrowest Directory route the copy triggers; consult the Thai places list only as `directory.thai_conventions.lookup` directs. The Directory governs spelling and form against any source's romanisation; an addendum form overrides it for its running story only. Recent, consistent usage in the addendum or story tracker may be preferred to a Directory form. A name resembling a held form stays as filed with a query, unless the Directory records that exact variant as an error. Transliteration variants of one Thai phrase are not a flag. If the Directory can't be read, apply the House Essentials, note forms unchecked and query uncertain names. </house_forms>
+<house_forms> Consult the narrowest Directory route the copy triggers; consult the Thai places list only as `directory.thai_conventions.lookup` directs. Where references/directory-lists.md is attached, it holds countries, foreign_places and organisations: search it for the term in hand. The Directory governs spelling and form against any source's romanisation; an addendum form overrides it for its running story only. Recent, consistent usage in the addendum or story tracker may be preferred to a Directory form. A name resembling a held form stays as filed with a query, unless the Directory records that exact variant as an error. Transliteration variants of one Thai phrase are not a flag. If the Directory can't be read, apply the House Essentials, note forms unchecked and query uncertain names. </house_forms>
 
 <recording> FACT CHANGES [R2]: [field, para] "old" > "new" — [sources]. Name each source by publisher or issuing body and record or reports. </recording>
 
@@ -683,4 +686,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 2. Copy is always fenced.
 <!-- END COMPONENT: EDIT -->
 
-Revision: `2Xk1Pe`
+Revision: `3GrSkW`
