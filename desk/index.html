@@ -94,7 +94,7 @@ h3 { font-size: 12px; margin: 10px 0 6px; text-transform: uppercase; letter-spac
     <div class="sub" id="menuinfo"></div>
     <div class="tool-list" style="margin-top:8px">
       <div class="tool-row"><button class="primary" id="portable">Portable</button><span class="tool-desc">blueprint.md + addendum</span></div>
-      <div class="tool-row"><button class="primary" id="skills">Skills</button><span class="tool-desc">edit.md + thai-places.md + thai-places-list.md + addendum</span></div>
+      <div class="tool-row"><button class="primary" id="skills">Skills</button><span class="tool-desc">edit.md + thai-places.md + thai-places-list.md + addendum + desk-skills.zip (edit, thai-places, check, photo, pr)</span></div>
     </div>
 
     <h2>2 Custom</h2>
@@ -375,6 +375,15 @@ async function deployAct(key, zipped) {
     toast(files.length > 1 ? saved + ' If only one arrived, allow multiple downloads for this site.' : saved, 8000);
   } catch (e) { toast('Deploy failed: ' + e.message, 8000); }
 }
+async function skillsAct() {
+  await deployAct('skills');
+  try {
+    await sleep(900);
+    const set = BKPAssemble.skillSetZip(master(), 'skillsgen', opts());
+    download(set.file, set.bytes, 'application/zip');
+    toast('Saved the Skills files and ' + set.file + ': unpack it and upload each skill ZIP on its own.', 8000);
+  } catch (e) { toast('Skill ZIPs failed: ' + e.message, 8000); }
+}
 async function customAct(act) {
   const picks = [...document.querySelectorAll('#units input:checked')].map(x => x.dataset.unit);
   if (!picks.length) return toast('Tick at least one part.');
@@ -495,7 +504,7 @@ function render() {
 $('#ver').textContent = 'v' + VERSION;
 document.querySelectorAll('[data-act]').forEach(b => { b.onclick = () => packAct(b.dataset.act); });
 $('#portable').onclick = () => deployAct('portable');
-$('#skills').onclick = () => deployAct('skills');
+$('#skills').onclick = () => skillsAct();
 $('#guide').onclick = () => deployAct('guide');
 $('#refs').onclick = () => deployAct('refs');
 const single = $('#single'), go = $('#customgo'), zips = $('#customzips');

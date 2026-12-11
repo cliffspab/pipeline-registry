@@ -6,7 +6,7 @@
  "skills": {
   "thai-places": "Held forms for Thai places. Use whenever copy names a Thai district or an unfamiliar Thai place, such as a province, khet, tambon, village, island or resort.",
   "check": "Fast check of a DC-X task the chief sub has already read, or a QC review of another operator's Job Report. Use when the supervisor says check, check only or qc, or gives a slug from the Output view for initialling.",
-  "photo": "Standalone photo or mugshot work, returning a head plus caption or NAME caption. Use when the supervisor says photo, gives a Pix, Stand or St slug, or pastes a picture with a caption.",
+  "photo": "Photo or mugshot work, returning a head plus caption or NAME caption. Use when the supervisor says photo, gives a Pix, Stand or St slug, or pastes a picture with a caption.",
   "pr": "Minimum-intervention paid-placement, advertorial or PR copy pass. Use when the supervisor says PR or supplies paid-placement copy for house-style correction.",
   "edit": "Bangkok Post desk method for edit, check, qc, photo and PR jobs, with the house Directory inline. Use for any Bangkok Post desk job: filed news copy for subbing, a bare slug, a target in COUNTS, a check or QC of a page or Job Report, a photo, mugshot or caption, or paid-placement copy.",
   "directory": "House style Directory: the reference branches for numbers, times, dates, datelines, currency, measurements, names and honorifics, acronyms, headline country forms, title styling, language forms, Thai conventions, countries, foreign places and organisations. Thai places are in thai-places. Use alongside edit, check, photo or pr."
@@ -137,6 +137,30 @@
    "blocks": [
     "directory.lists"
    ]
+  },
+  "check-stub": {
+   "file": "check-stub.md",
+   "skill": "check",
+   "blocks": [
+    "@fm:check",
+    "check.stub"
+   ]
+  },
+  "photo-stub": {
+   "file": "photo-stub.md",
+   "skill": "photo",
+   "blocks": [
+    "@fm:photo",
+    "photo.stub"
+   ]
+  },
+  "pr-stub": {
+   "file": "pr-stub.md",
+   "skill": "pr",
+   "blocks": [
+    "@fm:pr",
+    "pr.stub"
+   ]
   }
  },
  "deployments": {
@@ -160,7 +184,10 @@
    "label": "Skillsgen",
    "zips": [
     "edit",
-    "thai-places"
+    "thai-places",
+    "check-stub",
+    "photo-stub",
+    "pr-stub"
    ]
   },
   "guide": {
@@ -393,6 +420,18 @@ directory:
 
 <!-- @block id=thai-places.stub part=thai-places -->
 Open edit and run directory.thai_conventions.lookup for the place in question.
+<!-- @end -->
+
+<!-- @block id=check.stub part=check -->
+Open edit and run [P4] PAGE CHECKS AND QC for this job.
+<!-- @end -->
+
+<!-- @block id=photo.stub part=photo -->
+Open edit and run [P3] PHOTO TASKS for this job.
+<!-- @end -->
+
+<!-- @block id=pr.stub part=pr -->
+Open edit and run [P5] PR COPY for this job.
 <!-- @end -->
 
 <!-- @block id=directory.open part=edit kind=frame -->
