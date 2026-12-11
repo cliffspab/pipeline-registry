@@ -173,7 +173,7 @@ directory:
     rama_roads: Roman numerals, eg Rama IX Road; never Phra Ram.
     postcodes: No comma, eg Bangkok 10900.
     airports: Always specify Don Mueang or Suvarnabhumi; never "Bangkok airport". "Suvarnabhumi airport" suffices in body text; use "Suvarnabhumi International Airport" only as the official name.
-        lookup: Held forms for districts, provinces and other Thai places are in the Thai places list, one province per line, in references/thai-places.md where it is attached, otherwise the THAI PLACES section or thai-places-list.md. When copy names a Thai district or an unfamiliar Thai place, search the list case-insensitively for the province, or for a short fragment of the name that survives respelling ("thum" finds Pathumwan from Pathum Wan); read the whole list only if that finds nothing. If the list cannot be opened, leave the name as filed and query it as unchecked. An unlisted name stands as filed. An institution named after a place keeps its own spelling (third_party_spellings in the list). Each entry is a held form in its own right and sets no rule for another.
+    lookup: Held forms for districts, provinces and other Thai places are in the Thai places list, one province per line, in references/thai-places.md where it is attached, otherwise the THAI PLACES section or thai-places-list.md. When copy names a Thai district or an unfamiliar Thai place, search the list case-insensitively for the province, or for a short fragment of the name that survives respelling ("thum" finds Pathumwan from Pathum Wan); read the whole list only if that finds nothing. If the list cannot be opened, leave the name as filed and query it as unchecked. An unlisted name stands as filed. An institution named after a place keeps its own spelling (third_party_spellings in the list). Each entry is a held form in its own right and sets no rule for another.
 ```
 ```yaml
 directory:
@@ -283,4 +283,4 @@ directory:
     AirAsia: One word; Asia capped.
 ```
 
-Revision: `40z3NM`
+Revision: `3rcV12`
