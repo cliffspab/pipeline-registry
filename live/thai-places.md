@@ -1,7 +1,7 @@
 ---
 name: thai-places
-description: Held forms for Thai places. Use whenever copy names a Thai district or an unfamiliar Thai place, such as a province, khet, tambon, village, island or resort.
+description: "Activates on: a Thai district, province, khet, tambon, village, island or resort; an unfamiliar Thai place name."
 ---
-Open edit and run directory.thai_conventions.lookup for the place in question.
+Load the edit skill, then run directory.thai_conventions.lookup for the place in question.
 
-Revision: `0LHIR6`
+Revision: `3bzrEy`

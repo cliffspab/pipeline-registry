@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Minimum-intervention paid-placement, advertorial or PR copy pass. Use when the supervisor says PR or supplies paid-placement copy for house-style correction.
+description: "Activates on: pr, advertorial, paid placement; copy supplied outside DC-X for house-style correction."
 ---
 # [P5] PR COPY
 
@@ -54,4 +54,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 1. Never silently invent, merge or change filed copy. Log every intervention.
 2. Copy is always fenced.
 
-Revision: `0LHIR6`
+Revision: `3bzrEy`

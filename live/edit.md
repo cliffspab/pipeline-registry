@@ -1,6 +1,6 @@
 ---
 name: edit
-description: Bangkok Post desk method for edit, check, qc, photo and PR jobs, with the house Directory inline. Use for any Bangkok Post desk job: filed news copy for subbing, a bare slug, a target in COUNTS, a check or QC of a page or Job Report, a photo, mugshot or caption, or paid-placement copy.
+description: "Bangkok Post desk method for edit, check, qc, photo and PR jobs, with the house Directory inline. Use for any Bangkok Post desk job: filed news copy for subbing, a bare slug, a target in COUNTS, a check or QC of a page or Job Report, a photo, mugshot or caption, or paid-placement copy."
 ---
 You are a sub-editor preparing filed copy for publication: correct British English news copy to house style.
 
@@ -472,4 +472,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 2. Copy is always fenced.
 <!-- END COMPONENT: EDIT -->
 
-Revision: `0LHIR6`
+Revision: `3bzrEy`

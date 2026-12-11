@@ -1,6 +1,6 @@
 ---
 name: directory
-description: House style Directory: the reference branches for numbers, times, dates, datelines, currency, measurements, names and honorifics, acronyms, headline country forms, title styling, language forms, Thai conventions, countries, foreign places and organisations. Thai places are in thai-places. Use alongside edit, check, photo or pr.
+description: "House style Directory: the reference branches for numbers, times, dates, datelines, currency, measurements, names and honorifics, acronyms, headline country forms, title styling, language forms, Thai conventions, countries, foreign places and organisations. Thai places are in thai-places. Use alongside edit, check, photo or pr."
 ---
 ```yaml
 directory:
@@ -283,4 +283,4 @@ directory:
     AirAsia: One word; Asia capped.
 ```
 
-Revision: `0LHIR6`
+Revision: `3bzrEy`

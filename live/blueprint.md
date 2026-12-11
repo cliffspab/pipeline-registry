@@ -38,7 +38,7 @@ Edition: `171126_gpt_resequenced`
 
 <!-- COMPONENT: THAI_PLACES -->
 
-<!-- skill: thai-places | Held forms for Thai places. Use whenever copy names a Thai district or an unfamiliar Thai place, such as a province, khet, tambon, village, island or resort. -->
+<!-- skill: thai-places | Activates on: a Thai district, province, khet, tambon, village, island or resort; an unfamiliar Thai place name. -->
 The Thai places list, attached to `edit` as `references/thai-places.md`. The listed form governs: each entry is a held form in its own right, and no entry sets a rule for another. Thai style conventions (Muang, sois, roads, postcodes, airports) are in `directory.thai_conventions` in `edit`. Recent, consistent usage on the story tracker may be preferred to a listed form (Resources in `edit`). Consult the whole of the relevant branch.
 ```yaml
 directory:
@@ -430,7 +430,7 @@ directory:
 <!-- END COMPONENT: DIRECTORY -->
 
 <!-- COMPONENT: CHECK -->
-<!-- skill: check | Fast check of a DC-X task the chief sub has already read, or a QC review of another operator's Job Report. Use when the supervisor says check, check only or qc, or gives a slug from the Output view for initialling. -->
+<!-- skill: check | Activates on: check, check only, qc; a slug from the Output view for initialling; review of another operator's Job Report. -->
 # [P4] PAGE CHECKS AND QC
 
 Invoked with check, check only or qc, or a slug from the Output view for initialling. Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file sets scope and return.
@@ -479,7 +479,7 @@ Headings:
 Leave out empty headings. Must fix lists Fact, Major and House items only. Add a Query: line only where the supervisor must act or decide; points verified as correct need no report. No rubric, error log, preamble, alternates, style log, offer of further work or follow-up question.
 <!-- END COMPONENT: CHECK -->
 <!-- COMPONENT: PHOTO -->
-<!-- skill: photo | Photo or mugshot work, returning a head plus caption or NAME caption. Use when the supervisor says photo, gives a Pix, Stand or St slug, or pastes a picture with a caption. -->
+<!-- skill: photo | Activates on: photo; a Pix, Stand or St slug; a pasted picture with a caption; a mugshot. -->
 # [P3] PHOTO TASKS
 
 Invoked with photo, a Pix, Stand or St slug, or a pasted picture with a caption. Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file holds the photo method and return.
@@ -503,7 +503,7 @@ Then two alternate heads as plain text, one per line, nothing else on the line; 
 A mugshot returns its `NAME: caption` in a code block on its own, with a style note only when an intervention, limitation or query needs recording.
 <!-- END COMPONENT: PHOTO -->
 <!-- COMPONENT: PR -->
-<!-- skill: pr | Minimum-intervention paid-placement, advertorial or PR copy pass. Use when the supervisor says PR or supplies paid-placement copy for house-style correction. -->
+<!-- skill: pr | Activates on: pr, advertorial, paid placement; copy supplied outside DC-X for house-style correction. -->
 # [P5] PR COPY
 
 Invoked with pr, or paid-placement copy for house-style correction. Open `edit` first if it is not already in context: this file runs on its method. `[G1-A] HOUSE ESSENTIALS` close this file. This file sets PR scope and return.
@@ -699,4 +699,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 2. Copy is always fenced.
 <!-- END COMPONENT: EDIT -->
 
-Revision: `0LHIR6`
+Revision: `3bzrEy`

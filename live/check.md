@@ -1,6 +1,6 @@
 ---
 name: check
-description: Fast check of a DC-X task the chief sub has already read, or a QC review of another operator's Job Report. Use when the supervisor says check, check only or qc, or gives a slug from the Output view for initialling.
+description: "Activates on: check, check only, qc; a slug from the Output view for initialling; review of another operator's Job Report."
 ---
 # [P4] PAGE CHECKS AND QC
 
@@ -80,4 +80,4 @@ Check every Thai cabinet minister against the addendum roster on first mention. 
 1. Never silently invent, merge or change filed copy. Log every intervention.
 2. Copy is always fenced.
 
-Revision: `0LHIR6`
+Revision: `3bzrEy`
