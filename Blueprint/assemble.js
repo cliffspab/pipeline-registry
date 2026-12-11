@@ -92,7 +92,10 @@
     if (!desc) throw new Error('Empty description for ' + name);
     if (desc.length > 1024) throw new Error('Description over 1024 characters for ' + name);
     if (/[<>]/.test(desc)) throw new Error('Angle brackets in description for ' + name);
-    return ['---', 'name: ' + name, 'description: ' + desc, '---'];
+    // A plain YAML value cannot hold ': ' or ' #', or open with an indicator character;
+    // such a description is written double-quoted (JSON strings are valid YAML).
+    const plain = !/: | #|:$|^[-?:,\[\]{}#&*!|>'"%@`]/.test(desc);
+    return ['---', 'name: ' + name, 'description: ' + (plain ? desc : JSON.stringify(desc)), '---'];
   }
 
   function blockLines(master, id) {
@@ -114,7 +117,7 @@
   // never turned into a heading by the closing --- line.
   function componentMarker(master, name) {
     const fm = frontmatter(master, name);
-    return ['<!-- skill: ' + name + ' | ' + fm[2].slice('description: '.length).replace(/--/g, '-') + ' -->'];
+    return ['<!-- skill: ' + name + ' | ' + (v => v.startsWith('"') ? JSON.parse(v) : v)(fm[2].slice('description: '.length)).replace(/--/g, '-') + ' -->'];
   }
 
   // Index generated from the document's own headings, in its own order: each top-level
@@ -317,5 +320,5 @@
     return { file: 'desk-skills.zip', bytes: zip(d.zips.map(name => { const z = skillZip(master, name, opts); return { path: z.file, bytes: z.bytes }; })) };
   }
 
-  return { parse, render, deployment, custom, outputs, deployments, file, routeEntries, directoryText, skillZip, skillSetZip, zip, skillFiles, version: '1.6.0' };
+  return { parse, render, deployment, custom, outputs, deployments, file, routeEntries, directoryText, skillZip, skillSetZip, zip, skillFiles, version: '1.6.1' };
 });

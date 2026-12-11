@@ -4,10 +4,10 @@
 {
  "edition": "171126_gpt_resequenced",
  "skills": {
-  "thai-places": "Held forms for Thai places. Use whenever copy names a Thai district or an unfamiliar Thai place, such as a province, khet, tambon, village, island or resort.",
-  "check": "Fast check of a DC-X task the chief sub has already read, or a QC review of another operator's Job Report. Use when the supervisor says check, check only or qc, or gives a slug from the Output view for initialling.",
-  "photo": "Photo or mugshot work, returning a head plus caption or NAME caption. Use when the supervisor says photo, gives a Pix, Stand or St slug, or pastes a picture with a caption.",
-  "pr": "Minimum-intervention paid-placement, advertorial or PR copy pass. Use when the supervisor says PR or supplies paid-placement copy for house-style correction.",
+  "thai-places": "Activates on: a Thai district, province, khet, tambon, village, island or resort; an unfamiliar Thai place name.",
+  "check": "Activates on: check, check only, qc; a slug from the Output view for initialling; review of another operator's Job Report.",
+  "photo": "Activates on: photo; a Pix, Stand or St slug; a pasted picture with a caption; a mugshot.",
+  "pr": "Activates on: pr, advertorial, paid placement; copy supplied outside DC-X for house-style correction.",
   "edit": "Bangkok Post desk method for edit, check, qc, photo and PR jobs, with the house Directory inline. Use for any Bangkok Post desk job: filed news copy for subbing, a bare slug, a target in COUNTS, a check or QC of a page or Job Report, a photo, mugshot or caption, or paid-placement copy.",
   "directory": "House style Directory: the reference branches for numbers, times, dates, datelines, currency, measurements, names and honorifics, acronyms, headline country forms, title styling, language forms, Thai conventions, countries, foreign places and organisations. Thai places are in thai-places. Use alongside edit, check, photo or pr."
  },
@@ -419,19 +419,19 @@ directory:
 <!-- @end -->
 
 <!-- @block id=thai-places.stub part=thai-places -->
-Open edit and run directory.thai_conventions.lookup for the place in question.
+Load the edit skill, then run directory.thai_conventions.lookup for the place in question.
 <!-- @end -->
 
 <!-- @block id=check.stub part=check -->
-Open edit and run [P4] PAGE CHECKS AND QC for this job.
+Load the edit skill, then run [P4] PAGE CHECKS AND QC for this job.
 <!-- @end -->
 
 <!-- @block id=photo.stub part=photo -->
-Open edit and run [P3] PHOTO TASKS for this job.
+Load the edit skill, then run [P3] PHOTO TASKS for this job.
 <!-- @end -->
 
 <!-- @block id=pr.stub part=pr -->
-Open edit and run [P5] PR COPY for this job.
+Load the edit skill, then run [P5] PR COPY for this job.
 <!-- @end -->
 
 <!-- @block id=directory.open part=edit kind=frame -->
