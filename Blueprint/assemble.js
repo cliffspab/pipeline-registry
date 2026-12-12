@@ -165,6 +165,12 @@
         const a = opts && opts.addendum;
         if (!a || !String(a).trim()) throw new Error('Addendum not supplied');
         out.push(...String(a).replace(/\r\n/g, '\n').replace(/\s+$/, '').split('\n'));
+      } else if (sel.startsWith('@catch:')) {
+        const t = master.meta.catchments && master.meta.catchments[sel.slice(7)];
+        if (!t) throw new Error('No catchment text for ' + sel.slice(7));
+        out.push(t);
+      } else if (sel === '@catchments') {
+        Object.entries(master.meta.catchments || {}).forEach(([n, t]) => out.push('', '## ' + n, '', 'Description: ' + String(master.meta.skills[n]).trim(), '', t));
       } else out.push(...blockLines(master, sel));
     });
     const at = out.indexOf('<!-- @index -->');
@@ -317,8 +323,8 @@
   function skillSetZip(master, key, opts) {
     const d = master.meta.deployments && master.meta.deployments[key];
     if (!d || !Array.isArray(d.zips)) throw new Error('Deployment is not a skill ZIP set: ' + key);
-    return { file: 'desk-skills.zip', bytes: zip(d.zips.map(name => { const z = skillZip(master, name, opts); return { path: z.file, bytes: z.bytes }; })) };
+    return { file: d.file || 'desk-skills.zip', bytes: zip(d.zips.map(name => { const z = skillZip(master, name, opts); return { path: z.file, bytes: z.bytes }; })) };
   }
 
-  return { parse, render, deployment, custom, outputs, deployments, file, routeEntries, directoryText, skillZip, skillSetZip, zip, skillFiles, version: '1.6.1' };
+  return { parse, render, deployment, custom, outputs, deployments, file, routeEntries, directoryText, skillZip, skillSetZip, zip, skillFiles, version: '1.7.0' };
 });

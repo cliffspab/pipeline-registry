@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desk Editor</title>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Subs desk: the desk skills (thai-places, directory, check, pr, photo, edit), the single-file Blueprint, Desk Addendum and DC-X tools.">
 <style>
 :root {
@@ -62,7 +63,8 @@ button:disabled { opacity: .45; cursor: default; }
     <h2>Downloads</h2>
     <div class="sub" id="edition">Checking the current master…</div>
     <div class="tool-list" style="margin-top:8px">
-      <div class="tool-row"><button class="primary" id="skills">Skills</button><span class="tool-desc">desk-skills.zip: one ZIP per skill (thai-places, directory, check, pr, photo, edit); upload each on its own</span></div>
+      <div class="tool-row"><button class="primary" id="skills">Skills</button><span class="tool-desc">desk-skills.zip: edit (with every module attached) plus the catchment skills thai-places, directory, check, pr and photo; upload each ZIP on its own</span></div>
+      <div class="tool-row"><button class="primary" id="modules">Full modules</button><span class="tool-desc">desk-modules.zip: thai-places, directory, check, pr and photo as standalone full skills, for tools that run them without edit's attachments</span></div>
       <div class="tool-row"><button class="primary" id="single">Single file</button><span class="tool-desc">blueprint.md + addendum, for tools without skills</span></div>
     </div>
     <h3>One skill</h3>
@@ -83,6 +85,7 @@ button:disabled { opacity: .45; cursor: default; }
     <li><a href="live/pr.md">pr.md</a><span>PR copy</span></li>
     <li><a href="live/photo.md">photo.md</a><span>Photo tasks</span></li>
     <li><a href="live/edit.md">edit.md</a><span>Edit method; the five files above attach to it</span></li>
+    <li><a href="live/catchments.md">catchments.md</a><span>Catchment skills: each description and its hand-over to edit</span></li>
     <li><a href="live/DIRECTORY.txt">DIRECTORY.txt</a><span>Plain-text Directory</span></li>
     <li><a href="live/EDITION.txt">EDITION.txt</a><span>Current edition identity</span></li>
   </ul>
@@ -141,12 +144,19 @@ async function fetchText(url) {
 }
 
 // The master: fetched fresh; a failed fetch falls back to the last good copy in this browser, and says so.
+// Every download fetches the master again, so a commit during an open shift is picked up at the next click.
+// A fetched copy is kept only if it looks like the master and renders every output.
 let master = null;
+function checkMaster(text) {
+  if (text.length < 20000 || !text.includes('NOT FOR EDITORIAL USE') || !text.includes('<!-- @meta')) throw new Error('fetched text did not look like the master');
+  const m = BKPAssemble.parse(text);
+  BKPAssemble.outputs(m).forEach(n => { if (n !== 'addendum') BKPAssemble.render(m, n); });
+  return m;
+}
 async function getMaster() {
-  if (master) return master;
   try {
     const text = await fetchText(MASTER_URL);
-    master = BKPAssemble.parse(text);
+    master = checkMaster(text);
     store('master', text);
   } catch (e) {
     const old = stored().master;
@@ -184,6 +194,11 @@ $('#skills').onclick = () => act(async () => {
   download(set.file, set.bytes, 'application/zip');
   toast('Saved ' + set.file + ': unpack it and upload each skill ZIP on its own.', 8000);
 });
+$('#modules').onclick = () => act(async () => {
+  const set = BKPAssemble.skillSetZip(await getMaster(), 'modules');
+  download(set.file, set.bytes, 'application/zip');
+  toast('Saved ' + set.file + ': unpack it and upload each skill ZIP on its own.', 8000);
+});
 $('#single').onclick = () => act(async () => {
   const m = await getMaster(), addendum = await getAddendum();
   const files = BKPAssemble.deployment(m, 'portable', { addendum });
@@ -200,7 +215,7 @@ $('#tracker').onclick = () => act(async () => {
 // One button per skill in the deployment, in running order.
 getMaster().then(m => {
   m.meta.deployments.skills.zips.forEach(name => {
-    const b = document.createElement('button'); b.className = 'small'; b.textContent = name;
+    const b = document.createElement('button'); b.className = 'small'; b.textContent = m.meta.outputs[name].skill;
     b.onclick = () => act(async () => { const z = BKPAssemble.skillZip(await getMaster(), name); download(z.file, z.bytes, 'application/zip'); });
     $('#one').append(b);
   });

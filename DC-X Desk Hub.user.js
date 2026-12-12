@@ -1,15 +1,14 @@
 // ==UserScript==
 // @name         DC-X Desk Hub: Grab + Tools 0-5 + Shift Pack
 // @namespace    bkp-desk
-// @version      3.0.2
+// @version      3.0.3
 // @updateURL    https://cliffspab.github.io/pipeline-registry/DC-X%20Desk%20Hub.user.js
 // @downloadURL  https://cliffspab.github.io/pipeline-registry/DC-X%20Desk%20Hub.user.js
 // @description  Contextual DC-X tools only: story grab, DCX 0-6 pulls, Grok handoff. Outputs live on the Desk Editor page, which also shows every grab and pull and can start pulls in an open DC-X tab.
 // @match        https://dcx.bangkokpost.co.th/*
 // @match        http://dcx.bangkokpost.co.th/*
 // @match        https://grok.com/*
-// @match        https://cliffspab.github.io/pipeline-registry/
-// @match        https://cliffspab.github.io/pipeline-registry/index.html
+// @match        https://cliffspab.github.io/pipeline-registry/*
 // @inject-into  page
 // @noframes
 // @grant        GM_setClipboard
@@ -87,7 +86,7 @@
   let fieldEls = {};
 
   if (location.hostname === 'grok.com') { grokSide(); return; }
-  if (location.hostname === 'cliffspab.github.io') { deskPage(); return; }
+  if (location.hostname === 'cliffspab.github.io') { if (/^\/pipeline-registry\/(index\.html)?$/.test(location.pathname)) deskPage(); return; }
 
   // ---------- small helpers ----------
   function safeName(s) { return s.replace(/[^A-Za-z0-9._-]+/g,'_'); }

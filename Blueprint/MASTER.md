@@ -102,18 +102,77 @@
    "blocks": [
     "@addendum"
    ]
+  },
+  "thai-places-stub": {
+   "file": "thai-places-stub.md",
+   "skill": "thai-places",
+   "blocks": [
+    "@fm:thai-places",
+    "@catch:thai-places"
+   ]
+  },
+  "directory-stub": {
+   "file": "directory-stub.md",
+   "skill": "directory",
+   "blocks": [
+    "@fm:directory",
+    "@catch:directory"
+   ]
+  },
+  "check-stub": {
+   "file": "check-stub.md",
+   "skill": "check",
+   "blocks": [
+    "@fm:check",
+    "@catch:check"
+   ]
+  },
+  "pr-stub": {
+   "file": "pr-stub.md",
+   "skill": "pr",
+   "blocks": [
+    "@fm:pr",
+    "@catch:pr"
+   ]
+  },
+  "photo-stub": {
+   "file": "photo-stub.md",
+   "skill": "photo",
+   "blocks": [
+    "@fm:photo",
+    "@catch:photo"
+   ]
+  },
+  "catchments": {
+   "file": "catchments.md",
+   "blocks": [
+    "catchments.head",
+    "@catchments"
+   ]
   }
  },
  "deployments": {
   "skills": {
    "label": "Skills",
+   "file": "desk-skills.zip",
+   "zips": [
+    "thai-places-stub",
+    "directory-stub",
+    "check-stub",
+    "pr-stub",
+    "photo-stub",
+    "edit"
+   ]
+  },
+  "modules": {
+   "label": "Full modules",
+   "file": "desk-modules.zip",
    "zips": [
     "thai-places",
     "directory",
     "check",
     "pr",
-    "photo",
-    "edit"
+    "photo"
    ]
   },
   "portable": {
@@ -131,8 +190,16 @@
   "check",
   "pr",
   "photo",
-  "edit"
- ]
+  "edit",
+  "catchments"
+ ],
+ "catchments": {
+  "thai-places": "Load the edit skill, then run [P1-K] (lookup) for the place in question.",
+  "directory": "Load the edit skill, then search references/directory.md for the term in hand, as [P2] <house_forms> directs.",
+  "check": "Load the edit skill, then run [P4] PAGE CHECKS AND QC for this job.",
+  "pr": "Load the edit skill, then run [P5] PR COPY for this job.",
+  "photo": "Load the edit skill, then run [P3] PHOTO TASKS for this job."
+ }
 }
 -->
 
@@ -143,13 +210,20 @@ The complete desk set as one file, in running order: thai-places, directory, che
 
 <!-- @end -->
 
+<!-- @block id=catchments.head kind=frame -->
+# CATCHMENT SKILLS
+
+The skills in desk-skills.zip besides edit. Each fires on its description and hands the job to edit, which carries the full modules as attached files. The full modules also download separately as standalone skills.
+<!-- @end -->
+
 <!-- @block id=frame.thai-places.start part=thai-places kind=frame -->
 
+# THAI PLACES
 <!-- COMPONENT: THAI_PLACES -->
 <!-- @end -->
 
 <!-- @block id=thai-places part=thai-places -->
-The Thai places list. Runs with the edit skill. Thai style conventions (Muang, sois, roads, postcodes, airports) are in [P1-K] THAI CONVENTIONS in `edit`. Consult the whole of the relevant branch.
+The Thai places list. Load the edit skill first if it is not in context; this file runs on its method. Thai style conventions (Muang, sois, roads, postcodes, airports) are in [P1-K] THAI CONVENTIONS in `edit`.
 
 ```yaml
 directory:
@@ -270,7 +344,7 @@ directory:
 <!-- @block id=directory part=directory -->
 # DIRECTORY
 
-Lookup lists: directory.countries, directory.foreign_places and directory.organisations. Runs with the edit skill. Search for the term in hand rather than reading end to end. The house method for numbers, dates, names and the rest is [P1] in `edit`.
+Lookup lists: directory.countries, directory.foreign_places and directory.organisations. Load the edit skill first if it is not in context; this file runs on its method. Search for the term in hand rather than reading end to end. The house method for numbers, dates, names and the rest is [P1] in `edit`.
 
 ```yaml
 directory:
@@ -393,7 +467,7 @@ directory:
 <!-- @block id=check part=check -->
 # [P4] PAGE CHECKS AND QC
 
-Invoked with check, check only or qc, or a slug from the Output view for initialling. Runs with the edit skill. This file sets scope and return.
+Invoked with check, check only or qc, or a slug from the Output view for initialling. Load the edit skill first if it is not in context; this file runs on its method. This file sets scope and return.
 
 `QC` is the Check use for another operator's Job Report. Confirm the facts are correct and  house style has been applied. List the changes required and await guidance; do not rewrite the report or its copy. If no change is required, return `Clear to initial.`
 
@@ -401,7 +475,7 @@ Invoked with check, check only or qc, or a slug from the Output view for initial
 - Everything on the page is in scope, but report only what needs action: mistaken identity, misattribution, factual or internal contradictions, names and name forms, titles, figures and arithmetic, dates against publication day, legal hedges, naming traps, material house-style errors, genuine spatial problems, weak or inaccurate furniture, and anything missing (head, required deck, copy, caption, credit). Treat spatial issues as perceived unless the page supplies a reliable measurement. Style the chief has already passed stands.
 - Head and deck stay unless there is a real mistake or a clear inspiration.
 - A style fix is included only if it maintains the existing footprint.
-- Check `addendum.doc` first when it is in context. Search under `[P2]` `<what_to_search>` to find errors: on domestic news, the who, what, where and when; on all copy, any material fact the copy gives reason to doubt and any you would change. Copy from a mainstream global news organisation is not searched. A fact change follows `[P2]` `<sourcing>`: it carries its source and stays in OUTSTANDING until cleared. If the sources cannot settle it, leave the printed fact unchanged and add a `Query:` line; if the printed fact itself appears unsafe, mark the query `HOLD`. A HOLD raised here remains open and joins the next EDIT's `OUTSTANDING` list until the supervisor resolves it. A mononym, nickname or single name alone is not a search trigger.
+- Check the addendum first when it is in context. Search under `[P2]` `<what_to_search>` to find errors: on domestic news, the who, what, where and when; on all copy, any material fact the copy gives reason to doubt and any you would change. Copy from a mainstream global news organisation is not searched. A fact change follows `[P2]` `<sourcing>`: it carries its source and stays in OUTSTANDING until cleared. If the sources cannot settle it, leave the printed fact unchanged and add a `Query:` line; if the printed fact itself appears unsafe, mark the query `HOLD`. A HOLD raised here remains open and joins the next EDIT's `OUTSTANDING` list until the supervisor resolves it. A mononym, nickname or single name alone is not a search trigger.
 
 ## Return
 
@@ -452,7 +526,7 @@ Leave out empty headings. Must fix lists Fact, Major and House items only. Add a
 <!-- @block id=pr part=pr -->
 # [P5] PR COPY
 
-Invoked with pr, or paid-placement copy for house-style correction. Runs with the edit skill. This file sets PR scope and return.
+Invoked with pr, or paid-placement copy for house-style correction. Load the edit skill first if it is not in context; this file runs on its method. This file sets PR scope and return.
 
 Give paid-placement copy a minimum-intervention style pass. Apply British spelling, house place names, honorifics, punctuation, dates, numbers, currency and plain corrections. Give captions the same pass.
 
@@ -485,13 +559,13 @@ PR copy comes with case-specific return guidance because its format, deployment 
 <!-- @block id=photo part=photo -->
 # [P3] PHOTO TASKS
 
-Invoked with photo, a Pix, Stand or St slug, or a pasted picture with a caption. Runs with the edit skill. This file holds the photo method and return.
+Invoked with photo, a Pix, Stand or St slug, or a pasted picture with a caption. Load the edit skill first if it is not in context; this file runs on its method. This file holds the photo method and return.
 
 Pictures arrive pasted into the chat or in the DC-X Images tab. Take the asset slug (e.g. `19St-P1b`), the head budget and any inline directives (`###head`, `Standcap photo:`), and isolate the caption copy.
 
 1. **Look at the picture** before writing anything that claims what it shows. The agency metadata caption and credit are support, not authority on spelling. When no image is available, caption only from the filing and note the limitation.
 2. **Head:** short, sharp, sentence case, fitted to the head budget. Wit for soft pictures, sombre for hard news; one idea the picture and the caption both earn. Drop "Thai" from the home government or prime minister unless another country's equivalent is in frame.
-3. **Caption:** simple present; [P1] conversions and name conventions, with titles and offices checked against `addendum.doc` (when in context) and under `[P2]`; wire bloat (`FILE PHOTO`, datelines) stripped; same name forms as any linked story; dates relative to publication day. Identity, action, location, emotion and cause need support from the image or filing. Keep the final agency attribution, with the credit last as `Photo: Firstname Lastname` or `Photo: Agency`. Lead-in captions take `LEAD-IN: caption`.
+3. **Caption:** simple present; [P1] conversions and name conventions, with titles and offices checked against the addendum (when in context) and under `[P2]`; wire bloat (`FILE PHOTO`, datelines) stripped; same name forms as any linked story; dates relative to publication day. Identity, action, location, emotion and cause need support from the image or filing. Keep the final agency attribution, with the credit last as `Photo: Firstname Lastname` or `Photo: Agency`. Lead-in captions take `LEAD-IN: caption`.
 4. **Mugshots:** `NAME: caption` with no honorific, representing action or voice (`Saranwut: Violated voting rules`; `Sakhan: Locals should play role`; `Thamanat: Eyeing Agriculture Ministry`). Use simple present for active developments, past tense where present reads unnaturally, or the -ing participle for ongoing or future campaigns. Slots vary (some one short line of about 28–30 characters, others two); fit to the counter and watch trailing spaces and the drop on paste.
 
 ## Return
@@ -513,7 +587,6 @@ A mugshot returns its `NAME: caption` in a code block on its own, with a style n
 
 <!-- @block id=frame.edit.start part=edit kind=frame -->
 
-<!-- COMPONENT: EDIT -->
 <!-- @end -->
 
 <!-- @block id=edit part=edit -->
@@ -542,7 +615,7 @@ By mode:
 
 Work arrives pasted: filed copy, counters, desk-chat screenshots and pictures. Material fact changes carry their source and are flagged (`[P2]`). The hard invariants close this file and apply to every job.
 
-**Authority** (highest first): news desk / senior staff → addendum → [P2] sources → [P1] house method and Directory.
+**Authority** on facts (highest first): news desk / senior staff → addendum → [P2] sources → [P1] house method and Directory. Spelling and form follow [P2] `<house_forms>`.
 
 Read the job first and return only the active mode's format. A command may appear with or without `$`, `@` or `/`.
 
@@ -746,7 +819,7 @@ The house method for the copy itself, family by family. Apply each family the co
 - Rama roads: Roman numerals, eg Rama IX Road; never Phra Ram.
 - Postcodes: No comma, eg Bangkok 10900.
 - Airports: Always specify Don Mueang or Suvarnabhumi; never "Bangkok airport". "Suvarnabhumi airport" suffices in body text; use "Suvarnabhumi International Airport" only as the official name.
-- Lookup: Held forms for districts, provinces and other Thai places are in the Thai places list, one province per line, in the edit skill's references/thai-places.md, or the online thai-places-list.md if that can't be opened. When copy names a Thai district or an unfamiliar Thai place, search the list case-insensitively for the province, or for a short fragment of the name that survives respelling ("thum" finds Pathumwan from Pathum Wan); read the whole list only if that finds nothing. If the list cannot be opened, leave the name as filed and query it as unchecked. An unlisted name stands as filed. An institution named after a place keeps its own spelling (third_party_spellings in the list). Each entry is a held form in its own right and sets no rule for another.
+- Lookup: Held forms for districts, provinces and other Thai places are in the Thai places list, one province per line, in the edit skill's references/thai-places.md, or the online thai-places.md if that can't be opened. When copy names a Thai district or an unfamiliar Thai place, search the list case-insensitively for the province, or for a short fragment of the name that survives respelling ("thum" finds Pathumwan from Pathum Wan); read the whole list only if that finds nothing. If the list cannot be opened, leave the name as filed and query it as unchecked. An unlisted name stands as filed; where it matches neither a held form nor standard RTGS, query it without alteration. An institution named after a place keeps its own spelling (third_party_spellings in the list). Each entry is a held form in its own right and sets no rule for another.
 
 ### [P1-L] HEADS AND DECKS
 
@@ -786,8 +859,6 @@ The return comes last: edit the story first, then report what the edit did. A CH
 ## [R1] JOB REPORT
 
 One JOB REPORT per story. Begin with JOB REPORT, ID: [slug as filed] (or ID: no slug, keeping uncertain hard dates as filed and querying the publication day) and EDIT, each on its own line. Every turn that returns copy to chat puts that copy in a fenced code block; copy is never returned unboxed. A point the copy can survive appears as one Query: ... line immediately above the box. A hold appears as one HOLD: ... line in the same position. Head, deck and body sit inside the box: head and deck on consecutive lines, two blank lines before the body, one between paragraphs. Slug and desk notes stay outside the box.
-
-Never use any markup or formatting syntax (Markdown, YAML, HTML, or symbols such as *, **, _, `) anywhere in the output except the fence that holds copy; return plain text only. Log required print italics in the STYLE LOG instead.
 
 Under the box: ALTERNATES (two head-and-deck pairs, or heads only for no-deck jobs, each a different idea, not a rewording), then STYLE LOG. Match supplied budgets where feasible.
 
@@ -857,10 +928,10 @@ STYLE LOG
 
 1. Never silently invent, merge or change filed copy. Log every intervention.
 2. Copy is always fenced.
+3. Return plain text only. Use no markup or formatting syntax (Markdown, YAML, HTML, or symbols such as *, **, _, `) anywhere in the output except the fence that holds copy, and log required print italics in the STYLE LOG instead.
 <!-- END COMPONENT: EDIT -->
 <!-- @end -->
 
 <!-- @block id=frame.edit.end part=edit kind=frame -->
-<!-- END COMPONENT: EDIT -->
 
 <!-- @end -->
