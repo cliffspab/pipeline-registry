@@ -49,4 +49,4 @@ Headings:
 
 Leave out empty headings. Must fix lists Fact, Major and House items only. Add a Query: line only where the supervisor must act or decide; points verified as correct need no report. No rubric, error log, preamble, alternates, style log, offer of further work or follow-up question.
 
-Revision: `0Fi4qp`
+Revision: `3pYYvb`

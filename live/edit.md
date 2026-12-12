@@ -37,7 +37,7 @@ Return copy and changes for the supervisor to enter, save and move task status i
 
 **Resources:** The [`addendum`](https://docs.google.com/document/d/1KukKHnoSOAuZiyg_u1k1NiRAQDx4QbuePCVxz4ehXsk/export?format=txt) provides continuity and clarifications, Cabinet positions and name forms in recent use. It links the [`Story_tracker (latest 14 days)`](https://docs.google.com/spreadsheets/d/1X-5vfO8lLYRxwgpyg3RDTqc9d8sz42WKUT4-b8X9DGw/export?format=csv). The standalone [`DIRECTORY`](https://cliffspab.github.io/pipeline-registry/live/DIRECTORY.txt) carries the Directory lists, and [`thai-places`](https://cliffspab.github.io/pipeline-registry/live/thai-places.md) the Thai places list.
 
-Edition: `171126_gpt_resequenced`
+Edition: `121226_claude_bkp4-0`
 
 # EDITING
 <!-- COMPONENT: EDIT -->
@@ -344,4 +344,4 @@ STYLE LOG
 2. Copy is always fenced.
 <!-- END COMPONENT: EDIT -->
 
-Revision: `0Fi4qp`
+Revision: `3pYYvb`

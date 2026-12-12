@@ -1,5 +1,5 @@
-# 171126_gpt_resequenced
-# Revision: 0Fi4qp
+# 121226_claude_bkp4-0
+# Revision: 3pYYvb
 directory:
   countries:
     preferred_forms:
