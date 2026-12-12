@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DC-X Desk Hub: Grab + Tools 0-5 + Shift Pack
 // @namespace    bkp-desk
-// @version      3.0.3
+// @version      3.0.4
 // @updateURL    https://cliffspab.github.io/pipeline-registry/DC-X%20Desk%20Hub.user.js
 // @downloadURL  https://cliffspab.github.io/pipeline-registry/DC-X%20Desk%20Hub.user.js
 // @description  Contextual DC-X tools only: story grab, DCX 0-6 pulls, Grok handoff. Outputs live on the Desk Editor page, which also shows every grab and pull and can start pulls in an open DC-X tab.
@@ -12,6 +12,10 @@
 // @inject-into  page
 // @noframes
 // @grant        GM_setClipboard
+// @grant        GM_xmlhttpRequest
+// @connect      docs.google.com
+// @connect      googleusercontent.com
+// @connect      *.googleusercontent.com
 // @grant        GM_registerMenuCommand
 // @grant        GM_setValue
 // @grant        GM_getValue
@@ -50,7 +54,8 @@
 (function () {
   'use strict';
 
-  const VERSION = '3.0.2';
+  const VERSION = '3.0.4';
+  const ADDENDUM_URL = 'https://docs.google.com/document/d/1KukKHnoSOAuZiyg_u1k1NiRAQDx4QbuePCVxz4ehXsk/export?format=txt';
   const DESK_PAGE = 'https://cliffspab.github.io/pipeline-registry/';
   const GROK_URL = 'https://grok.com/project/be3fb1fa-1ecc-4f20-b883-80ed54504adf';
   const AUTO_SUBMIT = true;
@@ -111,6 +116,31 @@
     const list = getJSON(K_RESULTS, []);
     list.unshift({ tool, title, text, at: Date.now(), when: stamp(), chars: text.length });
     setJSON(K_RESULTS, list.slice(0, KEEP_RESULTS));
+  }
+
+  // ---------- Shift start: fresh addendum, clipboard only ----------
+  async function shiftStart(report=notify) {
+    report('Fetching fresh desk addendum...');
+    try {
+      if(typeof GM_xmlhttpRequest !== 'function') throw new Error('Cross-origin request permission unavailable');
+      const raw = await new Promise((resolve,reject)=>{
+        GM_xmlhttpRequest({
+          method:'GET',url:ADDENDUM_URL+'&_='+Date.now(),anonymous:true,timeout:15000,
+          headers:{'Cache-Control':'no-cache'},
+          onload:r=>{
+            if(r.status!==200) return reject(new Error('HTTP '+r.status));
+            resolve(String(r.responseText||''));
+          },
+          onerror:()=>reject(new Error('Network request failed')),
+          ontimeout:()=>reject(new Error('Request timed out')),
+          onabort:()=>reject(new Error('Request aborted'))
+        });
+      });
+      const body=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim();
+      if(/^\s*</.test(body)||!body.includes('DESK ADDENDUM')||!body.includes('Cabinet positions')||!body.includes('Story tracker')) throw new Error('Unexpected or incomplete addendum response');
+      const text='SHIFT START\nRetrieved (Bangkok): '+stamp()+'\nPublication date: use the story slug or supplied edition date.\n\n'+body;
+      copy(text,ok=>report(ok?'Shift addendum copied ('+text.length+' characters). Paste into your AI chat.':'Clipboard failed; no success assumed.'));
+    } catch(e) { report('Shift start failed: '+e.message+'. No cached copy used.'); }
   }
 
   // ---------- Grok handoff ----------
@@ -322,6 +352,7 @@
     closePanel();const p=document.createElement('div');p.id=PANEL_ID;p.style.cssText='position:fixed;left:12px;bottom:48px;z-index:2147483647;width:330px;max-height:86vh;overflow:auto;background:#fff;color:#222;border:1px solid #64748b;border-radius:8px;box-shadow:0 5px 20px rgba(0,0,0,.28);padding:10px;font:13px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif';
     const title=document.createElement('div');title.innerHTML='<b>DC-X Desk Hub v'+VERSION+'</b><button style="float:right" id="dcxhub-close">×</button>';p.appendChild(title);
     const grabBtn=button('Grab open story',()=>{closePanel();grab();},'#0b5a7a');grabBtn.style.cssText+=';width:100%;padding:8px;font-weight:700;margin:8px 0';p.appendChild(grabBtn);
+    const shiftBtn=button('Shift start — copy addendum',()=>{closePanel();shiftStart();},'#0b5a7a');shiftBtn.style.cssText+=';width:100%;padding:8px;font-weight:700;margin:0 0 8px';p.appendChild(shiftBtn);
     const det=document.createElement('details');const sm=document.createElement('summary');sm.textContent='DCX tools 0-6';sm.style.cssText='cursor:pointer;font-weight:600;font-size:12px;user-select:none';det.appendChild(sm);
     const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px';
     for(let i=0;i<=5;i++)grid.appendChild(button('DCX '+i+' '+TOOL_NAMES[i],()=>{closePanel();runLocal(i);},i===4?'#b45309':i===5?'#7c3aed':'#2563eb'));
@@ -340,6 +371,7 @@
   W.bkpDesk={version:VERSION,run:(tool,args)=>run(tool,args||{}),grab:()=>{const p=storyPackage();return p?p.text:null;}};
   if(typeof GM_registerMenuCommand==='function'){
     GM_registerMenuCommand('Grab open story (Alt+B)',grab);
+    GM_registerMenuCommand('Shift start — copy addendum',()=>shiftStart());
     for(let i=0;i<=5;i++)GM_registerMenuCommand('DCX '+i+' '+TOOL_NAMES[i],()=>runLocal(i));
     GM_registerMenuCommand('DCX 6 Lotto: since last pull',()=>runLocal(6,{mode:'since'}));
     GM_registerMenuCommand('Desk Editor',()=>GM_openInTab(DESK_PAGE,{active:true}));
@@ -364,6 +396,7 @@
         '<div class="bar" style="margin-top:8px;align-items:center">'+
           '<label class="choice">Day <input id="dl-day" size="3" style="width:3.5em"></label>'+
           '<label class="choice">DCX 0 <input id="dl-q" placeholder="slug or doc ID" style="width:11em"></label></div>'+
+        '<div class="bar" id="dl-shift" style="margin-top:8px"></div>'+
         '<h3>DCX 6 Lotto</h3><div class="bar" id="dl-lotto"></div>'+
         '<h3>DCX 0-5</h3><div class="bar" id="dl-tools"></div>'+
         '<div class="sub" id="dl-prog" style="margin-top:8px"></div>'+
@@ -373,6 +406,7 @@
       const $=id=>document.getElementById(id);
       $('dl-day').value=tomorrow();
       const btn=(host,label,fn,primary)=>{const b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.onclick=fn;$(host).appendChild(b);return b;};
+      btn('dl-shift','Shift start — copy addendum',()=>shiftStart(prog),true);
       btn('dl-lotto','Since last pull',()=>ask(6,{mode:'since'}),true);
       btn('dl-lotto','Full pull',()=>ask(6,{mode:'full'}));
       btn('dl-lotto','List',()=>ask(6,{mode:'list'}));
