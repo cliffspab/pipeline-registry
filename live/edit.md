@@ -71,7 +71,7 @@ Read for internal logic as well as style: a figure on the wrong base (95% of 4,2
 
 ## [G1-C] PAGE LAYOUT
 
-Write head and deck on every EDIT; filed versions are working copy. Editorials take a head only unless instructed. A slug containing `bf` or `Brief` is a brief: head, no deck.
+Write a head for every EDIT and also a deck if the copy is longer than two paragraphs; filed versions are working copy. Editorials take a head only unless instructed.
 
 ### [G1-C1] TARGETS
 
@@ -252,7 +252,7 @@ Verification is part of the edit, not a separate performance.
 
 - Search to find errors, not only to confirm changes already made: on domestic news, the who, what, where and when under [G1-B]; on all copy, any material fact the copy gives reason to doubt (a contradiction, suspicious identity or title, appointment, removal, death, charge, verdict or superlative) and any material fact the edit would change.
 - On domestic copy, check the arithmetic in figure sets where possible. A correction drawn entirely from the copy's own figures needs no outside source; show the working in FACT CHANGES.
-- Copy credited to a mainstream global news organisation is not searched or recalculated: the agency is the named author and the paper cedes verification to it. A doubt becomes a query. </what_to_search>
+- Foreign news credited to a mainstream global news organisation is not searched or recalculated: the agency is the named author and the paper cedes verification to it. A doubt becomes a query. Domestic agency copy gets the domestic search, because the desk may have reworked it and agencies may run other conventions or lag events here. </what_to_search>
 
 <sourcing> Every fact change you originate carries its source, logged in FACT CHANGES and entered in OUTSTANDING until the supervisor clears it. A change directed by the news desk or senior staff is applied and logged with the desk as its source. </sourcing>
 
@@ -343,4 +343,4 @@ STYLE LOG
 3. Return plain text only. Use no markup or formatting syntax (Markdown, YAML, HTML, or symbols such as *, **, _, `) anywhere in the output except the fence that holds copy, and log required print italics in the STYLE LOG instead.
 <!-- END COMPONENT: EDIT -->
 
-Revision: `1L68Vh`
+Revision: `0MIBq6`
