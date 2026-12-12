@@ -24,4 +24,4 @@ Then two alternate heads as plain text, one per line, nothing else on the line; 
 
 A mugshot returns its `NAME: caption` in a code block on its own, with a style note only when an intervention, limitation or query needs recording.
 
-Revision: `1DJKfk`
+Revision: `1L68Vh`

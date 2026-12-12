@@ -10,7 +10,7 @@ Load the edit skill, then run [P1-K] (lookup) for the place in question.
 
 ## directory
 
-Description: Activates on: a country, its capital, demonym or language; a foreign place name; an organisation, party, militant group, agency, airline or brand name.
+Description: Activates on: a country, its capital, demonym or language; a foreign place name; a militant group or international organisation.
 
 Load the edit skill, then search references/directory.md for the term in hand, as [P2] <house_forms> directs.
 
@@ -32,4 +32,4 @@ Description: Activates on: photo; a Pix, Stand or St slug; a pasted picture with
 
 Load the edit skill, then run [P3] PHOTO TASKS for this job.
 
-Revision: `1DJKfk`
+Revision: `1L68Vh`
