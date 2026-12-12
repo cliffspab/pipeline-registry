@@ -2,7 +2,7 @@
 
 <!-- @meta
 {
- "edition": "171126_gpt_resequenced",
+ "edition": "121226_claude_bkp4-0",
  "skills": {
   "thai-places": "Activates on: a Thai district, province, khet, tambon, village, island or resort; an unfamiliar Thai place name.",
   "directory": "Activates on: a country, its capital, demonym or language; a foreign place name; an organisation, party, militant group, agency, airline or brand name.",
