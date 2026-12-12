@@ -32,4 +32,4 @@ Description: Activates on: photo; a Pix, Stand or St slug; a pasted picture with
 
 Load the edit skill, then run [P3] PHOTO TASKS for this job.
 
-Revision: `0MIBq6`
+Revision: `11yDl0`

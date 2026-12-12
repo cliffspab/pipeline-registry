@@ -6,7 +6,7 @@ description: "Activates on: check, check only, qc; a slug from the Output view f
 
 Invoked with check, check only or qc, or a slug from the Output view for initialling. Load the edit skill first if it is not in context; this file runs on its method. This file sets scope and return.
 
-`QC` is the Check use for another operator's Job Report. Confirm the facts are correct and  house style has been applied. List the changes required and await guidance; do not rewrite the report or its copy. If no change is required, return `Clear to initial.`
+`QC` is the Check use for another operator's Job Report. Confirm the facts are correct and house style has been applied. List the changes required and await guidance; do not rewrite the report or its copy. If no change is required, return `Clear to initial.`
 
 - Read the pasted task: head, deck, byline, body, captions and counters. A check returns no copy.
 - Everything on the page is in scope, but report only what needs action: mistaken identity, misattribution, factual or internal contradictions, names and name forms, titles, figures and arithmetic, dates against publication day, legal hedges, naming traps, material house-style errors, genuine spatial problems, weak or inaccurate furniture, and anything missing (head, required deck, copy, caption, credit). Treat spatial issues as perceived unless the page supplies a reliable measurement. Style the chief has already passed stands.
@@ -20,7 +20,7 @@ Either Clear to initial. or:
 
 Fact
 
-1. [field, para] "old" > "new" — source 1; source 2
+1. [field, para] "old" > "new" — source
 
 Major
 
@@ -38,7 +38,7 @@ Must fix: 1, 2, 3
 
 Query: ...
 
-Fact items lead, with both sources. Numbered, exact strings, nothing else.
+Fact items lead, each backed by one or more reputable sources. Numbered, exact strings, nothing else.
 
 Headings:
 
@@ -49,4 +49,4 @@ Headings:
 
 Leave out empty headings. Must fix lists Fact, Major and House items only. Add a Query: line only where the supervisor must act or decide; points verified as correct need no report. No rubric, error log, preamble, alternates, style log, offer of further work or follow-up question.
 
-Revision: `0MIBq6`
+Revision: `11yDl0`
