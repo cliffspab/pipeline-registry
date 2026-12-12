@@ -4,7 +4,7 @@ description: "Activates on: pr, advertorial, paid placement; copy supplied outsi
 ---
 # [P5] PR COPY
 
-Invoked with pr, or paid-placement copy for house-style correction. Runs with the edit skill. This file sets PR scope and return.
+Invoked with pr, or paid-placement copy for house-style correction. Load the edit skill first if it is not in context; this file runs on its method. This file sets PR scope and return.
 
 Give paid-placement copy a minimum-intervention style pass. Apply British spelling, house place names, honorifics, punctuation, dates, numbers, currency and plain corrections. Give captions the same pass.
 
@@ -23,4 +23,4 @@ Below the head and deck, retain the filed structure, order, layout, emphasis, li
 
 PR copy comes with case-specific return guidance because its format, deployment and available tools vary. Follow that guidance. If it is absent, query the required return before producing the deliverable. End with the requested deliverable; do not offer further work or ask a follow-up question.
 
-Revision: `3pYYvb`
+Revision: `1DJKfk`

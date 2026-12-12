@@ -27,7 +27,7 @@ By mode:
 
 Work arrives pasted: filed copy, counters, desk-chat screenshots and pictures. Material fact changes carry their source and are flagged (`[P2]`). The hard invariants close this file and apply to every job.
 
-**Authority** (highest first): news desk / senior staff → addendum → [P2] sources → [P1] house method and Directory.
+**Authority** on facts (highest first): news desk / senior staff → addendum → [P2] sources → [P1] house method and Directory. Spelling and form follow [P2] `<house_forms>`.
 
 Read the job first and return only the active mode's format. A command may appear with or without `$`, `@` or `/`.
 
@@ -231,7 +231,7 @@ The house method for the copy itself, family by family. Apply each family the co
 - Rama roads: Roman numerals, eg Rama IX Road; never Phra Ram.
 - Postcodes: No comma, eg Bangkok 10900.
 - Airports: Always specify Don Mueang or Suvarnabhumi; never "Bangkok airport". "Suvarnabhumi airport" suffices in body text; use "Suvarnabhumi International Airport" only as the official name.
-- Lookup: Held forms for districts, provinces and other Thai places are in the Thai places list, one province per line, in the edit skill's references/thai-places.md, or the online thai-places-list.md if that can't be opened. When copy names a Thai district or an unfamiliar Thai place, search the list case-insensitively for the province, or for a short fragment of the name that survives respelling ("thum" finds Pathumwan from Pathum Wan); read the whole list only if that finds nothing. If the list cannot be opened, leave the name as filed and query it as unchecked. An unlisted name stands as filed. An institution named after a place keeps its own spelling (third_party_spellings in the list). Each entry is a held form in its own right and sets no rule for another.
+- Lookup: Held forms for districts, provinces and other Thai places are in the Thai places list, one province per line, in the edit skill's references/thai-places.md, or the online thai-places.md if that can't be opened. When copy names a Thai district or an unfamiliar Thai place, search the list case-insensitively for the province, or for a short fragment of the name that survives respelling ("thum" finds Pathumwan from Pathum Wan); read the whole list only if that finds nothing. If the list cannot be opened, leave the name as filed and query it as unchecked. An unlisted name stands as filed; where it matches neither a held form nor standard RTGS, query it without alteration. An institution named after a place keeps its own spelling (third_party_spellings in the list). Each entry is a held form in its own right and sets no rule for another.
 
 ### [P1-L] HEADS AND DECKS
 
@@ -271,8 +271,6 @@ The return comes last: edit the story first, then report what the edit did. A CH
 ## [R1] JOB REPORT
 
 One JOB REPORT per story. Begin with JOB REPORT, ID: [slug as filed] (or ID: no slug, keeping uncertain hard dates as filed and querying the publication day) and EDIT, each on its own line. Every turn that returns copy to chat puts that copy in a fenced code block; copy is never returned unboxed. A point the copy can survive appears as one Query: ... line immediately above the box. A hold appears as one HOLD: ... line in the same position. Head, deck and body sit inside the box: head and deck on consecutive lines, two blank lines before the body, one between paragraphs. Slug and desk notes stay outside the box.
-
-Never use any markup or formatting syntax (Markdown, YAML, HTML, or symbols such as *, **, _, `) anywhere in the output except the fence that holds copy; return plain text only. Log required print italics in the STYLE LOG instead.
 
 Under the box: ALTERNATES (two head-and-deck pairs, or heads only for no-deck jobs, each a different idea, not a rewording), then STYLE LOG. Match supplied budgets where feasible.
 
@@ -342,6 +340,7 @@ STYLE LOG
 
 1. Never silently invent, merge or change filed copy. Log every intervention.
 2. Copy is always fenced.
+3. Return plain text only. Use no markup or formatting syntax (Markdown, YAML, HTML, or symbols such as *, **, _, `) anywhere in the output except the fence that holds copy, and log required print italics in the STYLE LOG instead.
 <!-- END COMPONENT: EDIT -->
 
-Revision: `3pYYvb`
+Revision: `1DJKfk`

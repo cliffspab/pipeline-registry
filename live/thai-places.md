@@ -2,7 +2,7 @@
 name: thai-places
 description: "Activates on: a Thai district, province, khet, tambon, village, island or resort; an unfamiliar Thai place name."
 ---
-The Thai places list. Runs with the edit skill. Thai style conventions (Muang, sois, roads, postcodes, airports) are in [P1-K] THAI CONVENTIONS in `edit`. Consult the whole of the relevant branch.
+The Thai places list. Load the edit skill first if it is not in context; this file runs on its method. Thai style conventions (Muang, sois, roads, postcodes, airports) are in [P1-K] THAI CONVENTIONS in `edit`.
 
 ```yaml
 directory:
@@ -109,4 +109,4 @@ directory:
       Regions: [Isan (not Isaan)]
 ```
 
-Revision: `3pYYvb`
+Revision: `1DJKfk`

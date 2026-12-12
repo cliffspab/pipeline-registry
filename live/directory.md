@@ -4,7 +4,7 @@ description: "Activates on: a country, its capital, demonym or language; a forei
 ---
 # DIRECTORY
 
-Lookup lists: directory.countries, directory.foreign_places and directory.organisations. Runs with the edit skill. Search for the term in hand rather than reading end to end. The house method for numbers, dates, names and the rest is [P1] in `edit`.
+Lookup lists: directory.countries, directory.foreign_places and directory.organisations. Load the edit skill first if it is not in context; this file runs on its method. Search for the term in hand rather than reading end to end. The house method for numbers, dates, names and the rest is [P1] in `edit`.
 
 ```yaml
 directory:
@@ -113,4 +113,4 @@ directory:
     AirAsia: One word; Asia capped.
 ```
 
-Revision: `3pYYvb`
+Revision: `1DJKfk`
