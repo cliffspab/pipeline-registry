@@ -4,57 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desk Editor</title>
-<meta name="description" content="Subs desk: routed desk package (BOOT, EDIT, CHECK, PHOTO, PR), house-style Directory and Desk Addendum.">
+<meta name="description" content="Subs desk: the desk skills (thai-places, directory, check, pr, photo, edit), the single-file Blueprint, Desk Addendum and DC-X tools.">
 <style>
-:root { --bg: #f6f7f8; --fg: #1d2329; --muted: #5d6873; --line: #d6dce2; --link: #0f4c6b; color-scheme: light; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #14181c; --fg: #e3e8ec; --muted: #9aa6b1; --line: #313a42; --link: #6fb3d6; color-scheme: dark; }
+:root {
+  --bg: #f6f7f8; --panel: #ffffff; --fg: #1d2329; --muted: #5d6873; --line: #d6dce2; --link: #0f4c6b;
+  --accent: #0f4c6b; --accent-fg: #ffffff;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
 }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14181c; --panel: #1c2227; --fg: #e3e8ec; --muted: #9aa6b1; --line: #313a42; --link: #6fb3d6;
+    --accent: #6fb3d6; --accent-fg: #0b1a22; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 28px 16px 48px; }
+main { max-width: 720px; margin: 0 auto; padding: 28px 16px 48px; display: grid; gap: 4px; }
 h1 { font-size: 22px; margin: 0 0 4px; }
-h2 { font-size: 12px; margin: 28px 0 8px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-p { margin: 0; color: var(--muted); }
+h2 { font-size: 12px; margin: 24px 0 8px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+h3 { font-size: 12px; margin: 10px 0 6px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+p, .sub { margin: 0; color: var(--muted); }
+.sub { font-size: 12px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-top: 16px; }
+section h2:first-child { margin-top: 0; }
 ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 li { padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
 a { color: var(--link); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 a:hover { text-decoration: underline; }
-a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-code { font: 13px ui-monospace, Consolas, monospace; color: var(--muted); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 li span { color: var(--muted); font-size: 13px; }
+button { font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 5px 10px; border-radius: 5px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--fg); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+button.small { font-size: 12px; padding: 2px 8px; }
+button:disabled { opacity: .45; cursor: default; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-list { display: grid; gap: 6px; }
+.tool-row { display: grid; grid-template-columns: 140px 1fr; align-items: center; gap: 10px; }
+.tool-row > button { width: 100%; }
+.tool-desc { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.choice { display: flex; align-items: center; gap: 5px; min-height: 30px; padding: 4px 7px; border: 1px solid var(--line); border-radius: 5px; font-size: 13px; }
+.name { font-weight: 600; }
+.meta { font: 11px/1.4 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+#toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--fg); color: var(--bg);
+  padding: 8px 14px; border-radius: 6px; font-size: 13px; max-width: 90vw; white-space: pre-line; }
+@media (max-width: 560px) { .tool-row { grid-template-columns: 1fr; gap: 3px; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>Desk Editor</h1>
-  <p>Live desk outputs assembled from the single master on every deployment.</p>
+  <header>
+    <h1>Desk Editor</h1>
+    <p>The desk skills and the single-file Blueprint, assembled from the master at download.</p>
+  </header>
+
+  <section aria-label="Downloads">
+    <h2>Downloads</h2>
+    <div class="sub" id="edition">Checking the current master…</div>
+    <div class="tool-list" style="margin-top:8px">
+      <div class="tool-row"><button class="primary" id="skills">Skills</button><span class="tool-desc">desk-skills.zip: one ZIP per skill (thai-places, directory, check, pr, photo, edit); upload each on its own</span></div>
+      <div class="tool-row"><button class="primary" id="single">Single file</button><span class="tool-desc">blueprint.md + addendum, for tools without skills</span></div>
+    </div>
+    <h3>One skill</h3>
+    <div class="bar" id="one"></div>
+    <h3>Desk sources</h3>
+    <div class="bar">
+      <button class="small" id="addendum">Addendum</button>
+      <button class="small" id="tracker">Story tracker</button>
+    </div>
+  </section>
 
   <h2>Hosted desk outputs</h2>
   <ul>
-    <li><a href="live/blueprint.md">blueprint.md</a><span>Complete assembled desk authority</span></li>
-    <li><a href="live/edit.md">edit.md</a><span>Index and dispatch, Directory, check, photo and PR modules, EDIT method</span></li>
-    <li><a href="live/check.md">check.md</a><span>CHECK and QC mode</span></li>
-    <li><a href="live/photo.md">photo.md</a><span>PHOTO mode</span></li>
-    <li><a href="live/pr.md">pr.md</a><span>PR mode</span></li>
-    <li><a href="live/thai-places-list.md">thai-places-list.md</a><span>Thai places list (attached to edit)</span></li>
-    <li><a href="live/directory-lists.md">directory-lists.md</a><span>Directory lists: countries, foreign places, organisations (attached to edit)</span></li>
-    <li><a href="live/thai-places.md">thai-places.md</a><span>Thai places catchment: hands over to edit</span></li>
-    <li><a href="live/directory.md">directory.md</a><span>Directory skill</span></li>
-    <li><a href="live/DIRECTORY.txt">DIRECTORY.txt</a><span>Auto-generated standalone Directory</span></li>
+    <li><a href="live/blueprint.md">blueprint.md</a><span>The whole set in running order, one file</span></li>
+    <li><a href="live/thai-places.md">thai-places.md</a><span>Thai places list</span></li>
+    <li><a href="live/directory.md">directory.md</a><span>Directory: countries, foreign places, organisations</span></li>
+    <li><a href="live/check.md">check.md</a><span>CHECK and QC</span></li>
+    <li><a href="live/pr.md">pr.md</a><span>PR copy</span></li>
+    <li><a href="live/photo.md">photo.md</a><span>Photo tasks</span></li>
+    <li><a href="live/edit.md">edit.md</a><span>Edit method; the five files above attach to it</span></li>
+    <li><a href="live/DIRECTORY.txt">DIRECTORY.txt</a><span>Plain-text Directory</span></li>
     <li><a href="live/EDITION.txt">EDITION.txt</a><span>Current edition identity</span></li>
   </ul>
 
   <h2>Live desk sources</h2>
   <ul>
     <li><a href="https://docs.google.com/document/d/e/2PACX-1vRlS6VxrVmMwXAUuNhcCdD3WBCFsCWMQr4cUOYsTSIebwEhSri0B84Ew94hyFdvyQqymtaloCYfebPJ/pub">Desk Addendum</a><span>Current rulings, cabinet roster and continuity</span></li>
-    <li><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vTY4md4NUkzdNHRVYZJQQTwJbaEygbC_JhxWvjqGjioAv4rB0yxpLmG85I0hzsWY4pfZqAHpy6J0PFj/pub?gid=1313569477&amp;single=true&amp;output=csv">Story Tracker</a><span>Contingency: stories, names and forms as published, latest 14 days (CSV)</span></li>
+    <li><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vTY4md4NUkzdNHRVYZJQQTwJbaEygbC_JhxWvjqGjioAv4rB0yxpLmG85I0hzsWY4pfZqAHpy6J0PFj/pub?gid=1313569477&amp;single=true&amp;output=csv">Story Tracker</a><span>Stories, names and forms as published, latest 14 days (CSV)</span></li>
+    <li><a href="https://go.fuzzylogic.page/usage">Tracker usage</a><span>How the tracker is used</span></li>
     <li><a href="shortlinks.html">Shortlinks</a><span>Every go.fuzzylogic.page link, updated hourly</span></li>
   </ul>
 
   <h2>Desk tools</h2>
   <ul>
-    <li><a href="desk/">Desk Hub</a><span>Outputs, resources and links, assembled at download</span></li>
-    <li><a href="DC-X%20Desk%20Hub.user.js">DC-X Desk Hub userscript</a><span>Grab, DCX tools 0–5 and outputs inside DC-X</span></li>
+    <li><a href="DC-X%20Desk%20Hub.user.js">DC-X Desk Hub userscript</a><span>Grab and DCX 0–6 inside DC-X; with it installed, this page shows DC-X results and can start pulls</span></li>
   </ul>
 
   <h2>Repository</h2>
@@ -63,5 +106,105 @@ li span { color: var(--muted); font-size: 13px; }
     <li><a href="https://github.com/cliffspab/pipeline-registry">Source on GitHub</a><span>cliffspab/pipeline-registry</span></li>
   </ul>
 </main>
+<div id="toast" hidden></div>
+
+<script src="Blueprint/assemble.js"></script>
+<script>
+'use strict';
+// Downloads are assembled in the browser from the current master, so they are never older than it.
+const MASTER_URL = 'https://raw.githubusercontent.com/cliffspab/pipeline-registry/refs/heads/main/Blueprint/MASTER.md';
+const ADDENDUM_PUB = 'https://docs.google.com/document/d/e/2PACX-1vRlS6VxrVmMwXAUuNhcCdD3WBCFsCWMQr4cUOYsTSIebwEhSri0B84Ew94hyFdvyQqymtaloCYfebPJ/pub';
+const TRACKER_PUB = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTY4md4NUkzdNHRVYZJQQTwJbaEygbC_JhxWvjqGjioAv4rB0yxpLmG85I0hzsWY4pfZqAHpy6J0PFj/pub?gid=1313569477&single=true&output=csv';
+const STORE_KEY = 'bkpDeskEditor';
+
+const $ = s => document.querySelector(s);
+let toastTimer;
+function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms || 5000); }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function stamp() {
+  const p = {};
+  new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+  return p.year + '-' + p.month + '-' + p.day + '_' + p.hour + p.minute;
+}
+function download(name, data, type) {
+  const url = URL.createObjectURL(new Blob([data], { type: type || 'text/plain;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+}
+function stored() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (_) { return {}; } }
+function store(k, v) { try { const s = stored(); s[k] = v; localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (_) {} }
+async function fetchText(url) {
+  const r = await fetch(url, { cache: 'no-store', credentials: 'omit' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.text();
+}
+
+// The master: fetched fresh; a failed fetch falls back to the last good copy in this browser, and says so.
+let master = null;
+async function getMaster() {
+  if (master) return master;
+  try {
+    const text = await fetchText(MASTER_URL);
+    master = BKPAssemble.parse(text);
+    store('master', text);
+  } catch (e) {
+    const old = stored().master;
+    if (!old) throw new Error('Master unavailable (' + e.message + ')');
+    master = BKPAssemble.parse(old);
+    toast('Master fetch failed (' + e.message + '); using the last copy this browser saved.', 8000);
+  }
+  $('#edition').textContent = 'Current master: ' + master.edition + ' · revision ' + master.revision;
+  return master;
+}
+
+// Google's published Doc page to plain text.
+function docHtmlToText(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const root = doc.querySelector('.doc-content') || doc.querySelector('#contents') || doc.body;
+  root.querySelectorAll('script,style').forEach(n => n.remove());
+  root.querySelectorAll('br').forEach(n => n.replaceWith('\n'));
+  root.querySelectorAll('p,h1,h2,h3,h4,h5,h6,li,tr,div,table,hr').forEach(n => n.append('\n'));
+  root.querySelectorAll('td,th').forEach(n => n.append('\t'));
+  return root.textContent.replace(/ /g, ' ').split('\n').map(l => l.replace(/[ \t]+$/g, '').replace(/^[ ]+/, '')).join('\n')
+    .replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}
+async function getAddendum() {
+  const text = docHtmlToText(await fetchText(ADDENDUM_PUB));
+  if (!text.includes('DESK ADDENDUM')) throw new Error('the published page did not look like the addendum');
+  return text;
+}
+
+async function act(fn) {
+  try { await fn(); } catch (e) { toast(e.message, 8000); }
+}
+
+$('#skills').onclick = () => act(async () => {
+  const set = BKPAssemble.skillSetZip(await getMaster(), 'skills');
+  download(set.file, set.bytes, 'application/zip');
+  toast('Saved ' + set.file + ': unpack it and upload each skill ZIP on its own.', 8000);
+});
+$('#single').onclick = () => act(async () => {
+  const m = await getMaster(), addendum = await getAddendum();
+  const files = BKPAssemble.deployment(m, 'portable', { addendum });
+  for (let i = 0; i < files.length; i++) { download(files[i].file, files[i].text); if (i < files.length - 1) await sleep(900); }
+  toast('Saved ' + files.map(f => f.file).join(', ') + '. If only one arrived, allow multiple downloads for this site.', 8000);
+});
+$('#addendum').onclick = () => act(async () => { download('Desk_Addendum_' + stamp() + '.txt', await getAddendum()); });
+$('#tracker').onclick = () => act(async () => {
+  const text = await fetchText(TRACKER_PUB);
+  if (!/^"?Status"?,"?Story"?,/.test(text.replace(/^﻿/, ''))) throw new Error('Story tracker: unexpected content');
+  download('Desk_Tracker_' + stamp() + '.csv', text, 'text/csv;charset=utf-8');
+});
+
+// One button per skill in the deployment, in running order.
+getMaster().then(m => {
+  m.meta.deployments.skills.zips.forEach(name => {
+    const b = document.createElement('button'); b.className = 'small'; b.textContent = name;
+    b.onclick = () => act(async () => { const z = BKPAssemble.skillZip(await getMaster(), name); download(z.file, z.bytes, 'application/zip'); });
+    $('#one').append(b);
+  });
+}).catch(e => { $('#edition').textContent = e.message; });
+</script>
 </body>
 </html>

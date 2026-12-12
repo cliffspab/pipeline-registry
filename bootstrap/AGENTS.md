@@ -25,7 +25,7 @@ include Word material in routine maintenance, recovery or release checks.
 
 ## Validation
 
-Exercise every declared output, deployment and custom part through
+Exercise every declared output and deployment through
 `assemble.js`; validate `directoryText()`, JavaScript syntax and `git diff
 --check`. Rebuild the portability ZIP only when process machinery or its
 recovery instructions change, never for a content-only edit to `MASTER.md`.

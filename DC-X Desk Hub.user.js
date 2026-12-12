@@ -1,14 +1,15 @@
 // ==UserScript==
 // @name         DC-X Desk Hub: Grab + Tools 0-5 + Shift Pack
 // @namespace    bkp-desk
-// @version      3.0.1
+// @version      3.0.2
 // @updateURL    https://cliffspab.github.io/pipeline-registry/DC-X%20Desk%20Hub.user.js
 // @downloadURL  https://cliffspab.github.io/pipeline-registry/DC-X%20Desk%20Hub.user.js
-// @description  Contextual DC-X tools only: story grab, DCX 0-6 pulls, Grok handoff. Outputs live on the desk page, which also shows every grab and pull and can start pulls in an open DC-X tab.
+// @description  Contextual DC-X tools only: story grab, DCX 0-6 pulls, Grok handoff. Outputs live on the Desk Editor page, which also shows every grab and pull and can start pulls in an open DC-X tab.
 // @match        https://dcx.bangkokpost.co.th/*
 // @match        http://dcx.bangkokpost.co.th/*
 // @match        https://grok.com/*
-// @match        https://cliffspab.github.io/pipeline-registry/desk/*
+// @match        https://cliffspab.github.io/pipeline-registry/
+// @match        https://cliffspab.github.io/pipeline-registry/index.html
 // @inject-into  page
 // @noframes
 // @grant        GM_setClipboard
@@ -21,6 +22,9 @@
 // ==/UserScript==
 
 /*
+  3.0.2: the desk page is now the Desk Editor page at the site root
+  (cliffspab.github.io/pipeline-registry/); desk/ redirects there.
+
   3.0.1: the News/Oped/Inter tick box is gone; no other desk uses lotto slugs.
 
   3.0.0 (30 Nov 2026): slimmed to what needs a DC-X page. The @name is kept so
@@ -47,8 +51,8 @@
 (function () {
   'use strict';
 
-  const VERSION = '3.0.1';
-  const DESK_PAGE = 'https://cliffspab.github.io/pipeline-registry/desk/';
+  const VERSION = '3.0.2';
+  const DESK_PAGE = 'https://cliffspab.github.io/pipeline-registry/';
   const GROK_URL = 'https://grok.com/project/be3fb1fa-1ecc-4f20-b883-80ed54504adf';
   const AUTO_SUBMIT = true;
   const SEND_ON_GRAB = false;
@@ -329,7 +333,7 @@
     det.appendChild(lg);
     const rs=document.createElement('button');rs.textContent='Reset lotto marks (new shift)';rs.style.cssText='margin-top:6px;width:100%;font-size:11px;cursor:pointer';rs.onclick=()=>{if(confirm('Forget every story seen by earlier lotto pulls?')){setJSON(K_MARKS,{});closePanel();}};det.appendChild(rs);
     p.appendChild(det);
-    const link=document.createElement('a');link.href=DESK_PAGE;link.target='_blank';link.rel='noopener';link.textContent='Desk page: outputs, links, results';link.style.cssText='display:block;margin-top:10px;font-size:12px;color:#0b5a7a';p.appendChild(link);
+    const link=document.createElement('a');link.href=DESK_PAGE;link.target='_blank';link.rel='noopener';link.textContent='Desk Editor: downloads, links, results';link.style.cssText='display:block;margin-top:10px;font-size:12px;color:#0b5a7a';p.appendChild(link);
     document.body.appendChild(p);document.getElementById('dcxhub-close').onclick=closePanel;
   }
   function addLauncher(){if(!document.body||document.getElementById(BUTTON_ID))return;const style=document.createElement('style');style.textContent='#dcx-grab-btn,#dcx-desk-tools-button,#dcx-lotto-button{display:none!important}';document.head.appendChild(style);const b=document.createElement('button');b.id=BUTTON_ID;b.type='button';b.textContent='DCX';b.title='Open DC-X Desk Hub (Alt+Shift+X)';b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483646;padding:5px 10px;font:12px sans-serif;background:#0f3d56;color:#fff;border:0;border-radius:5px;cursor:pointer;opacity:.9';b.onclick=()=>document.getElementById(PANEL_ID)?closePanel():openPanel();document.body.appendChild(b);}
@@ -339,7 +343,7 @@
     GM_registerMenuCommand('Grab open story (Alt+B)',grab);
     for(let i=0;i<=5;i++)GM_registerMenuCommand('DCX '+i+' '+TOOL_NAMES[i],()=>runLocal(i));
     GM_registerMenuCommand('DCX 6 Lotto: since last pull',()=>runLocal(6,{mode:'since'}));
-    GM_registerMenuCommand('Desk page',()=>GM_openInTab(DESK_PAGE,{active:true}));
+    GM_registerMenuCommand('Desk Editor',()=>GM_openInTab(DESK_PAGE,{active:true}));
   }
   document.addEventListener('keydown',e=>{if(e.altKey&&!e.shiftKey&&!e.ctrlKey&&e.code==='KeyB'){e.preventDefault();grab();}if(e.altKey&&e.shiftKey&&!e.ctrlKey&&e.code==='KeyX'){e.preventDefault();document.getElementById(PANEL_ID)?closePanel():openPanel();}},true);
   setInterval(()=>{if(!W.tinymce||!W.tinymce.editors)return;for(const ed of W.tinymce.editors){if(ed._deskHubHooked)continue;ed._deskHubHooked=true;ed.on('keydown',e=>{if(e.altKey&&!e.shiftKey&&!e.ctrlKey&&e.code==='KeyB'){e.preventDefault();grab();}});}},1500);

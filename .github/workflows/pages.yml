@@ -1,7 +1,7 @@
 name: Hosted builds from master
 
 # On every push to main, publishes the site to GitHub Pages: the repo as it
-# stands (desk page included, MASTER.md left out) plus live/<output>, the
+# stands (Desk Editor page included, MASTER.md left out) plus live/<output>, the
 # always-current builds assembled from Blueprint/MASTER.md by Blueprint/assemble.js.
 # The same builds are also committed to live/ in the repo whenever they change, so a
 # permanent copy exists outside Pages. live/ is output only: never edit it and never

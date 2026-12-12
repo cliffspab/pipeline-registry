@@ -20,7 +20,6 @@ PORTABILITY = (
 TOOLS = (
     "Blueprint/assemble.js",
     ".github/workflows/pages.yml",
-    "desk/index.html",
     "DC-X Desk Hub.user.js",
     "index.html",
     "bootstrap/AGENTS.md",

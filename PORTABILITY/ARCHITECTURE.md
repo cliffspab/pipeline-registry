@@ -3,8 +3,8 @@
 `Blueprint/MASTER.md` is the sole editable desk-content authority. It contains
 the edition, output/deployment metadata and tagged content blocks.
 
-`Blueprint/assemble.js` is the sole assembler. The desk page, userscript and
-GitHub Pages workflow consume it. Operational Markdown and the standalone
+`Blueprint/assemble.js` is the sole assembler. The Desk Editor page (index.html)
+and the GitHub Pages workflow consume it. Operational Markdown and the standalone
 Directory copies are built at the point of use rather than committed beside
 the master.
 

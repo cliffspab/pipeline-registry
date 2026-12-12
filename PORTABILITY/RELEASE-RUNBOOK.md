@@ -2,7 +2,7 @@
 
 1. Inspect `git status`, `git diff --check` and the local/origin commit
    identity.
-2. Validate all assembler outputs, deployments, custom parts and Directory
+2. Validate all assembler outputs, deployments and Directory
    copies in an isolated candidate.
 3. If process machinery or portability documents changed, rebuild the
    tools-only ZIP. Do not touch portability for a content-only commit.
