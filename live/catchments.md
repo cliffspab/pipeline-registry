@@ -6,7 +6,7 @@ The skills in desk-skills.zip besides edit. Each fires on its description and ha
 
 Description: Activates on: a Thai district, province, khet, tambon, village, island or resort; an unfamiliar Thai place name.
 
-Load the edit skill, then run [P1-K] (lookup) for the place in question.
+Load the edit skill, then search its references/thai-places.md case-insensitively for the province or a fragment of the name, reading the whole list only if that finds nothing, and apply [P1-K] for the place in question.
 
 ## directory
 
@@ -32,4 +32,4 @@ Description: Activates on: photo; a Pix, Stand or St slug; a pasted picture with
 
 Load the edit skill, then run [P3] PHOTO TASKS for this job.
 
-Revision: `11yDl0`
+Revision: `1lXvAQ`
