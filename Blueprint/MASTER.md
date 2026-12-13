@@ -194,7 +194,7 @@
   "catchments"
  ],
  "catchments": {
-  "thai-places": "Load the edit skill, then run [P1-K] (lookup) for the place in question.",
+  "thai-places": "Load the edit skill, then search its references/thai-places.md case-insensitively for the province or a fragment of the name, reading the whole list only if that finds nothing, and apply [P1-K] for the place in question.",
   "directory": "Load the edit skill, then search references/directory.md for the term in hand, as [P2] <house_forms> directs.",
   "check": "Load the edit skill, then run [P4] PAGE CHECKS AND QC for this job.",
   "pr": "Load the edit skill, then run [P5] PR COPY for this job.",

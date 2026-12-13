@@ -176,7 +176,7 @@
     const at = out.indexOf('<!-- @index -->');
     if (at >= 0) out.splice(at, 1, ...indexLines(master, name, out));
     const body = out.join('\n').replace(/\s+$/, '') + '\n';
-    if (embedded || o.blocks.every(sel => sel === '@addendum')) return body;
+    if (embedded || o.blocks.every(sel => sel === '@addendum' || sel.startsWith('@fm:') || sel.startsWith('@catch:'))) return body;
     return withRevision(master, body);
   }
 
