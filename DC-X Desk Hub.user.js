@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DC-X Desk Hub: Grab + Tools 0-5 + Shift Pack
 // @namespace    bkp-desk
-// @version      3.0.4
+// @version      3.1.0
 // @updateURL    https://cliffspab.github.io/pipeline-registry/DC-X%20Desk%20Hub.user.js
 // @downloadURL  https://cliffspab.github.io/pipeline-registry/DC-X%20Desk%20Hub.user.js
 // @description  Contextual DC-X tools only: story grab, DCX 0-6 pulls, Grok handoff. Outputs live on the Desk Editor page, which also shows every grab and pull and can start pulls in an open DC-X tab.
@@ -25,6 +25,10 @@
 // ==/UserScript==
 
 /*
+  3.1.0 (14 Dec 2026): GitHub Pages is the only update source. Built on 3.0.4;
+  restores the 2.0.8 TOOLS line on every grab (after SLUG, before COUNTS).
+  The pCloud 2.0.x line (shift pack in the panel) is retired; do not install it.
+
   3.0.2: the desk page is now the Desk Editor page at the site root
   (cliffspab.github.io/pipeline-registry/); desk/ redirects there.
 
@@ -54,7 +58,7 @@
 (function () {
   'use strict';
 
-  const VERSION = '3.0.4';
+  const VERSION = '3.1.0';
   const ADDENDUM_URL = 'https://docs.google.com/document/d/1KukKHnoSOAuZiyg_u1k1NiRAQDx4QbuePCVxz4ehXsk/export?format=txt';
   const DESK_PAGE = 'https://cliffspab.github.io/pipeline-registry/';
   const GROK_URL = 'https://grok.com/project/be3fb1fa-1ecc-4f20-b883-80ed54504adf';
@@ -85,6 +89,7 @@
     bodies:'BODY', tag_ng_CustomPullQuote:'PULL QUOTE', tag_ng_CustomPointer:'POINTER',
     tag_ng_CustomSidebarTitle:'SIDEBAR HEAD', tag_ng_CustomSidebarText:'SIDEBAR'
   };
+  const TOOLS_LINE = 'web search for corroboration, offices and FX rates; Google Drive for addendum and Story_tracker; code execution for COUNTS';
   const FIELD_ORDER = ['SLUG','LABEL','HEAD','DECK','DATELINE','BODY','PULL QUOTE','POINTER','SIDEBAR HEAD','SIDEBAR'];
   const TOOL_NAMES = ['One story','My list','My sweep','Team list','Team sweep','Edition','Lotto'];
   const W = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
@@ -190,7 +195,7 @@
       const c=txt(row.querySelector('.dcx_mce-textlen'))||txt(row.querySelector('.charcount_container')).replace(/^Char count:\s*/i,'');if(c)parts.push(k[0]+k.slice(1).toLowerCase()+': '+c+'.');if(k==='BODY')words=txt(row.querySelector('.mce-wordcount'));
     });if(words)parts.unshift(words+'.');return parts.join(' ');
   }
-  function storyPackage(){const f=readFields();if(!Object.keys(f).length)return null;const lines=[];FIELD_ORDER.forEach(k=>{if(f[k])lines.push(k==='BODY'?'BODY:\n'+f[k]:k+': '+f[k]);});const c=readCounts();if(c)lines.splice(f.SLUG?1:0,0,'COUNTS: '+c);return {text:lines.join('\n\n'),slug:f.SLUG||'story'};}
+  function storyPackage(){const f=readFields();if(!Object.keys(f).length)return null;const lines=[];FIELD_ORDER.forEach(k=>{if(f[k])lines.push(k==='BODY'?'BODY:\n'+f[k]:k+': '+f[k]);});const c=readCounts();if(c)lines.splice(f.SLUG?1:0,0,'COUNTS: '+c);lines.splice(f.SLUG?1:0,0,'TOOLS: '+TOOLS_LINE);return {text:lines.join('\n\n'),slug:f.SLUG||'story'};}
   function showGrab(data){
     const old=document.getElementById(REVIEW_ID);if(old)old.remove();const box=document.createElement('div');box.id=REVIEW_ID;box.style.cssText='position:fixed;z-index:2147483647;top:20px;right:20px;width:480px;background:#fff;color:#000;border:2px solid #333;padding:10px;font:13px sans-serif;box-shadow:0 4px 20px rgba(0,0,0,.4)';
     const head=document.createElement('div');head.textContent='Review, then copy or send:';head.style.marginBottom='6px';box.appendChild(head);const ta=document.createElement('textarea');ta.value=data;ta.style.cssText='width:100%;height:300px;font:12px monospace';box.appendChild(ta);const bar=document.createElement('div');bar.style.cssText='margin-top:6px;display:flex;gap:8px';
