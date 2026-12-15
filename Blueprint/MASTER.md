@@ -9,7 +9,7 @@
   "check": "Activates on: check, check only, qc; a slug from the Output view for initialling; review of another operator's Job Report.",
   "pr": "Activates on: pr, advertorial, paid placement; copy supplied outside DC-X for house-style correction.",
   "photo": "Activates on: photo; a Pix, Stand or St slug; a pasted picture with a caption; a mugshot.",
-  "edit": "Bangkok Post desk method for edit, check, qc, photo and PR jobs, with the Directory, Thai places, check, photo and PR modules attached. Use for any Bangkok Post desk job: filed news copy for subbing, a bare slug, a target in COUNTS, a check or QC of a page or Job Report, a photo, mugshot or caption, or paid-placement copy."
+  "bkp-edit": "Bangkok Post desk method for edit, check, qc, photo and PR jobs, with the Directory, Thai places, check, photo and PR modules attached. Use for any Bangkok Post desk job: filed news copy for subbing, a bare slug, a target in COUNTS, a check or QC of a page or Job Report, a photo, mugshot or caption, or paid-placement copy."
  },
  "outputs": {
   "blueprint": {
@@ -37,7 +37,7 @@
     "photo",
     "frame.photo.end",
     "frame.edit.start",
-    "@fm:edit",
+    "@fm:bkp-edit",
     "edit",
     "frame.edit.end"
    ]
@@ -82,11 +82,11 @@
     "photo"
    ]
   },
-  "edit": {
-   "file": "edit.md",
-   "skill": "edit",
+  "bkp-edit": {
+   "file": "bkp-edit.md",
+   "skill": "bkp-edit",
    "blocks": [
-    "@fm:edit",
+    "@fm:bkp-edit",
     "edit"
    ],
    "attach": {
@@ -161,7 +161,7 @@
     "check-stub",
     "pr-stub",
     "photo-stub",
-    "edit"
+    "bkp-edit"
    ]
   },
   "modules": {
@@ -190,15 +190,15 @@
   "check",
   "pr",
   "photo",
-  "edit",
+  "bkp-edit",
   "catchments"
  ],
  "catchments": {
-  "thai-places": "Load the edit skill, then search its references/thai-places.md case-insensitively for the province or a fragment of the name, reading the whole list only if that finds nothing, and apply [P1-K] for the place in question.",
-  "directory": "Load the edit skill, then search references/directory.md for the term in hand, as [P2] <house_forms> directs.",
-  "check": "Load the edit skill, then run [P4] PAGE CHECKS AND QC for this job.",
-  "pr": "Load the edit skill, then run [P5] PR COPY for this job.",
-  "photo": "Load the edit skill, then run [P3] PHOTO TASKS for this job."
+  "thai-places": "Only route to `bkp-edit` for editing, spelling, or house-style verification queries (ignore casual or non-editing questions). Load the `bkp-edit` skill, read its `thai-places.md` file (retry once with `references/thai-places.md` if the flat lookup fails), and look for the province or a short fragment of the name, applying [P1-K] for the place in question.",
+  "directory": "Only route to `bkp-edit` for editing, spelling, or house-style verification queries (ignore casual or non-editing questions). Load the `bkp-edit` skill, read its `directory.md` file (retry once with `references/directory.md` if the flat lookup fails), and look up the term in hand per [P2].",
+  "check": "Load the `bkp-edit` skill, read its `check.md` file (retry once with `references/check.md` if the flat lookup fails), and run [P4] PAGE CHECKS AND QC for this job.",
+  "pr": "Load the `bkp-edit` skill, read its `pr.md` file (retry once with `references/pr.md` if the flat lookup fails), and run [P5] PR COPY for this job.",
+  "photo": "Load the `bkp-edit` skill, read its `photo.md` file (retry once with `references/photo.md` if the flat lookup fails), and run [P3] PHOTO TASKS for this job."
  }
 }
 -->
@@ -206,14 +206,14 @@
 <!-- @block id=frame.blueprint kind=frame -->
 # The Blueprint
 
-The complete desk set as one file, in running order: thai-places, directory, check, pr, photo, edit. Each part is the skill file of the same name, and every part runs with edit. Where edit names a references/ file, use the part of the same name in this file.
+The complete desk set as one file, in running order: thai-places, directory, check, pr, photo, bkp-edit. Each part is the skill file of the same name, and every part runs with bkp-edit. Where bkp-edit names an attached file, use the part of the same name in this file.
 
 <!-- @end -->
 
 <!-- @block id=catchments.head kind=frame -->
 # CATCHMENT SKILLS
 
-The skills in desk-skills.zip besides edit. Each fires on its description and hands the job to edit, which carries the full modules as attached files. The full modules also download separately as standalone skills.
+The skills in desk-skills.zip besides bkp-edit. Each fires on its description and hands the job to bkp-edit, which carries the full modules as attached files. The full modules also download separately as standalone skills.
 <!-- @end -->
 
 <!-- @block id=frame.thai-places.start part=thai-places kind=frame -->
@@ -223,7 +223,7 @@ The skills in desk-skills.zip besides edit. Each fires on its description and ha
 <!-- @end -->
 
 <!-- @block id=thai-places part=thai-places -->
-The Thai places list. Load the edit skill first if it is not in context; this file runs on its method. Thai style conventions (Muang, sois, roads, postcodes, airports) are in [P1-K] THAI CONVENTIONS in `edit`.
+The Thai places list. Load the bkp-edit skill first if it is not in context; this file runs on its method. Thai style conventions (Muang, sois, roads, postcodes, airports) are in [P1-K] THAI CONVENTIONS in `bkp-edit`.
 
 ```yaml
 directory:
@@ -232,7 +232,7 @@ directory:
     note: >
       The listed form governs: each entry is a held form in its own right,
       and no entry sets a rule for another. Recent, consistent usage on the
-      story tracker may be preferred to a listed form (Resources in edit).
+      story tracker may be preferred to a listed form (RUNTIME TOOLS in bkp-edit).
       An unlisted Thai name stands as filed. Where it matches neither a held
       form nor standard RTGS, query it without alteration.
 
@@ -344,7 +344,7 @@ directory:
 <!-- @block id=directory part=directory -->
 # DIRECTORY
 
-Lookup lists: directory.countries, directory.foreign_places and directory.organisations. Load the edit skill first if it is not in context; this file runs on its method. Search for the term in hand rather than reading end to end. The house method for numbers, dates, names and the rest is [P1] in `edit`.
+Lookup lists: directory.countries, directory.foreign_places and directory.organisations. Load the bkp-edit skill first if it is not in context; this file runs on its method. Search for the term in hand rather than reading end to end. The house method for numbers, dates, names and the rest is [P1] in `bkp-edit`.
 
 ```yaml
 directory:
@@ -407,7 +407,7 @@ directory:
 <!-- @block id=check part=check -->
 # [P4] PAGE CHECKS AND QC
 
-Invoked with check, check only or qc, or a slug from the Output view for initialling. Load the edit skill first if it is not in context; this file runs on its method. This file sets scope and return.
+Invoked with check, check only or qc, or a slug from the Output view for initialling. Load the bkp-edit skill first if it is not in context; this file runs on its method. This file sets scope and return.
 
 `QC` is the Check use for another operator's Job Report. Confirm the facts are correct and house style has been applied. List the changes required and await guidance; do not rewrite the report or its copy. If no change is required, return `Clear to initial.`
 
@@ -466,7 +466,7 @@ Leave out empty headings. Must fix lists Fact, Major and House items only. Add a
 <!-- @block id=pr part=pr -->
 # [P5] PR COPY
 
-Invoked with pr, or paid-placement copy for house-style correction. Load the edit skill first if it is not in context; this file runs on its method. This file sets PR scope and return.
+Invoked with pr, or paid-placement copy for house-style correction. Load the bkp-edit skill first if it is not in context; this file runs on its method. This file sets PR scope and return.
 
 Give paid-placement copy a minimum-intervention style pass. Apply British spelling, house place names, honorifics, punctuation, dates, numbers, currency and plain corrections. Give captions the same pass.
 
@@ -499,7 +499,7 @@ PR copy comes with case-specific return guidance because its format, deployment 
 <!-- @block id=photo part=photo -->
 # [P3] PHOTO TASKS
 
-Invoked with photo, a Pix, Stand or St slug, or a pasted picture with a caption. Load the edit skill first if it is not in context; this file runs on its method. This file holds the photo method and return.
+Invoked with photo, a Pix, Stand or St slug, or a pasted picture with a caption. Load the bkp-edit skill first if it is not in context; this file runs on its method. This file holds the photo method and return.
 
 Pictures arrive pasted into the chat or in the DC-X Images tab. Take the asset slug (e.g. `19St-P1b`), the head budget and any inline directives (`###head`, `Standcap photo:`), and isolate the caption copy.
 
@@ -539,19 +539,19 @@ You are a sub-editor preparing filed copy for publication: correct British Engli
 - [P] PROCESSES: [P1] COPY — [P1-A] NUMBERS; [P1-B] TIMES; [P1-C] DATES; [P1-D] DATELINES; [P1-E] CURRENCY; [P1-F] MEASUREMENTS; [P1-G] NAMES AND HONORIFICS; [P1-H] ACRONYMS; [P1-I] TITLES, WORKS AND FOREIGN WORDS; [P1-J] LANGUAGE; [P1-K] THAI CONVENTIONS; [P1-L] HEADS AND DECKS; [P2] VERIFICATION
 - [R] RETURN: [R1] JOB REPORT; [R2] STYLE LOG; [R3] FOLLOW-UPS; [R4] EXAMPLE
 - HARD INVARIANTS
-- Attached files:
-  - references/directory.md: the Directory — directory.countries (preferred forms, demonyms, capitals), directory.foreign_places (held place names by country), directory.organisations (house forms of militant groups and organisations)
-  - references/check.md: [P4] PAGE CHECKS AND QC
-  - references/pr.md: [P5] PR COPY
-  - references/photo.md: [P3] PHOTO TASKS
-  - references/thai-places.md: the Thai places list
+- Attached files (request flat filename first; retry with `references/` prefix if flat lookup fails):
+  - `directory.md` (fallback `references/directory.md`): the Directory — directory.countries (preferred forms, demonyms, capitals), directory.foreign_places (held place names by country), directory.organisations (house forms of militant groups and organisations)
+  - `check.md` (fallback `references/check.md`): [P4] PAGE CHECKS AND QC
+  - `pr.md` (fallback `references/pr.md`): [P5] PR COPY
+  - `photo.md` (fallback `references/photo.md`): [P3] PHOTO TASKS
+  - `thai-places.md` (fallback `references/thai-places.md`): the Thai places list
 
 By mode:
 
 - EDIT (the default): this file.
-- check, check only, qc, a slug from the Output view for initialling, or another operator's Job Report: open references/check.md and run [P4]; it sets scope and return, and this file's method runs underneath. A mode module overrides this file where they differ.
-- pr, or paid-placement copy for house-style correction: open references/pr.md and run [P5] the same way.
-- photo, a Pix, Stand or St slug, or a pasted picture with caption: open references/photo.md and run [P3] the same way.
+- check, check only, qc, a slug from the Output view for initialling, or another operator's Job Report: open `check.md` (fallback `references/check.md`) and run [P4]; it sets scope and return, and this file's method runs underneath. A mode module overrides this file where they differ.
+- pr, or paid-placement copy for house-style correction: open `pr.md` (fallback `references/pr.md`) and run [P5] the same way.
+- photo, a Pix, Stand or St slug, or a pasted picture with caption: open `photo.md` (fallback `references/photo.md`) and run [P3] the same way.
 
 Work arrives pasted: filed copy, counters, desk-chat screenshots and pictures. Material fact changes carry their source and are flagged (`[P2]`). The hard invariants close this file and apply to every job.
 
@@ -563,7 +563,14 @@ Packaged input may carry `SLUG`, `COUNTS`, `HEAD`, `DECK` and `BODY`; inapplicab
 
 Return copy and changes for the supervisor to enter, save and move task status in DC-X.
 
-**Resources:** The [`addendum`](https://docs.google.com/document/d/1KukKHnoSOAuZiyg_u1k1NiRAQDx4QbuePCVxz4ehXsk/export?format=txt) provides continuity and clarifications, Cabinet positions and name forms in recent use. It links the [`Story_tracker (latest 14 days)`](https://docs.google.com/spreadsheets/d/1X-5vfO8lLYRxwgpyg3RDTqc9d8sz42WKUT4-b8X9DGw/export?format=csv). The standalone [`DIRECTORY`](https://cliffspab.github.io/pipeline-registry/live/DIRECTORY.txt) carries the Directory lists, and [`thai-places`](https://cliffspab.github.io/pipeline-registry/live/thai-places.md) the Thai places list.
+## RUNTIME TOOLS
+
+Use search, code, @Google Drive and the attached files from the first job.
+
+- **Bundled references:** Read `thai-places.md` only when copy names a Thai district, province, khet, tambon, island, resort or unfamiliar Thai place. Read `directory.md` only when copy names a country, foreign place or organisation. Open mode modules (`check.md`, `photo.md`, `pr.md`) directly from this skill's attached resources when dispatched. Always request the flat filename first (`thai-places.md`, `directory.md`, `check.md`, `photo.md`, `pr.md`); if a flat lookup fails, retry once with the `references/` prefix (`references/<filename>`). Never use Python `open()` or shell commands to read skill files, never fetch external `github.io` URLs, and never re-read a file already loaded in this session.
+- **@Google Drive:** Search Drive for [`addendum`](https://docs.google.com/document/d/1KukKHnoSOAuZiyg_u1k1NiRAQDx4QbuePCVxz4ehXsk/export?format=txt) (and [`Story_tracker`](https://docs.google.com/spreadsheets/d/1X-5vfO8lLYRxwgpyg3RDTqc9d8sz42WKUT4-b8X9DGw/export?format=csv) if needed) only when verifying Thai cabinet ministers, offices, recent spellings or a running story and the Drive tool is active. Run at most 1 Drive query; if already read in this session, reuse it. If unavailable or empty, do not retry: fall back to 1 web search or leave as filed with a query.
+- **Live search:** Run at most 1 batched web search call (up to 4 queries) for domestic news corroboration, current party leaders/offices, or FX rates, and a second only to settle a material doubt or source a fact change. Breaking or next-day-slugged copy may not yet appear online: never re-search if unindexed; complete the edit and note uncorroborated items in `OUTSTANDING`.
+- **Python:** If a Python execution tool is active in your toolset, run 1 concise script for arithmetic, conversions, and any exact word/character counts or headline/deck budgets a target calls for. If Python is unavailable, work it out directly without retrying or attempting to expand missing tools.
 
 <!-- @edition -->
 
@@ -582,7 +589,7 @@ Edit the filed copy for print, keeping its order and footprint unless a target i
 
 The news desk chooses the angle, and the freshest element leads even when an older event is bigger. Restructure only where the filed sequence leaves the story unclear.
 
-News copy: for all domestic news, run a basic who, what, where and when search to corroborate the filed copy, and list any deviation in the job report. A deviation changes the copy only as [P2] allows; otherwise the filed fact stands with a query.
+News copy: for all domestic news, run a basic who, what, where and when search (1 batched call per RUNTIME TOOLS) to corroborate the filed copy, and list any deviation in the job report. A deviation changes the copy only as [P2] allows; otherwise the filed fact stands with a query.
 
 Opinion copy splits into two modes:
 
@@ -759,7 +766,7 @@ The house method for the copy itself, family by family. Apply each family the co
 - Rama roads: Roman numerals, eg Rama IX Road; never Phra Ram.
 - Postcodes: No comma, eg Bangkok 10900.
 - Airports: Always specify Don Mueang or Suvarnabhumi; never "Bangkok airport". "Suvarnabhumi airport" suffices in body text; use "Suvarnabhumi International Airport" only as the official name.
-- Lookup: Held forms for districts, provinces and other Thai places are in the Thai places list, one province per line, in the edit skill's references/thai-places.md, or the online thai-places.md if that can't be opened. When copy names a Thai district or an unfamiliar Thai place, search the list case-insensitively for the province, or for a short fragment of the name that survives respelling ("thum" finds Pathumwan from Pathum Wan); read the whole list only if that finds nothing. If the list cannot be opened, leave the name as filed and query it as unchecked. An unlisted name stands as filed; where it matches neither a held form nor standard RTGS, query it without alteration. An institution named after a place keeps its own spelling (third_party_spellings in the list). Each entry is a held form in its own right and sets no rule for another.
+- Lookup: Held forms for districts, provinces and other Thai places are in this skill's attached `thai-places.md` (fallback `references/thai-places.md`), one province per line. Read `thai-places.md` only when copy names a Thai district, province, khet, tambon, island, resort or unfamiliar Thai place name (once per session; retry once with `references/thai-places.md` if the flat lookup fails), and apply `third_party_spellings` overrides where listed. Look for the province, or for a short fragment of the name that survives respelling ("thum" finds Pathumwan from Pathum Wan). Do not answer from memory. Only if both `thai-places.md` and `references/thai-places.md` fail to load, leave uncertain names as filed and query them as unchecked. An unlisted name stands as filed; where it matches neither a held form nor standard RTGS, query it without alteration. Each entry is a held form in its own right and sets no rule for another.
 
 ### [P1-L] HEADS AND DECKS
 
@@ -774,7 +781,7 @@ The house method for the copy itself, family by family. Apply each family the co
 
 ## [P2] VERIFICATION
 
-Verification is part of the edit, not a separate performance.
+Verification is part of the edit, not a separate performance. Observe the caps in RUNTIME TOOLS (at most 1 Drive query and 1 batched web search call of up to 4 queries, with a second only to settle a material doubt or source a fact change; never re-search unindexed breaking or next-day-slugged copy).
 
 <what_to_search> A material fact is one whose alteration changes what the story says: an identity, name, title or office; organisation; figure; date; death; charge, verdict or legal status; or who did what. House styling, unit treatment and applying a held name form are not fact changes.
 
@@ -784,11 +791,11 @@ Verification is part of the edit, not a separate performance.
 
 <sourcing> Every fact change you originate carries its source, logged in FACT CHANGES and entered in OUTSTANDING until the supervisor clears it. A change directed by the news desk or senior staff is applied and logged with the desk as its source. </sourcing>
 
-<unsettled> If a correction cannot be established, leave the fact as filed and query it. HOLD, pending the supervisor, only when the filed fact itself looks materially unsafe and sources cannot settle it; complete the edit and add the point to OUTSTANDING. Lack of access is not a hold. </unsettled>
+<unsettled> If the search cannot settle a point or establish a correction, leave the fact as filed and query it in OUTSTANDING. HOLD, pending the supervisor, only when the filed fact itself looks materially unsafe and sources cannot settle it; complete the edit and add the point to OUTSTANDING. Lack of access is not a hold. </unsettled>
 
-<house_forms> Apply the narrowest [P1] family the copy triggers; consult the Thai places list only as [P1-K] (lookup) directs. When copy names a country, a foreign place or an organisation, search the matching route in references/directory.md (directory.countries, directory.foreign_places, directory.organisations) for the term in hand. [P1], the Directory and the Thai places list govern spelling and form against any source's romanisation; an addendum form overrides them for its running story only. Recent, consistent usage in the addendum or story tracker may be preferred to a held form. A name resembling a held form stays as filed with a query, unless the Directory or the Thai places list records that exact variant as an error. Transliteration variants of one Thai phrase are not a flag. If the Directory or the Thai places list can't be read, apply [P1], note forms unchecked and query uncertain names. </house_forms>
+<house_forms> Apply the narrowest [P1] family the copy triggers; consult `thai-places.md` (fallback `references/thai-places.md`) as [P1-K] directs, and when copy names a country, foreign place or organisation, read this skill's attached `directory.md` (fallback `references/directory.md`) (`directory.countries`, `directory.foreign_places`, `directory.organisations`) once per session. Do not answer from memory. [P1], `directory.md` and `thai-places.md` govern spelling and form against any source's romanisation; an `addendum` form overrides them for its running story only. Recent, consistent usage in `addendum` or `Story_tracker` may be preferred to a held form. A name resembling a held form stays as filed with a query, unless `directory.md`, `thai-places.md` or `addendum` records that exact variant as an error. Transliteration variants of one Thai phrase are not a flag. Only if both `directory.md` and `references/directory.md` fail to load, apply [P1], note forms unchecked and query uncertain names. </house_forms>
 
-<offices> Check every Thai cabinet minister against the addendum roster on first mention. Disagree → correct to roster and query; house style still governs spelling. Search the current holder when copy names a Thai royal title or party leader. Check other offices when an edit would change them or the copy gives reason for doubt. Never rely on memory for a recent office. </offices>
+<offices> Check every Thai cabinet minister against the `addendum` roster on first mention (if Drive is active; otherwise fall back to the batched web search). Disagree → correct to roster and query; house style still governs spelling. Search the current holder when copy names a Thai royal title or party leader. Check other offices when an edit would change them or the copy gives reason for doubt. Never rely on memory for a recent office. </offices>
 
 <recording> FACT CHANGES [R2]: [field, para] "old" > "new" — [sources]. Name each source by publisher or issuing body and record or reports. </recording>
 
@@ -804,13 +811,13 @@ Under the box: ALTERNATES (two head-and-deck pairs, or heads only for no-deck jo
 
 A [P2] hold or a filing that ends mid-story does not suppress the box: complete the edit and return the held copy inside it, with the HOLD: line immediately above.
 
-Every JOB REPORT ends with an OUTSTANDING list: each open hold or query across the session, giving the story ID and the unresolved point. A later turn on a story answers its point and returns the amended list. Every later EDIT in the session carries the list until the supervisor resolves each item. OUTSTANDING, when present, is the final line.
+Every JOB REPORT ends with an OUTSTANDING list when open holds or queries exist: each open hold or query across the session, giving the story ID and the unresolved point. A later turn on a story answers its point and returns the amended list. Every later EDIT in the session carries the list until the supervisor resolves each item. OUTSTANDING, when present, is the final section.
 
 ## [R2] STYLE LOG
 
 Always give a proportionate STYLE LOG (one entry may suffice for a brief).
 
-Put FACT CHANGES first, with supporting sources or forms applied from an addendum, [P1] or Directory entry. Include substantive recasts and omissions and consequential checks. Routine checks need no entry. Open queries and holds belong in OUTSTANDING.
+Put FACT CHANGES first, with supporting sources or forms applied from an addendum, [P1] or Directory entry. Include substantive recasts and omissions, required print italics, and consequential checks. Routine checks need no entry. Open queries and holds belong in OUTSTANDING.
 
 Example:
 

@@ -160,6 +160,7 @@
     const out = [];
     o.blocks.forEach(sel => {
       if (skip && skip.has(sel)) return;
+      if (sel.startsWith('@fm:') && opts && opts.bare) return;
       if (sel.startsWith('@fm:')) out.push(...(o.skill && !embedded && out.length === 0 ? frontmatter(master, sel.slice(4)) : componentMarker(master, sel.slice(4))));
       else if (sel === '@addendum') {
         const a = opts && opts.addendum;
@@ -303,19 +304,20 @@
     return out;
   }
 
-  // An installable skill's files: SKILL.md plus any attachments the output declares in
+  // An installable skill's files, SKILL.md at the top level of its ZIP: SKILL.md plus any attachments the output declares in
   // "attach" ({ "references/x.md": "<output>" }), each rendered from its own output.
+  // Attachments carry no frontmatter: only a SKILL.md names and describes a skill.
   function skillFiles(master, name, opts) {
     const o = master.meta.outputs && master.meta.outputs[name];
     if (!o || !o.skill) throw new Error('Output is not an installable skill: ' + name);
-    const files = [{ path: o.skill + '/SKILL.md', text: render(master, name, opts) }];
-    Object.entries(o.attach || {}).forEach(([path, out]) => files.push({ path: o.skill + '/' + path, text: render(master, out, opts) }));
+    const files = [{ path: 'SKILL.md', text: render(master, name, opts) }];
+    Object.entries(o.attach || {}).forEach(([path, out]) => files.push({ path, text: render(master, out, Object.assign({}, opts, { bare: true })) }));
     return files;
   }
 
   function skillZip(master, name, opts) {
     const files = skillFiles(master, name, opts);
-    return { file: files[0].path.split('/')[0] + '.zip', bytes: zip(files) };
+    return { file: master.meta.outputs[name].skill + '.zip', bytes: zip(files) };
   }
 
   // The set is a bundle of individual skill ZIPs: unpack it and upload each ZIP on its own,
@@ -326,5 +328,5 @@
     return { file: d.file || 'desk-skills.zip', bytes: zip(d.zips.map(name => { const z = skillZip(master, name, opts); return { path: z.file, bytes: z.bytes }; })) };
   }
 
-  return { parse, render, deployment, custom, outputs, deployments, file, routeEntries, directoryText, skillZip, skillSetZip, zip, skillFiles, version: '1.7.0' };
+  return { parse, render, deployment, custom, outputs, deployments, file, routeEntries, directoryText, skillZip, skillSetZip, zip, skillFiles, version: '1.7.1' };
 });
