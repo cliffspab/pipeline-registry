@@ -2,7 +2,7 @@
 name: thai-places
 description: "Activates on: a Thai district, province, khet, tambon, village, island or resort; an unfamiliar Thai place name."
 ---
-The Thai places list. Load the edit skill first if it is not in context; this file runs on its method. Thai style conventions (Muang, sois, roads, postcodes, airports) are in [P1-K] THAI CONVENTIONS in `edit`.
+The Thai places list. Load the bkp-edit skill first if it is not in context; this file runs on its method. Thai style conventions (Muang, sois, roads, postcodes, airports) are in [P1-K] THAI CONVENTIONS in `bkp-edit`.
 
 ```yaml
 directory:
@@ -11,7 +11,7 @@ directory:
     note: >
       The listed form governs: each entry is a held form in its own right,
       and no entry sets a rule for another. Recent, consistent usage on the
-      story tracker may be preferred to a listed form (Resources in edit).
+      story tracker may be preferred to a listed form (RUNTIME TOOLS in bkp-edit).
       An unlisted Thai name stands as filed. Where it matches neither a held
       form nor standard RTGS, query it without alteration.
 
@@ -109,4 +109,4 @@ directory:
       Regions: [Isan (not Isaan)]
 ```
 
-Revision: `1lXvAQ`
+Revision: `1gpLOB`

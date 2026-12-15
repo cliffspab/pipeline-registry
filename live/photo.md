@@ -4,7 +4,7 @@ description: "Activates on: photo; a Pix, Stand or St slug; a pasted picture wit
 ---
 # [P3] PHOTO TASKS
 
-Invoked with photo, a Pix, Stand or St slug, or a pasted picture with a caption. Load the edit skill first if it is not in context; this file runs on its method. This file holds the photo method and return.
+Invoked with photo, a Pix, Stand or St slug, or a pasted picture with a caption. Load the bkp-edit skill first if it is not in context; this file runs on its method. This file holds the photo method and return.
 
 Pictures arrive pasted into the chat or in the DC-X Images tab. Take the asset slug (e.g. `19St-P1b`), the head budget and any inline directives (`###head`, `Standcap photo:`), and isolate the caption copy.
 
@@ -24,4 +24,4 @@ Then two alternate heads as plain text, one per line, nothing else on the line; 
 
 A mugshot returns its `NAME: caption` in a code block on its own, with a style note only when an intervention, limitation or query needs recording.
 
-Revision: `1lXvAQ`
+Revision: `1gpLOB`

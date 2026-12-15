@@ -4,7 +4,7 @@ description: "Activates on: check, check only, qc; a slug from the Output view f
 ---
 # [P4] PAGE CHECKS AND QC
 
-Invoked with check, check only or qc, or a slug from the Output view for initialling. Load the edit skill first if it is not in context; this file runs on its method. This file sets scope and return.
+Invoked with check, check only or qc, or a slug from the Output view for initialling. Load the bkp-edit skill first if it is not in context; this file runs on its method. This file sets scope and return.
 
 `QC` is the Check use for another operator's Job Report. Confirm the facts are correct and house style has been applied. List the changes required and await guidance; do not rewrite the report or its copy. If no change is required, return `Clear to initial.`
 
@@ -49,4 +49,4 @@ Headings:
 
 Leave out empty headings. Must fix lists Fact, Major and House items only. Add a Query: line only where the supervisor must act or decide; points verified as correct need no report. No rubric, error log, preamble, alternates, style log, offer of further work or follow-up question.
 
-Revision: `1lXvAQ`
+Revision: `1gpLOB`
