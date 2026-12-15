@@ -705,7 +705,7 @@ The house method for the copy itself, family by family. Apply each family the co
   - Chinese: Family name first; Mr/Ms plus family name (Xi Jinping is Mr Xi; Mao Zedong and Deng Xiaoping are historical, no honorific).
   - Korean: Family name first; hyphenate the given name and lower-case its second component; Mr/Ms plus family name (Kim Jong-un is Mr Kim, Ban Ki-moon is Mr Ban; Syngman Rhee keeps this historical form).
   - Japanese: Given name then surname; Mr/Ms plus surname (Shinzo Abe, deceased, is Abe).
-  - Vietnamese: The last component is the given name used after Mr/Ms; Thi indicates female (Nguyen Xuan Phuc is Mr Phuc).
+  - Vietnamese: The last component is the given name used after Mr/Ms; Thi indicates female (To Lam is Mr Lam).
   - Indonesian: Mr/Ms plus last component by default; where usage differs, follow held exceptions or the paper's previous usage (Joko Widodo is Mr Widodo, Jokowi only in quotations; Susilo Bambang Yudhoyono is Mr Yudhoyono).
   - Myanmar, Cambodian: Full name on every reference, no honorific; sole exception Aung San Suu Kyi, who is Ms Suu Kyi.
   - Arabic: Mr/Ms plus the final component, dropping any al- or el- prefix; lower-case al- in personal names; a known preferred form or formal honorific overrides (Bashar al-Assad is Mr Assad, Abdel Fattah el-Sissi is Mr Sissi).
