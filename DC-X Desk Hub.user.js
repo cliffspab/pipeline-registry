@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DC-X Desk Hub: Grab + Tools 0-5 + Shift Pack
 // @namespace    bkp-desk
-// @version      3.1.0
+// @version      3.1.1
 // @updateURL    https://cliffspab.github.io/pipeline-registry/DC-X%20Desk%20Hub.user.js
 // @downloadURL  https://cliffspab.github.io/pipeline-registry/DC-X%20Desk%20Hub.user.js
 // @description  Contextual DC-X tools only: story grab, DCX 0-6 pulls, Grok handoff. Outputs live on the Desk Editor page, which also shows every grab and pull and can start pulls in an open DC-X tab.
@@ -25,6 +25,9 @@
 // ==/UserScript==
 
 /*
+  3.1.1 (18 Dec 2026): the full Desk Hub page is back at desk/; the DC-X live
+  section shows there as well as on the Desk Editor page.
+
   3.1.0 (14 Dec 2026): GitHub Pages is the only update source. Built on 3.0.4;
   restores the 2.0.8 TOOLS line on every grab (after SLUG, before COUNTS).
   The pCloud 2.0.x line (shift pack in the panel) is retired; do not install it.
@@ -58,7 +61,7 @@
 (function () {
   'use strict';
 
-  const VERSION = '3.1.0';
+  const VERSION = '3.1.1';
   const ADDENDUM_URL = 'https://docs.google.com/document/d/1KukKHnoSOAuZiyg_u1k1NiRAQDx4QbuePCVxz4ehXsk/export?format=txt';
   const DESK_PAGE = 'https://cliffspab.github.io/pipeline-registry/';
   const GROK_URL = 'https://grok.com/project/be3fb1fa-1ecc-4f20-b883-80ed54504adf';
@@ -96,7 +99,7 @@
   let fieldEls = {};
 
   if (location.hostname === 'grok.com') { grokSide(); return; }
-  if (location.hostname === 'cliffspab.github.io') { if (/^\/pipeline-registry\/(index\.html)?$/.test(location.pathname)) deskPage(); return; }
+  if (location.hostname === 'cliffspab.github.io') { if (/^\/pipeline-registry\/(desk\/?)?(index\.html)?$/.test(location.pathname)) deskPage(); return; }
 
   // ---------- small helpers ----------
   function safeName(s) { return s.replace(/[^A-Za-z0-9._-]+/g,'_'); }
