@@ -18,35 +18,22 @@ Invoked with check, check only or qc, or a slug from the Output view for initial
 
 Either Clear to initial. or:
 
-Fact
+Errors
 
-1. [field, para] "old" > "new" — source
-
-Major
-
-2. [field, para] "old" > "new" (why, in five words)
-
-House
-
-3. ...
+1. "old" > "new" — source
 
 Optional
 
-4. ...
-
-Must fix: 1, 2, 3
+2. "old" > "new"
 
 Query: ...
 
-Fact items lead, each backed by one or more reputable sources. Numbered, exact strings, nothing else.
+Exact strings, numbered straight through. Add [field, para] only when the old string occurs more than once.
 
-Headings:
+- Errors: what would print untrue or plainly wrong. A fact change carries its source. Call a genuinely serious error Major on its own line: mistaken identity, misattribution, legal exposure, a wrong figure or date that changes the story.
+- Optional: house slips a reader would notice. Where a rule's purpose does not fit the case, such as an approximate date or a deliberate calque, raise a Query instead.
+- Query: only where the supervisor must act or decide. A doubtful name spelling is a Query, with the forms found.
 
-- Fact: sourced fact changes.
-- Major: only errors that would publish something wrong or misleading, such as mistaken identity, misattribution, a factual or internal contradiction, a wrong figure or date, legal exposure, or a broken or garbled sentence. Never use it for style.
-- House: style fixes that a clear house rule requires. Where the rule's purpose does not fit the case, such as an approximate date or a deliberate calque, raise a Query: instead.
-- Optional: everything else, including most style fixes, tightening and judgment calls.
+With no errors, Clear to initial. leads and any Optional or Query lines follow it. Leave out empty headings. Points checked and found correct need no report. No rubric, error log, preamble, alternates, style log, offer of further work or follow-up question.
 
-Leave out empty headings. Must fix lists Fact, Major and House items only. Add a Query: line only where the supervisor must act or decide; points verified as correct need no report. No rubric, error log, preamble, alternates, style log, offer of further work or follow-up question.
-
-Revision: `2u8Jq3`
+Revision: `1uoDMz`
