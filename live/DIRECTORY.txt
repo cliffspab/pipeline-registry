@@ -1,5 +1,5 @@
 # 121226_claude_bkp4-0
-# Revision: 2ItgoA
+# Revision: 2u8Jq3
 directory:
   countries:
     preferred_forms:
