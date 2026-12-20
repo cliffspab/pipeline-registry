@@ -390,7 +390,7 @@ The house method for the copy itself, family by family. Apply each family the co
 - Month rule: With a specific date, abbreviate month names of six letters or more (September is Sept); write every month in full in a general reference.
 - Weekdays: Use British English "on" before a weekday.
 - Sept 11: Use "Sept 11", not 9/11, except in quotes.
-- A weekday in the previous calendar week takes “last”.
+- Use “on” plus the weekday for the most recent one. Add “last” only where the plain day could be misread, or where it reads more naturally later in the week.
 
 ### [P1-D] DATELINES
 
@@ -594,4 +594,4 @@ STYLE LOG
 3. Return plain text only. Use no markup or formatting syntax (Markdown, YAML, HTML, or symbols such as *, **, _, `) anywhere in the output except the fence that holds copy, and log required print italics in the STYLE LOG instead.
 <!-- END COMPONENT: EDIT -->
 
-Revision: `1uoDMz`
+Revision: `15LVad`

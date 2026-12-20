@@ -32,4 +32,4 @@ Description: Activates on: photo; a Pix, Stand or St slug; a pasted picture with
 
 Load the `bkp-edit` skill, read its attached `photo`, and run [P3] PHOTO TASKS for this job.
 
-Revision: `1uoDMz`
+Revision: `15LVad`

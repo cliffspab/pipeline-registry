@@ -36,4 +36,4 @@ Exact strings, numbered straight through. Add [field, para] only when the old st
 
 With no errors, Clear to initial. leads and any Optional or Query lines follow it. Leave out empty headings. Points checked and found correct need no report. No rubric, error log, preamble, alternates, style log, offer of further work or follow-up question.
 
-Revision: `1uoDMz`
+Revision: `15LVad`
